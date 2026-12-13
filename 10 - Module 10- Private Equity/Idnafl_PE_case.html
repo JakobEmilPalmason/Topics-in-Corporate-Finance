@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Iðnafl as a PE case</title>
+<meta name="claude:search" content="Study notes that apply the private equity and LBO chapter of a corporate finance course to a real small-company buy-and-build, where a holding company bought several trade firms, ran them as one team and added more over time. A deal map shows who plays the GP, LP, shareholder and debtholder roles, and a calculator shows who gets paid at different sale prices with more or less debt and a carry-style promote. Each of nineteen PE lessons is mapped to the case, with links to earlier modules and exam use.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: study notes in the reader's own voice, one real deal read through the textbook
+   IDEA a deal sheet for a small Icelandic buyout: who brought money, who decides, who gets paid first
+   PICTURE the deal map: owners on one side, the bank on the other, Iðnafl's balance sheet in the middle with the two old firms merged on top
+   COLOUR white ground, fjord teal header, gold for Guðni, lava red for Ármann, blue for the bank
+   TYPE Source Serif 4 headings + Inter text, the same pair as the other lesson pages
+   LAYOUT title and the four-role answer in a teal band, the deal map in three columns, then calculator, then the 19 lessons in one reading column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1314);--ink:light-dark(#121b1c,#e2ecec);--mute:light-dark(#55625f,#9fb1af);--rule:light-dark(#dde6e5,#22302f);--teal:light-dark(#0e5a60,#6cc7c9);--tealf:light-dark(#eef6f6,#111d1e);--hd:light-dark(#0d4b51,#0f2a2d);--gold:light-dark(#9a6b06,#e8b84e);--lava:light-dark(#b23c22,#f08a6e);--blue:light-dark(#2556a8,#86b2ee);--card:light-dark(#ffffff,#121a1b);--green:light-dark(#1f6b47,#7bcca3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;letter-spacing:-.015em;line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,4.6vw,50px)}
+h2{font-size:clamp(22px,2.6vw,28px);margin:0 0 14px}
+h3{font-size:19px;margin:0 0 8px}
+p{margin:0 0 10px}
+ul{margin:0 0 12px;padding-left:20px}
+li{margin:0 0 5px}
+a{color:var(--teal)}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.read{max-width:820px}
+header.band{background:var(--hd);color:#fff;padding-bottom:28px}
+header .lede{font-size:18px;max-width:68ch;margin:14px 0 0;color:#e2f2f2}
+header .src{font-size:14px;color:#bfdcdc;margin:10px 0 0}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:1px;background:rgba(255,255,255,.25);margin-top:26px;border:1px solid rgba(255,255,255,.25)}
+.figs div{background:var(--hd);padding:12px 14px}
+.figs b{display:block;font:600 clamp(19px,2.1vw,23px)/1.15 "Source Serif 4",Georgia,serif}
+.figs span{font-size:13px;color:#cbe5e5}
+.map{background:var(--tealf)}
+.deal{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr);gap:22px;align-items:start}
+.col h3{font-size:17px;color:var(--mute);margin:0 0 10px}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:14px 16px;margin-bottom:12px;border-top:4px solid var(--c,var(--rule))}
+.card b.nm{display:block;font:600 18px/1.2 "Source Serif 4",Georgia,serif}
+.card .role{font-size:14px;font-weight:600;color:var(--c);margin:2px 0 8px}
+.card ul{font-size:14.5px;margin:0;padding-left:18px}
+.card p{font-size:14.5px;margin:0}
+.g{--c:var(--gold)}.a{--c:var(--lava)}.bk{--c:var(--blue)}.s{--c:var(--teal)}
+.chip{display:inline-block;font-size:12.5px;font-weight:600;padding:1px 8px;border-radius:999px;margin-left:4px;white-space:nowrap;vertical-align:1px}
+.told{background:color-mix(in srgb,var(--green) 16%,transparent);color:var(--green)}
+.likely{background:color-mix(in srgb,var(--gold) 18%,transparent);color:var(--gold)}
+.unk{background:color-mix(in srgb,var(--mute) 18%,transparent);color:var(--mute)}
+.pub{background:color-mix(in srgb,var(--teal) 16%,transparent);color:var(--teal)}
+.hold{background:var(--card);border:2px solid var(--ink);border-radius:8px;padding:8px 10px;text-align:center;font:600 18px "Source Serif 4",Georgia,serif}
+.hold small{display:block;font:500 13px Inter,system-ui,sans-serif;color:var(--mute)}
+.subs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px}
+.sub{border:1px solid var(--rule);border-left:4px solid var(--teal);border-radius:6px;padding:6px 8px;font-size:13.5px;line-height:1.35;background:var(--card)}
+.sub b{display:block;font-size:14.5px}
+.sub i{font-style:normal;color:var(--mute)}
+.tl{list-style:none;padding:0;margin:14px 0}
+.tl li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:4px 18px;padding:12px 0;border-top:1px solid var(--rule);margin:0}
+.tl .yr{font:600 17px/1.3 "Source Serif 4",Georgia,serif;color:var(--teal);white-space:nowrap}
+.tl .lk{font-size:14px;color:var(--mute);display:block;margin-top:2px}
+.src li{font-size:14px}
+.flow{font-size:13.5px;font-weight:600;margin-top:8px;color:var(--c)}
+.firm{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:14px}
+.merge{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;text-align:center}
+.old{border:2px dashed var(--mute);border-radius:8px;padding:10px 6px;font:600 16px "Source Serif 4",Georgia,serif;color:var(--mute)}
+.plus{font-size:22px;color:var(--mute)}
+.into{text-align:center;color:var(--teal);font-size:14px;font-weight:600;margin:6px 0}
+.into svg{display:block;margin:0 auto 2px}
+.newco{background:var(--teal);color:#fff;border-radius:8px;padding:10px;text-align:center;font:600 22px "Source Serif 4",Georgia,serif}
+.newco small{display:block;font:500 13px Inter,system-ui,sans-serif;color:#d8f0f0}
+.bs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;margin-top:12px;height:250px}
+.bs .assets{background:color-mix(in srgb,var(--teal) 12%,var(--card));border:1px solid var(--rule);border-radius:6px;padding:10px;font-size:14px}
+.bs .assets b{display:block;margin-bottom:4px}
+.claims{display:flex;flex-direction:column;gap:6px}
+.eqy{flex:35;background:var(--gold);color:#fff;border-radius:6px;padding:8px 10px;font-size:14px;font-weight:600;display:flex;flex-direction:column;justify-content:center}
+.dbt{flex:65;background:var(--blue);color:#fff;border-radius:6px;padding:8px 10px;font-size:14px;font-weight:600;display:flex;flex-direction:column;justify-content:center}
+.eqy small,.dbt small{font-weight:500;font-size:12.5px;opacity:.92}
+.line{font-size:13.5px;color:var(--mute);margin:10px 0 0}
+.under{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:10px}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);border-bottom:1px solid var(--rule);background:var(--bg);z-index:5}
+nav.scroll a{flex:none;font-size:14px;font-weight:500;text-decoration:none;color:var(--ink);padding:8px 12px;border-radius:999px;border:1px solid var(--rule)}
+nav.scroll a:hover{border-color:var(--teal);color:var(--teal)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0}}
+section.mod{border-top:1px solid var(--rule)}
+.simple{border-left:3px solid var(--teal);padding:6px 0 6px 14px;margin:10px 0 12px;font-weight:500}
+.eq{font:600 16px/1.5 "Source Serif 4",Georgia,serif;background:var(--tealf);border-radius:6px;padding:8px 12px;margin:8px 0;overflow-x:auto;white-space:nowrap}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;font-size:14px;color:var(--mute)}
+.calc{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:start}
+.fig{position:relative;min-height:340px;background:var(--card);border:1px solid var(--rule);border-radius:10px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px Inter,system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:4px}
+.ctl label{display:flex;justify-content:space-between;gap:10px;font-weight:600;font-size:15px;margin:10px 0 0}
+.ctl label span{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--teal)}
+input[type=range]{width:100%;height:40px;accent-color:var(--teal);margin:0}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+.seg button{font:500 14px Inter,system-ui,sans-serif;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer;text-align:left}
+.seg button[aria-pressed=true]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.seg button:focus-visible,input:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.bars{margin-top:14px}
+.br{display:grid;grid-template-columns:5em minmax(0,1fr) auto;gap:4px 10px;align-items:center;margin:8px 0}
+.br .who{font-weight:600;font-size:14.5px}
+.br .trk{position:relative;height:22px;background:var(--tealf);border-radius:4px}
+.br .in{position:absolute;left:0;top:0;bottom:0;border:2px dashed var(--mute);border-radius:4px;opacity:.7}
+.br .out{position:absolute;left:0;top:5px;bottom:5px;background:var(--c);border-radius:3px}
+.br .val{font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.say{font-size:15px;margin-top:10px;min-height:4.8em}
+.note{font-size:13.5px;color:var(--mute)}
+.lesson{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:0 18px;padding:18px 0;border-top:1px solid var(--rule)}
+.num{font:600 15px/1.3 "Source Serif 4",Georgia,serif;color:var(--teal);padding-top:3px}
+.grp{font:600 15px Inter,system-ui,sans-serif;color:var(--mute);margin:26px 0 4px}
+.crs{font-size:15px;color:var(--mute);margin-bottom:6px}
+.crs b{color:var(--ink)}
+.at b:first-child{color:var(--teal)}
+.chk{font-size:15px;margin-top:6px}
+.chk b{color:var(--gold)}
+footer{font-size:14px;color:var(--mute)}
+@media(max-width:900px){.deal{grid-template-columns:minmax(0,1fr)}.calc{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.tl li{grid-template-columns:minmax(0,1fr)}.lesson{grid-template-columns:minmax(0,1fr)}.num{padding:0 0 4px}.under{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-weight:600;font-size:12.5px;color:var(--mute)}.bs{height:230px}}
+</style>
+</head>
+<body>
+
+<header class="band">
+<div class="wrap">
+<h1>Iðnafl as a private equity deal</h1>
+<p class="lede">In 2023 Guðni Rafn Eiríksson and Ármann Andri Einarsson set up a holding company, M Invest, and bought Metatron and SS Gólf. They ran the two as one team under the name Iðnafl and cut staff costs. In 2025 they started two new businesses, and in 2026 they bought a third company, Gólflagnir. That's a PE buy-and-build: one platform, add-on deals, shared overhead. This page shows who plays which role, who the shareholders and the "bondholder" are, how the group operates, and how each of the 19 PE lessons shows up in it.</p>
+<p class="src">Facts are marked: public (news and the companies' own sites, sources at the bottom), you told me, likely, or unknown. The calculator's numbers are made up to show the mechanics.</p>
+<div class="figs">
+<div><b>Ármann</b><span>GP role and managing director; ex-Arion banki corporate advisory</span></div>
+<div><b>Guðni Rafn</b><span>LP-like co-owner; Epli owner and experienced investor</span></div>
+<div><b>M Invest ehf.</b><span>their holding company: the buyer in every deal</span></div>
+<div><b>The bank</b><span>the "bondholder", if there is acquisition debt</span></div>
+</div>
+</div>
+</header>
+
+<section class="band map">
+<div class="wrap">
+<div class="deal">
+<div class="col">
+<h3>Owners: the shareholders</h3>
+<div class="card g"><b class="nm">Guðni Rafn Eiríksson</b><div class="role">LP-like co-owner <span class="chip pub">public</span></div>
+<ul><li>Owns Skakkiturn (Epli) through GE Capital since 2016</li><li>Former Kaupþing broker; own investments since 2009; on the SKEL board</li><li>Brings capital and deal experience, not daily management</li></ul>
+<div class="flow">Equity money → M Invest</div></div>
+<div class="card a"><b class="nm">Ármann Andri Einarsson</b><div class="role">GP role, and managing director <span class="chip pub">public</span></div>
+<ul><li>Corporate advisory at Arion banki, 2014–2022: an M&amp;A professional turned owner</li><li>Co-owner and runs the group day to day</li><li>Own money in, plus salary <span class="chip likely">likely</span></li></ul>
+<div class="flow">Equity money and every decision → M Invest</div></div>
+<p class="note">How the shares split between them is not public.</p>
+</div>
+
+<div class="col">
+<h3>The buyer and the portfolio</h3>
+<div class="firm">
+<div class="hold">M Invest ehf.<small>holding company, founded 2023, owned by the two</small></div>
+<div class="into"><svg width="28" height="22" viewBox="0 0 28 22" aria-hidden="true"><path d="M14 2v16M6 11l8 8 8-8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>owns</div>
+<div class="newco">Iðnafl<small>one team of 25, one office in Kópavogur, one quality system</small></div>
+<div class="subs">
+<div class="sub"><b>Metatron</b><i>bought 2023 from its founders</i><br>Artificial turf and sports lighting; laid most turf pitches in Iceland</div>
+<div class="sub"><b>Gólflagnir</b><i>bought 2026; SS Gólf (2023) merged in</i><br>Epoxy and polyurethane industrial floors</div>
+<div class="sub"><b>Golfstofan</b><i>started 2025</i><br>Garden grass, golf greens and tees</div>
+<div class="sub"><b>Iðnafl eignir</b><i>started 2025</i><br>Equipment rental</div>
+</div>
+<div class="bs">
+<div class="assets"><b>What the group owns</b>Customers (municipalities, sports clubs, businesses), crews, equipment, stock and receivables. This is the collateral.</div>
+<div class="claims">
+<div class="eqy">Equity<small>Ármann + Guðni, through M Invest</small></div>
+<div class="dbt">Bank loan <span class="chip" style="background:rgba(255,255,255,.2);color:#fff">unknown</span><small>if there is one: secured on the assets, paid from the group's cash</small></div>
+</div>
+</div>
+<p class="line">Paid first: the bank. Then other creditors. Last: the owners, who get everything left. The debt/equity split is illustrative.</p>
+</div>
+</div>
+
+<div class="col">
+<h3>Lenders: the "bondholders"</h3>
+<div class="card bk"><b class="nm">The bank</b><div class="role">Debtholder <span class="chip likely">likely</span></div>
+<ul><li>Lends against the group's assets and cash flow</li><li>Gets interest and principal, first in line</li><li>No share of the upside</li><li>Protects itself with collateral, covenants and maybe personal guarantees <span class="chip unk">unknown</span></li></ul>
+<div class="flow">← Loan; repaid from the group's cash flow</div></div>
+<div class="card s"><b class="nm">Maybe also creditors</b><div class="role">Depends on the deals <span class="chip unk">unknown</span></div>
+<ul><li>Sellers, if part of a price was paid later</li><li>Guðni, if part of his money went in as a loan to M Invest</li><li>Leasing companies and suppliers</li></ul></div>
+</div>
+</div>
+<div class="under">
+<div class="card s"><b class="nm">The sellers</b><p>Metatron's founders and the owners of SS Gólf (2023) and Gólflagnir (2026). They got the purchase prices, including any premium. In the course they're the "target shareholders" (lesson 16).</p></div>
+<div class="card s"><b class="nm">The staff</b><p>Two firms became one team with shared overhead, and staff costs were cut <span class="chip told">you told me</span>. In the course that's operational engineering (lesson 13).</p></div>
+</div>
+</div>
+</section>
+
+<nav class="scroll" aria-label="Sections">
+<a href="#ops">How they operate</a>
+<a href="#pe">Is it really PE?</a>
+<a href="#who">Shareholder vs. bondholder</a>
+<a href="#lbo">A. The LBO</a>
+<a href="#fund">B. Fund setup</a>
+<a href="#agency">C. GP–LP agency</a>
+<a href="#value">D. Value</a>
+<a href="#pie">E. The pie</a>
+<a href="#debt">F. Debt markets</a>
+<a href="#links">Earlier modules</a>
+<a href="#exam">On the exam</a>
+<a href="#unknown">What to find out</a>
+<a href="#sources">Sources</a>
+</nav>
+
+<section class="band mod" id="ops">
+<div class="wrap read">
+<h2>How they operate: a buy-and-build, step by step</h2>
+<p>Strip away the names and it's the playbook PE firms run in fragmented trades. Buy a leading small firm as a platform, add firms in related trades, put them under one team and one set of systems, then use the platform to start new lines.</p>
+<ol class="tl">
+<li><span class="yr">Dec 2016</span><div><b>Guðni buys the majority of Epli's owner.</b> GE Capital buys a majority of Skakkiturn, Apple's agent in Iceland. The sellers keep a stake, and one stays on to work and sit on the board. <span class="lk">That's the PE technique of keeping the old owners in with some skin in the game, because they hold the private information (lessons 11, 13). Whether it was used at Iðnafl is not public.</span></div></li>
+<li><span class="yr">2014–2022</span><div><b>Ármann works in corporate advisory at Arion banki,</b> on the advisory side of deals like these. <span class="lk">A GP's typical background: he knows how deals are valued, financed and negotiated.</span></div></li>
+<li><span class="yr">Aug 2023</span><div><b>The new M Invest buys Metatron from its two founders, and also SS Gólf.</b> The Competition Authority approves the Metatron deal. <span class="lk">The platform deal. Founders of a small firm have no stock market to sell into, so a buyer like M Invest is their exit (lesson 15).</span></div></li>
+<li><span class="yr">May 2024</span><div><b>One team, one office.</b> The group moves into one office in Kópavogur, runs one quality system (ISO 9001, 45001 and 26000) and internal controls based on COSO. Staff costs are cut <span class="chip told">you told me</span>. <span class="lk">Operational and governance engineering: shared overhead and professional systems in former founder-run firms (lesson 13).</span></div></li>
+<li><span class="yr">2025</span><div><b>Two new businesses on the platform:</b> Golfstofan (garden grass, golf greens and tees) and Iðnafl eignir (equipment rental). <span class="lk">Organic growth using the same crews, equipment and customers. If Iðnafl eignir holds the group's equipment, that also puts the collateral in one place (Module 3).</span></div></li>
+<li><span class="yr">Mar 2026</span><div><b>Add-on: M Invest agrees to buy Gólflagnir</b>, an industrial floor company with revenue of 330 million ISK, profit of about 40 million and 11 full-time staff in 2024. SS Gólf is merged into it under the Gólflagnir name. The Competition Authority approves, noting the combined share of industrial floor laying is above 20%. <span class="lk">The classic add-on: buy a direct competitor, merge it into the existing unit, cut duplicated overhead. More market share also raises the question of pricing power (lesson 16).</span></div></li>
+<li><span class="yr">2026</span><div><b>Winning public tenders:</b> Ísafjarðarbær picks Metatron/Iðnafl for floodlights at Torfnes, at 56.6 million ISK, the lowest of four bids. <span class="lk">Much of the work is project-based and tendered by municipalities. Revenue is lumpy and seasonal, and the lowest bid wins, which is what a lender looks at when deciding how much the cash flow can carry.</span></div></li>
+</ol>
+<div class="simple">The pattern in one line: two experienced finance people, a holding company with no fixed life, a platform firm, add-ons in related trades, one team and one set of systems. The economics are private equity; the wrapper is a permanent holding company instead of a 10-year fund.</div>
+<p class="note">Headcount: Iðnafl's site says 25 people; an older Metatron page says 15. Gólflagnir's 11 staff would explain most of the jump.</p>
+</div>
+</section>
+
+<section class="band mod" id="pe">
+<div class="wrap read">
+<h2>Is this really private equity? Mostly, with two twists</h2>
+<p>There's no fund. M Invest is a holding company owned by the two partners, so it's a <b>permanent-capital buy-and-build</b>, closer to an investment holding company than to a KKR fund. The economics are PE's, but the wrapper is simpler.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Feature</th><th>Textbook PE fund</th><th>Iðnafl</th></tr></thead>
+<tbody>
+<tr><td data-l="Feature">Who brings the money</td><td data-l="Textbook">Many LPs (about 97.5%) plus the GP (2–2.5%)</td><td data-l="Iðnafl">Guðni and Ármann through M Invest; split not public</td></tr>
+<tr><td data-l="Feature">Who decides</td><td data-l="Textbook">The GP</td><td data-l="Iðnafl">Ármann day to day; probably both on big deals</td></tr>
+<tr><td data-l="Feature">Who runs the firms</td><td data-l="Textbook">Hired managers, monitored by the GP</td><td data-l="Iðnafl">Ármann himself: GP and managing director in one person</td></tr>
+<tr><td data-l="Feature">How many firms</td><td data-l="Textbook">10–20 portfolio firms, losses netted</td><td data-l="Iðnafl">A group of four in related trades</td></tr>
+<tr><td data-l="Feature">Life</td><td data-l="Textbook">10 years + 3, then the money must come back</td><td data-l="Iðnafl">No clock. One of Iðnafl's stated values is long-term thinking ("langtímaþenkjandi")</td></tr>
+<tr><td data-l="Feature">GP pay</td><td data-l="Textbook">2% fee + 20% carry over an 8% hurdle</td><td data-l="Iðnafl">Salary + his shares + maybe a promote</td></tr>
+<tr><td data-l="Feature">The vehicle</td><td data-l="Textbook">A limited partnership</td><td data-l="Iðnafl">M Invest ehf., a private limited company</td></tr>
+<tr><td data-l="Feature">The contract</td><td data-l="Textbook">The limited partnership agreement</td><td data-l="Iðnafl">A shareholder agreement between the two, if there is one</td></tr>
+</tbody></table></div>
+<div class="simple">Twist one: Ármann is GP and managing director at once, so nobody sits between the owners and management. Twist two: Guðni is a co-owner of M Invest, not a passive investor in a fund. He likely has a say in big decisions, so he's an LP in economics (capital, not management) but stronger than an LP in rights.</div>
+<p>Your guess was close: Ármann plays the GP and Guðni the LP. The one correction is that both sit in the same holding company as co-owners.</p>
+</div>
+</section>
+
+<section class="band mod" id="who">
+<div class="wrap">
+<div class="read">
+<h2>Who is the shareholder and who is the bondholder?</h2>
+<p><b>Shareholders: Ármann and Guðni, through M Invest.</b> They get whatever is left after the lenders are paid. The upside has no limit. M Invest and Iðnafl are private limited companies (ehf.), so the downside stops at what they put in, unless someone signed a personal guarantee.</p>
+<p><b>"Bondholder": the bank.</b> Small Icelandic companies don't issue bonds; they borrow from a bank, so the bank plays the bondholder's role. It gets its fixed payment first and nothing more. Others can hold debt too: the sellers if part of the price was deferred, and Guðni if part of his money was a shareholder loan. Then he'd be on both sides.</p>
+<div class="eq">Owners get max(V – D, 0) &nbsp;&nbsp; Bank gets min(V, D)</div>
+<p class="crs">V is what Iðnafl is worth when sold, D is the loan. The owners' payoff is a call option on Iðnafl with strike D, the same picture as Module 5.</p>
+<div class="simple">Simple terms: the bank wants its loan back and doesn't care how big Iðnafl gets. The owners want Iðnafl to get big and lose only what they put in if it fails.</div>
+</div>
+
+<h3 style="margin-top:24px">Who gets what when Iðnafl is sold</h3>
+<p class="note">Made-up numbers: Iðnafl is bought for 100. The loan is not paid down, interest is ignored, and the promote's hurdle is 8% a year over 5 years (×1.47).</p>
+<div class="calc">
+<div class="fig"><svg id="pay" role="img" aria-label="Payouts to the bank, Guðni and Ármann against the sale price of Iðnafl"></svg></div>
+<div class="ctl">
+<label for="debt">Loan, share of the price <span id="debtv">60%</span></label>
+<input type="range" id="debt" min="0" max="85" step="5" value="60">
+<label for="gshare">Guðni's share of the equity money <span id="gv">50%</span></label>
+<input type="range" id="gshare" min="10" max="90" step="10" value="50">
+<label for="exitv">Iðnafl sells for <span id="vv">150</span></label>
+<input type="range" id="exitv" min="20" max="250" step="5" value="150">
+<div class="seg" role="group" aria-label="Ármann's deal">
+<button type="button" id="p0" aria-pressed="true">Shares in line with cash</button>
+<button type="button" id="p1" aria-pressed="false">Plus 20% promote over the hurdle</button>
+</div>
+<div class="bars" id="bars"></div>
+<p class="note">Dashed box: money put in. Solid bar: money back.</p>
+<p class="say" id="say"></p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band mod" id="lbo">
+<div class="wrap read">
+<h2>The 19 PE lessons, at Iðnafl</h2>
+<p>The numbers match your Private Equity and LBOs page, so you can read the two side by side.</p>
+
+<p class="grp">A. Where private equity came from: the LBO</p>
+<div class="lesson"><div class="num">Lesson 1</div><div>
+<h3>An LBO: concentrated ownership plus heavy debt, repaid by the target</h3>
+<p class="crs"><b>Course:</b> buy the whole firm with little equity and a lot of debt, secured on its assets and paid from its own cash flow. Targets are mature firms with steady cash.</p>
+<p class="at"><b>At Iðnafl:</b> two owners through one holding company, so ownership is as concentrated as it gets. If M Invest or Iðnafl borrowed against the companies' assets and pays the loan from their cash flow, the companies are paying for their own purchase. That's the LBO move. Ármann leads and runs it, so it's closest to an MBO. The amount of debt is not public. Gólflagnir earned about 40 million on 330 million of revenue in 2024, and steady profit like that is exactly what a bank lends against.</p>
+<p class="chk"><b>Course link:</b> the bank lends that much only if pledgeable income is large: steady cash flow and tangible assets (equipment, stock, receivables). Your own notes already file this under LBOs: "An LBO is buying a company with debt. Iðnafl".</p>
+</div></div>
+
+<div class="lesson"><div class="num">Lesson 2</div><div>
+<h3>The debt is there to stop cash being wasted</h3>
+<p class="crs"><b>Course:</b> Jensen's free cash flow. Fixed debt payments take spare cash out of managers' hands, make the cost of capital visible and add a tax shield.</p>
+<p class="at"><b>At Iðnafl:</b> if there is acquisition debt, its payments leave little room for slack, which pushes the cost cuts that happened. One honest difference: Jensen's problem is a hired manager wasting the owners' cash. Ármann <i>is</i> an owner, so that problem was smaller to begin with. More of the gain comes from merging two cost bases; the debt adds the deadline. Interest on the loan is usually tax-deductible, which is the trade-off theory benefit.</p>
+</div></div>
+
+<div class="lesson"><div class="num">Lesson 3</div><div>
+<h3>Who pays: existing creditors can lose</h3>
+<p class="crs"><b>Course:</b> LBO bondholders lost about 6% while shareholders gained 36% (Warga & Welch). The fix is a change-in-control covenant, the poison put.</p>
+<p class="at"><b>At Iðnafl:</b> the old bank loans of Metatron, SS Gólf and Gólflagnir most likely had change-of-control clauses, so they were repaid when the companies were sold. That's the poison put working. The creditors who stay unprotected are suppliers, landlords and leasing companies: their claims now sit on a far more indebted firm. The <i>new</i> bank isn't a victim, because it priced the risk when it lent. But from then on the owners hold a call option (see the calculator), so the bank leans on collateral and covenants.</p>
+</div></div>
+
+<div class="lesson"><div class="num">Lesson 4</div><div>
+<h3>Sealed Air: an LBO done to yourself</h3>
+<p class="crs"><b>Course:</b> Sealed Air borrowed to pay a huge dividend with no change of owner. Debt as discipline and as a takeover defence. Negative book equity is fine if the market value is positive.</p>
+<p class="at"><b>At Iðnafl:</b> the move for later. Once the loans are paid down, Iðnafl could borrow again to pay M Invest a big dividend, a levered recap. It's the usual way owners take cash out without selling. The takeover-defence angle matters less because nobody can launch a hostile bid for a private firm.</p>
+</div></div>
+
+<div class="lesson" id="hist"><div class="num">Lesson 5</div><div>
+<h3>From raiders to PE: deals moved to private firms</h3>
+<p class="crs"><b>Course:</b> 1980s hostile LBOs of public cash cows, then after 2000 PE buying private firms and divisions. The conglomerates of the 1960s showed a diversification discount.</p>
+<p class="at"><b>At Iðnafl:</b> the small, private-to-private version, with no stock market involved. The conglomerate lesson is the one to think about. The group is turf, sports lighting, industrial floors, golf greens and equipment rental. They're all surfaces and installation for municipalities, clubs and businesses: related enough to share crews, equipment, tenders and back office, but different enough that most of the synergy is overhead, not production. Gólflagnir plus SS Gólf is the purest consolidation: two firms in the same trade.</p>
+<p class="chk"><b>So:</b> closer to a focused consolidation than a 1960s conglomerate. The diversification discount is the risk if the group drifts into unrelated businesses.</p>
+</div></div>
+</div>
+</section>
+
+<section class="band mod" id="fund">
+<div class="wrap read">
+<p class="grp">B. How a PE fund is built</p>
+<div class="lesson"><div class="num">Lesson 6</div><div>
+<h3>Private equity is finance that comes with control</h3>
+<p class="crs"><b>Course:</b> unlike a public share, PE money comes with control. It's illiquid, ownership is concentrated and valuation is hard.</p>
+<p class="at"><b>At Iðnafl:</b> textbook. Ármann provides money and runs the firm. There is no share price, so Iðnafl is worth whatever a buyer would pay. Selling a stake means finding that buyer yourself.</p>
+</div></div>
+
+<div class="lesson"><div class="num">Lesson 7</div><div>
+<h3>The fund is closed-end with a fixed life</h3>
+<p class="crs"><b>Course:</b> LPs commit money, the GP calls it as deals come, and the fund must pay back within about 10 years.</p>
+<p class="at"><b>At Iðnafl:</b> the biggest difference. No fund, no capital calls, no 10-year clock. Nothing forces an exit, so Guðni's way out depends entirely on the shareholder agreement: tag-along, drag-along, buyout clauses. That's even more illiquid than a fund. They also look like long-term holders: Guðni has owned Epli since 2016, and Iðnafl lists long-term thinking among its values.</p>
+</div></div>
+
+<div class="lesson"><div class="num">Lesson 8</div><div>
+<h3>The GP's pay: fee, carry and a small stake</h3>
+<p class="crs"><b>Course:</b> a 2% fee (no risk), 20% carry over a hurdle (a call option) and a 2–2.5% stake (both up- and downside, but small).</p>
+<p class="at"><b>At Iðnafl, the same three pieces:</b></p>
+<ul>
+<li><b>Ármann's salary</b> = the fee. Paid whatever happens.</li>
+<li><b>His shares</b> = the GP stake, probably much bigger than 2%. That's good: real downside.</li>
+<li><b>A promote</b> = the carry. If he got more shares than his cash paid for ("sweat equity") or a bonus above a target, that part is a call option. Flip the calculator to the promote and watch his line kink upward.</li>
+</ul>
+<p class="chk"><b>Note:</b> with shares strictly in line with cash and no promote, Ármann and Guðni have exactly the same payoff shape. The call-option conflict between them disappears; only the one against the bank is left.</p>
+</div></div>
+</div>
+</section>
+
+<section class="band mod" id="agency">
+<div class="wrap read">
+<p class="grp">C. The agency problem between GP and LPs</p>
+<div class="lesson"><div class="num">Lesson 9</div><div>
+<h3>LPs have fewer rights than a public shareholder</h3>
+<p class="crs"><b>Course:</b> no public information, no exit, no easy way to replace the GP.</p>
+<p class="at"><b>At Iðnafl:</b> Guðni gets the information that company law and the shareholder agreement give him, no more. He can't sell on a market. Selling his stake would mean finding a buyer for part of a private holding company. But as a co-owner of M Invest he probably sits on its board and can push back on big decisions, which is far more than an LP gets. Of the three LP weaknesses, illiquidity is the one that really applies to him.</p>
+</div></div>
+
+<div class="lesson"><div class="num">Lesson 10</div><div>
+<h3>Moral hazard: the GP gains from risk</h3>
+<p class="crs"><b>Course:</b> the GP picks the firms; with a call-option payoff it may pick risky ones. That's the Tirole model, with the GP as E.</p>
+<p class="at"><b>At Iðnafl:</b> picking firms never stops in a buy-and-build. Each add-on like Gólflagnir is a selection choice, so the fund version of the problem applies to every new deal. On top of that there's moral hazard in <i>running</i> the group:</p>
+<ul>
+<li><b>Ármann vs. Guðni:</b> effort, perks and related-party deals (the private benefit B in Tirole), plus risk-taking if he has a promote.</li>
+<li><b>Both owners vs. the bank:</b> equity is a call, so near distress the owners gain from gambling with the bank's money. That's risk shifting from Module 5.</li>
+</ul>
+<p class="chk"><b>Tirole mapping:</b> Ármann = E, Guðni and the bank = outside investors, B = private benefits of control. They anticipate it, so the cost falls back on Ármann through less money or tighter terms.</p>
+</div></div>
+
+<div class="lesson"><div class="num">Lesson 11</div><div>
+<h3>The setup is built to contain it</h3>
+<p class="crs"><b>Course:</b> the GP's own stake, carry with a hurdle, finite life plus reputation, no reinvestment, covenants in the partnership agreement.</p>
+<p class="at"><b>At Iðnafl, the equivalents:</b></p>
+<ul>
+<li><b>Ármann's own money</b> is the A from credit rationing: skin in the game.</li>
+<li><b>The shareholder agreement</b> is the partnership agreement. Vetoes on new debt, dividends, salaries and related-party deals are its covenants.</li>
+<li><b>A board seat for Guðni</b> is monitoring.</li>
+<li><b>Reputation:</b> Iceland is small and deals repeat. Ármann's next deal needs investors like Guðni.</li>
+<li><b>A dividend policy</b> forcing cash out plays the role of "no reinvestment" (Jensen).</li>
+</ul>
+</div></div>
+
+<div class="lesson"><div class="num">Lesson 12</div><div>
+<h3>More of the manager's own wealth in the deal means safer choices</h3>
+<p class="crs"><b>Course:</b> Bienz, Thorburn & Walz: GP managers with more of their wealth in the fund pick firms with lower asset betas.</p>
+<p class="at"><b>At Iðnafl:</b> the prediction is that if a big part of Ármann's personal wealth is in Iðnafl, and even more so if he personally guaranteed the loan, he runs it more carefully than a hired manager with options would. That protects both Guðni and the bank.</p>
+</div></div>
+</div>
+</section>
+
+<section class="band mod" id="value">
+<div class="wrap read">
+<p class="grp">D. Does PE create value?</p>
+<div class="lesson"><div class="num">Lesson 13</div><div>
+<h3>Three levers: financial, governance, operational</h3>
+<p class="crs"><b>Course:</b> leverage and equity incentives; board control and replacing management; operating expertise.</p>
+<ul>
+<li><b>Financial:</b> the bank loan, and an owner with most of his upside in equity.</li>
+<li><b>Governance:</b> the owner is the managing director. Founder-run firms got one set of controls: ISO 9001, 45001 and 26000 certification and internal control based on COSO. Several management teams became one, and the founders who sold left. Half of PE firms replace the team.</li>
+<li><b>Operational:</b> the lever Iðnafl pulled hardest. One team, one office, one quality system, cut staff costs, and SS Gólf merged into Gólflagnir. New lines (Golfstofan, equipment rental) run on the same platform.</li>
+</ul>
+</div></div>
+
+<div class="lesson"><div class="num">Lesson 14</div><div>
+<h3>Portfolio firms do get better</h3>
+<p class="crs"><b>Course:</b> operating margins and cash flow up. The Norwegian evidence: EBITDA/assets 44% above controls and tighter cash management, too large to be tax alone.</p>
+<p class="at"><b>At Iðnafl:</b> you'd look for margins up after the mergers and less cash tied up in stock and receivables. Gólflagnir's 2024 margin, about 12% (40 of 330), is the benchmark to beat once it's inside the group; the annual accounts would show it. One critique the course doesn't cover: when the gain comes mainly from cutting staff, part of it may be a transfer from employees rather than new value. Be ready to say that's outside the models.</p>
+</div></div>
+
+<div class="lesson"><div class="num">Lesson 15</div><div>
+<h3>PE is a financial intermediary for firms too small for markets</h3>
+<p class="crs"><b>Course:</b> PE is a third source of funding beside banks and stock markets, for firms too small to list.</p>
+<p class="at"><b>At Iðnafl:</b> Metatron, SS Gólf and Gólflagnir are exactly that. They were too small to list, and bank money alone is limited by pledgeable income. Metatron was sold by its two founders. Owners of firms like these have no stock market to sell into, so a buyer like M Invest is their exit. Two finance professionals with capital, plus a bank, did what neither market could.</p>
+</div></div>
+</div>
+</section>
+
+<section class="band mod" id="pie">
+<div class="wrap read">
+<p class="grp">E. Who gets the pie</p>
+<div class="lesson"><div class="num">Lesson 16</div><div>
+<h3>The sellers take a premium up front</h3>
+<p class="crs"><b>Course:</b> target shareholders got a 37% average premium; competition between buyers pushes it up.</p>
+<p class="at"><b>At Iðnafl the pie splits five ways:</b> the sellers (the price, at the start), the bank (interest, capped), Ármann (salary, shares, maybe a promote), Guðni (his shares), and the staff who left, who aren't in the course's pie at all. If few buyers were bidding, the premiums were smaller and more of the gain stays with Ármann and Guðni.</p>
+<p class="chk"><b>Market power:</b> after Gólflagnir the group has more than 20% of industrial floor laying, and the Competition Authority approved it. Some of the gain could come from customers through higher prices rather than from efficiency. Public tenders push the other way: Torfnes was won with the lowest of four bids.</p>
+</div></div>
+
+<div class="lesson"><div class="num">Lesson 17</div><div>
+<h3>Judge the return with PME, not IRR</h3>
+<p class="crs"><b>Course:</b> PME compares the fund's cash flows with the same money put in the stock index on the same dates. LPs should also get paid for illiquidity.</p>
+<p class="at"><b>At Iðnafl:</b> Guðni shouldn't ask whether he made money. He should ask whether he beat what the same krónur would have made in the Icelandic stock index over the same dates. And because he's locked in with no clock, he should demand more than the index.</p>
+</div></div>
+
+<div class="lesson"><div class="num">Lesson 18</div><div>
+<h3>Phalippou: LPs got the market return while GPs got rich on fees</h3>
+<p class="crs"><b>Course:</b> since 2006, PE funds returned about the same as public equity, and $230bn of carry went to a few people.</p>
+<p class="at"><b>At Iðnafl:</b> with no fund there's no 2% fee and no 20% carry, unless Ármann's salary or promote is the fee in disguise. So Guðni keeps more of what the firm earns. The price is that he holds one company with no spreading of risk.</p>
+</div></div>
+</div>
+</section>
+
+<section class="band mod" id="debt">
+<div class="wrap read">
+<p class="grp">F. The debt markets that fund buyouts</p>
+<div class="lesson"><div class="num">Lesson 19</div><div>
+<h3>Levered loans, covenant-lite and private debt</h3>
+<p class="crs"><b>Course:</b> syndicated loans to firms with debt above 4× EBITDA, 80% covenant-light, often packaged into CLOs. Private debt funds fill the gap.</p>
+<p class="at"><b>At Iðnafl:</b> most likely a plain loan from one bank, with collateral and covenants (equity ratio, debt/EBITDA). That's the Nordea model, the opposite of covenant-light. If the debt was above 4× EBITDA it's "highly levered" by that definition, but nobody syndicated it or sold it on. One bank can watch and renegotiate, which avoids the collective action problem.</p>
+</div></div>
+</div>
+</section>
+
+<section class="band mod" id="links">
+<div class="wrap">
+<h2>Earlier modules, at Iðnafl</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Idea</th><th>At Iðnafl</th></tr></thead>
+<tbody id="lk"></tbody>
+</table></div>
+</div>
+</section>
+
+<section class="band mod" id="exam">
+<div class="wrap read">
+<h2>Using Iðnafl on the exam</h2>
+<p>The key rewards economic intuition. Answer in the course's terms first (GP, LP, carry, pledgeable income), then add Iðnafl in one or two lines as an illustration. Don't build the answer on facts you're not sure of.</p>
+<h3>2024 Q3: the GP–LP problem and how the setup handles it</h3>
+<p>The LPs put in almost all the money but the GP controls which firms are bought, how they're run and when they're sold. LPs lack public information, an exit and the power to replace the GP. The GP's fee and carry reward risk and size, not LP returns. The setup answers with the GP's own stake, carry over a hurdle with whole-fund netting, a fixed life with no reinvestment, reputation for the next fund, and covenants in the agreement.</p>
+<p><i>Illustration:</i> "In a permanent-capital buy-and-build like Iðnafl, the GP is also the managing director and there is no fund life to force an exit. The investor relies on the GP's own stake, a board seat and the shareholder agreement instead of a fixed fund life and reputation for the next fund."</p>
+<h3>2025 Q4b: picking risky firms as moral hazard</h3>
+<p>Same model, with the GP as E. At Iðnafl every add-on is a selection choice; a GP with a promote would gain from riskier add-ons. It also shows the other version: once the owners' equity is a call on Iðnafl, near distress they gain from risk at the bank's expense, which is why the bank asks for collateral and covenants.</p>
+</div>
+</section>
+
+<section class="band mod" id="unknown">
+<div class="wrap read">
+<h2>What would make the case exact</h2>
+<p>These details aren't known. Each one changes which lesson applies most:</p>
+<ul>
+<li>How M Invest's equity is split between Ármann and Guðni, and whether Ármann got a promote or sweat equity (lessons 8, 10).</li>
+<li>Whether there is acquisition debt, and whether it sits on M Invest or on Iðnafl (lessons 1, 3).</li>
+<li>The prices paid for Metatron, SS Gólf and Gólflagnir. The Competition Authority's Gólflagnir decision may have more detail (lesson 16).</li>
+<li>How big the loan is against EBITDA, and which covenants it has (lesson 19).</li>
+<li>Whether Ármann signed a personal guarantee (lessons 10, 12; risk shifting).</li>
+<li>Whether the sellers were paid in full or kept a stake, as at Epli (lessons 11, 16).</li>
+<li>Who sits on the M Invest and Iðnafl boards (lessons 9, 11).</li>
+<li>What the exit plan is: sell, recap or hold (lessons 4, 7).</li>
+</ul>
+</div>
+</section>
+
+<section class="band mod" id="sources">
+<div class="wrap read">
+<h2>Sources</h2>
+<ul class="src">
+<li><a href="https://www.vb.is/frettir/gudni-rafn-og-armann-andri-kaupa-metatron/">Viðskiptablaðið, 23 Aug 2023: Guðni Rafn og Ármann Andri kaupa Metatron</a></li>
+<li><a href="https://vb.is/frettir/idnafl-kaupir-golflagnir/">Viðskiptablaðið, 30 Mar 2026: Iðnafl kaupir Gólflagnir</a></li>
+<li><a href="https://idnafl.is/">idnafl.is</a> and <a href="https://metatron.is/stadsetning/">metatron.is: Um okkur</a></li>
+<li><a href="https://kvika.is/frettir/kvika-radgjafi-ge-capital-vid-kaup-a-epli/">Kvika, 2 Dec 2016: Kvika ráðgjafi GE Capital við kaup á Epli</a></li>
+<li><a href="https://www.visir.is/g/20222343327d/gudni-og-sigurdur-reka-fjarfestingafelag-med-atta-milljarda-i-eigid-fe">Innherji, 24 Nov 2022: Guðni og Sigurður reka fjárfestingafélag með átta milljarða í eigið fé</a></li>
+<li><a href="https://skel.is/um-skel/stjorn">SKEL: board of directors</a></li>
+<li><a href="https://bb.is/2026/05/torfnes-566-m-kr-i-vallarlysingu/">Bæjarins besta, 2026: Torfnes, 56,6 m.kr. í vallarlýsingu</a></li>
+</ul>
+<footer><p style="margin-top:18px">Study notes for Topics in Corporate Finance, Module 10. Built on the Private Equity and LBOs page. Public facts come from the sources above; anything marked likely or unknown is not public.</p></footer>
+</div>
+</section>
+
+<script>
+{
+const links=[
+["Credit rationing (Module 2)","Ármann is E. His own money A raises what Guðni and the bank will put in. Without enough A the deal doesn't happen, even if merging has NPV > 0."],
+["Monitoring (Module 3)","The bank's reporting and covenants, and Guðni's board seat if he has one. It pays because their stakes are large."],
+["Collateral (Module 3)","Turf-laying and flooring equipment, stock and receivables, maybe gathered in Iðnafl eignir. Their value is uncertain: when municipalities cut construction budgets, used equipment sells cheap, exactly when default is likely."],
+["Debt overhang (Module 4)","Every add-on like Gólflagnir needs new money. If existing loans take the add-on's cash first, new money is hard to find. One bank, or buying through M Invest rather than the indebted company, gets around it."],
+["Overborrowing (Module 4)","A covenant capping new debt stops the owners from borrowing more and diluting the bank's claim."],
+["Risk shifting (Module 5)","The owners' equity is a call with strike D. A personal guarantee from Ármann removes limited liability and with it most of the incentive."],
+["Marriott (Module 6)","The mirror image: Marriott split one firm to get the debt off its growth business, while Iðnafl merged two to cut costs. Both show the wrapper matters once there are frictions."],
+["Jensen, free cash flow (Module 7)","Loan payments take spare cash away and force cost discipline."],
+["Nordea (Module 9)","One bank, collateral, covenants and an eye on the owners behind the company. The same toolbox Iðnafl's bank probably uses."],
+["Trade-off theory (Module 1)","Interest tax shield against distress costs. A merged firm with steadier cash flow can carry more debt."]
+];
+document.getElementById('lk').innerHTML=links.map(r=>`<tr><td data-l="Idea"><b>${r[0]}</b></td><td data-l="At Iðnafl">${r[1]}</td></tr>`).join('');
+
+const P=100,H=1.47,PR=.2,VMAX=250;
+const $=id=>document.getElementById(id);
+const dS=$('debt'),gS=$('gshare'),vS=$('exitv'),svg=$('pay');
+let promo=false;
+const split=(V,d,g,pr)=>{const D=d*P/100,E0=P-D,bank=Math.min(V,D),eq=Math.max(V-D,0),X=pr?Math.max(eq-H*E0,0):0,base=eq-X;return{D,E0,bank,eq,X,gu:g*base+g*(1-PR)*X,ar:(1-g)*base+(1-g)*(1-PR)*X+PR*X,cg:g*E0,ca:(1-g)*E0}};
+const f=x=>{const r=Math.round(x*10)/10;return String(r)};
+const m=(o,i)=>i>0?'×'+(o/i).toFixed(2):'–';
+const draw=()=>{
+const W=svg.clientWidth,Ht=svg.clientHeight;if(!W||!Ht)return;
+const d=+dS.value,g=+gS.value/100,V=+vS.value;
+const L=44,R=66,T=18,B=44;
+const x=v=>L+v/VMAX*(W-L-R),y=v=>Ht-B-v/VMAX*(Ht-T-B);
+const narrow=W<520;let s='';
+const xt=narrow?[0,100,200]:[0,50,100,150,200,250];
+s+=[50,100,150,200,250].map(t=>`<line x1="${L}" x2="${W-R}" y1="${y(t)}" y2="${y(t)}" stroke="var(--rule)"/><text x="${L-8}" y="${y(t)+4}" text-anchor="end" fill="var(--mute)">${t}</text>`).join('');
+s+=xt.map(t=>`<text x="${x(t)}" y="${y(0)+19}" text-anchor="middle" fill="var(--mute)">${t}</text>`).join('');
+s+=`<line x1="${L}" x2="${W-R}" y1="${y(0)}" y2="${y(0)}" stroke="var(--mute)"/>`;
+s+=`<text x="${L}" y="${Ht-6}" fill="var(--mute)">Iðnafl sells for</text>`;
+s+=`<line x1="${x(P)}" x2="${x(P)}" y1="${y(0)}" y2="${T}" stroke="var(--mute)" stroke-dasharray="3 4"/><text x="${x(P)+6}" y="${T+12}" fill="var(--mute)">bought for 100</text>`;
+const ser=[["bank","var(--blue)","Bank",""],["gu","var(--gold)","Guðni",""],["ar","var(--lava)","Ármann","6 4"]];
+const ends=[];
+ser.forEach(([k,c,n,da])=>{let pts=[];for(let v=0;v<=VMAX;v+=2.5)pts.push(`${x(v).toFixed(1)},${y(split(v,d,g,promo)[k]).toFixed(1)}`);s+=`<polyline points="${pts.join(' ')}" fill="none" stroke="${c}" stroke-width="3" stroke-linejoin="round" ${da?`stroke-dasharray="${da}"`:''}/>`;ends.push({n,c,yy:y(split(VMAX,d,g,promo)[k])})});
+ends.sort((a,b)=>a.yy-b.yy);for(let i=1;i<ends.length;i++)if(ends[i].yy-ends[i-1].yy<16)ends[i].yy=ends[i-1].yy+16;
+const over=ends[ends.length-1].yy-(y(0)-2);if(over>0)ends.forEach(e=>e.yy-=over);
+s+=ends.map(e=>`<text x="${W-R+6}" y="${e.yy+4}" fill="${e.c}" font-weight="600">${e.n}</text>`).join('');
+const r=split(V,d,g,promo);
+s+=`<line x1="${x(V)}" x2="${x(V)}" y1="${y(0)}" y2="${T+20}" stroke="var(--ink)" stroke-width="1.5" opacity=".5"/>`;
+[[r.bank,'var(--blue)'],[r.gu,'var(--gold)'],[r.ar,'var(--lava)']].forEach(([v,c])=>{s+=`<circle cx="${x(V)}" cy="${y(v)}" r="5.5" fill="${c}" stroke="var(--card)" stroke-width="2"/>`});
+svg.innerHTML=s;
+};
+const upd=()=>{
+const d=+dS.value,g=+gS.value/100,V=+vS.value,r=split(V,d,g,promo);
+$('debtv').textContent=d+'%';$('gv').textContent=Math.round(g*100)+'%';$('vv').textContent=V;
+const rows=[["Bank","var(--blue)",r.D,r.bank],["Guðni","var(--gold)",r.cg,r.gu],["Ármann","var(--lava)",r.ca,r.ar]];
+const mx=Math.max(...rows.map(q=>Math.max(q[2],q[3])),1);
+$('bars').innerHTML=rows.map(([n,c,i,o])=>`<div class="br" style="--c:${c}"><span class="who">${n}</span><div class="trk"><div class="in" style="width:${i/mx*100}%"></div><div class="out" style="width:${o/mx*100}%"></div></div><span class="val">${f(i)} → ${f(o)} <b>${m(o,i)}</b></span></div>`).join('');
+let t;
+if(d===0)t=`No loan: the owners carry all the risk, and the equity grows only as fast as the business, ×${(V/P).toFixed(2)}.`;
+else if(V<r.D)t=`Iðnafl sells for ${V}, less than the ${f(r.D)} loan. The bank takes everything and loses ${f(r.D-V)}. Ármann and Guðni lose all they put in, but no more: limited liability. A personal guarantee from Ármann would change that.`;
+else t=`The business sold for ×${(V/P).toFixed(2)} what it cost, but the owners' equity made ×${(r.eq/r.E0).toFixed(2)}. That's leverage. The bank gets its ${f(r.D)} back and not a króna more.`;
+if(promo&&r.X>0)t+=` Ármann's promote adds ${f(PR*r.X)} on top of his shares: that's the carry, a call option.`;
+else if(promo&&V>=r.D)t+=` The hurdle isn't reached, so the promote pays nothing yet.`;
+$('say').textContent=t;
+$('p0').setAttribute('aria-pressed',String(!promo));$('p1').setAttribute('aria-pressed',String(promo));
+draw();
+};
+[dS,gS,vS].forEach(el=>el.addEventListener('input',upd));
+$('p0').addEventListener('click',()=>{promo=false;upd()});
+$('p1').addEventListener('click',()=>{promo=true;upd()});
+const ro=new ResizeObserver(draw);ro.observe(svg);
+upd();
+}
+</script>
+</body>
+</html>

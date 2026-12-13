@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marriott Split Lessons</title>
+<meta name="claude:search" content="Study notes on the 1992 Marriott Corporation restructuring case: eleven lessons first, past exam questions that use the same ideas, then the case retold simply. A drawing shows one company splitting into a fee business and a debt-laden property company. Covers debt overhang, spin-offs, wealth transfer from bondholders, event risk covenants and fraudulent conveyance, with a one-line answer to each hand-in question.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a study document, calm and exact, lessons before story
+   IDEA two hotel buildings drawn as a balance sheet: the floors are the businesses, the slab underneath is the debt
+   PICTURE one company standing on a debt slab, then MI on a thin slab and Host on the thick one
+   COLOUR white ground, lobby green for MI and growth, brick for Host and property, slate slab for debt
+   TYPE Source Serif 4 headings + Inter text, the same pair as the Nordea notes
+   LAYOUT title and figures across a green band, the split drawing full width, then lessons in one reading column with numbers in a gutter */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1311);--ink:light-dark(#121a17,#e3ebe7);--mute:light-dark(#53615b,#9db0a7);--rule:light-dark(#dae3de,#23302b);--green:light-dark(#17573f,#6cc39b);--greenf:light-dark(#edf5f1,#122019);--brick:light-dark(#a2482a,#ec8f68);--blue:light-dark(#2f5f8f,#7eaee0);--ochre:light-dark(#8a6414,#e0b04f);--slab:light-dark(#262a30,#48505b);--card:light-dark(#ffffff,#121a17)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;letter-spacing:-.015em;line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,4.6vw,50px)}
+h2{font-size:clamp(22px,2.6vw,28px);margin:0 0 14px}
+h3{font-size:20px;margin:0 0 8px}
+a{color:var(--green)}
+p{margin:0 0 10px}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.read{max-width:860px}
+header.band{background:light-dark(#17573f,#0f2e23);color:#fff;padding-bottom:28px}
+header .lede{font-size:18px;max-width:64ch;margin:14px 0 0;color:#e4f1ea}
+header .src{font-size:14px;color:#c4ddd0;margin:10px 0 0}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:1px;background:rgba(255,255,255,.25);margin-top:26px;border:1px solid rgba(255,255,255,.25)}
+.figs div{background:light-dark(#17573f,#0f2e23);padding:12px 14px}
+.figs b{display:block;font:600 clamp(19px,2.1vw,23px)/1.15 "Source Serif 4",Georgia,serif}
+.figs span{font-size:13px;color:#cfe5d9}
+.diag{background:var(--greenf)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.9fr);gap:18px;align-items:end;margin-top:8px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:end;position:relative}
+.cap{font-weight:600;font-size:15px;margin:0 0 8px;color:var(--mute)}
+.bld{display:flex;flex-direction:column}
+.roof{font:600 17px/1.2 "Source Serif 4",Georgia,serif;padding:10px 12px;border-radius:8px 8px 0 0;color:#fff;background:var(--c)}
+.fl{position:relative;display:flex;align-items:center;padding:0 12px;font-size:14px;font-weight:500;color:#fff;background:var(--c);border-top:2px solid rgba(255,255,255,.35)}
+.fl span{background:var(--c);padding:3px 0;position:relative;z-index:1;max-width:62%}
+.fl::after{content:"";position:absolute;right:10px;top:10px;bottom:10px;width:30%;background:repeating-linear-gradient(90deg,rgba(255,255,255,.55) 0 9px,transparent 9px 16px),repeating-linear-gradient(0deg,transparent 0 6px,var(--c) 6px 12px);background-blend-mode:normal;opacity:.55}
+.g{--c:var(--green)}.b{--c:var(--brick)}
+.slab{background:var(--slab);color:#fff;font-size:14px;font-weight:600;padding:0 12px;display:flex;align-items:center;border-radius:0 0 4px 4px;box-shadow:0 6px 0 -2px color-mix(in srgb,var(--slab) 35%,transparent)}
+.ground{height:3px;background:var(--mute);opacity:.4;margin-top:8px;border-radius:2px}
+.under{font-size:14px;color:var(--mute);margin:8px 0 0;min-height:3.2em}
+.arrow{align-self:center;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--green);font-weight:600;font-size:14px;padding-bottom:60px}
+.arrow svg{width:56px;height:20px}
+.link{grid-column:1/-1;display:flex;align-items:center;gap:10px;font-size:14px;color:var(--ink);background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:8px 12px}
+.link i{font-style:normal;color:var(--green);font-weight:700}
+@media(max-width:760px){.split{grid-template-columns:minmax(0,1fr)}.arrow{flex-direction:row;padding:0;justify-self:start}.arrow svg{transform:rotate(90deg);width:28px}}
+@media(max-width:440px){.pair{gap:10px}.fl::after{display:none}.fl span{max-width:none}.roof{font-size:15px}}
+nav.toc{background:var(--bg);border-bottom:1px solid var(--rule);z-index:5}
+nav.toc .scroll{display:flex;gap:4px;padding:8px max(5vw,16px);overflow-x:auto;scrollbar-width:thin}
+nav.toc a{flex:none;font-size:14px;text-decoration:none;color:var(--ink);padding:9px 11px;border-radius:6px}
+nav.toc a:hover{background:var(--greenf);color:var(--green)}
+@media(min-width:900px){nav.toc{position:sticky;top:0}}
+.note{font-size:14px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 4px}
+.chips button{font:500 14px/1 Inter,sans-serif;min-height:40px;padding:0 14px;border-radius:20px;border:1.5px solid var(--c);background:transparent;color:var(--c);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--c);color:var(--bg)}
+.chips button:focus-visible,nav.toc a:focus-visible{outline:2px solid var(--brick);outline-offset:2px}
+[data-k=ov]{--c:var(--green)}[data-k=wt]{--c:var(--brick)}[data-k=val]{--c:var(--blue)}[data-k=law]{--c:var(--ochre)}
+section{border-top:1px solid var(--rule);padding-top:30px;margin-top:34px}
+.lesson{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:0 14px;padding:22px 0;border-bottom:1px dashed var(--rule);transition:opacity .2s}
+.lesson>.num{font:700 34px/1 "Source Serif 4",Georgia,serif;color:var(--brick);font-variant-numeric:tabular-nums}
+.lesson .say{font-size:17px}
+.lesson ul{margin:4px 0 10px;padding-left:1.2em}
+.lesson li{margin:3px 0}
+.lesson .ex{border-left:3px solid var(--green);background:var(--greenf);padding:10px 14px;margin:10px 0;font-size:15px}
+.lesson .ln{font-size:15px;color:var(--mute)}
+.lesson .ln b{color:var(--ink)}
+.tags{margin:10px 0 0}
+.t{display:inline-block;font-size:12.5px;font-weight:600;padding:1px 8px;border-radius:10px;margin:0 6px 4px 0;color:var(--c);border:1px solid var(--c);white-space:nowrap}
+.q{--c:var(--mute)}
+body[data-f] .lesson{opacity:.28}
+body[data-f=ov] .lesson[data-t~=ov],body[data-f=wt] .lesson[data-t~=wt],body[data-f=val] .lesson[data-t~=val],body[data-f=law] .lesson[data-t~=law]{opacity:1}
+@media(max-width:600px){.lesson{grid-template-columns:2.2em minmax(0,1fr);gap:0 10px}.lesson>.num{font-size:26px}}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:14px}
+td.sg{font:700 18px/1.2 "Source Serif 4",Georgia,serif;text-align:center;width:2.4em}
+.plus{color:var(--green)}.minus{color:var(--brick)}
+.meter{display:flex;gap:3px;padding-top:6px}
+.meter i{width:14px;height:8px;border-radius:2px;background:var(--rule)}
+.meter i.on{background:var(--c)}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:0 16px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.tl b{font:600 22px/1.15 "Source Serif 4",Georgia,serif;color:var(--green);white-space:nowrap}
+.tl li.hot b{color:var(--brick)}
+@media(max-width:600px){.tl li{grid-template-columns:minmax(0,1fr)}.tl b{font-size:19px}}
+.gl td:first-child{font-weight:600;width:8.5em}
+.qa td:first-child{font-weight:700;color:var(--brick);width:2.6em;font-variant-numeric:tabular-nums}
+.qa td:last-child{white-space:nowrap}
+.callout{background:var(--greenf);border-left:3px solid var(--brick);padding:12px 16px;margin:14px 0;font-size:15px}
+.callout ul{margin:8px 0 0;padding-left:1.2em}
+.callout li{margin:4px 0}
+#ex td:first-child{white-space:nowrap;font-weight:600}
+footer{color:var(--mute);font-size:14px}
+@media(max-width:600px){table{font-size:14px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start;width:auto}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mute);font-size:13px;font-weight:600}.stack td:empty{display:none}.stack td.sg{text-align:start}}
+@media(prefers-reduced-motion:reduce){.lesson{transition:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <h1>Marriott's split: the lessons</h1>
+  <p class="lede">In 1992 Marriott's CFO, Stephen Bollenbach, proposed cutting the company in two: one firm that manages hotels and can grow, and one that owns the hotels and keeps almost all the old debt. The stock rose and the bonds fell. The course uses it as a controversial fix for debt overhang: it frees the growth business by leaving the bondholders behind.</p>
+  <p class="src">Study notes for the HBS case Marriott Corporation (A) and its ten hand-in questions. Lessons first, the case retold simply after.</p>
+  <div class="figs">
+   <div><b>Debt overhang</b><span>Growth stalled, not survival at risk</span></div>
+   <div><b>Spin-off</b><span>MI shares paid out to shareholders</span></div>
+   <div><b>About $3 bn</b><span>Debt, left mostly with Host Marriott</span></div>
+   <div><b>Stock up, bonds down</b><span>On the October 1992 announcement</span></div>
+   <div><b>No event risk covenants</b><span>Nothing in the bonds stopped it</span></div>
+  </div>
+ </div>
+</header>
+
+<div class="band diag" id="split">
+ <div class="wrap">
+  <h2>One company in, two out: the debt stays with the hotels</h2>
+  <div class="split" role="img" aria-label="Before: Marriott Corporation, with a fee business and hotels on top of a large debt slab. After: Marriott International, the fee business on a thin slab of debt, and Host Marriott, the hotels on a thick slab carrying most of the debt.">
+   <div>
+    <p class="cap">Before, 1992</p>
+    <div class="bld">
+     <div class="roof" style="--c:var(--slab)">Marriott Corporation</div>
+     <div class="fl g" style="height:64px"><span>Manages hotels for fees</span></div>
+     <div class="fl b" style="height:84px"><span>Owns hotels and land</span></div>
+     <div class="slab" style="height:58px">Debt, about $3 bn</div>
+    </div>
+    <div class="ground"></div>
+    <p class="under">Shareholders own all of it. Bondholders are paid from all of it.</p>
+   </div>
+   <div class="arrow"><svg viewBox="0 0 56 20" aria-hidden="true"><path d="M2 10H48M40 3L50 10L40 17" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Project Chariot</div>
+   <div>
+    <p class="cap">After, October 1993</p>
+    <div class="pair">
+     <div>
+      <div class="bld">
+       <div class="roof g">Marriott International</div>
+       <div class="fl g" style="height:118px"><span>Manages and franchises hotels, runs food and senior living services</span></div>
+       <div class="slab" style="height:22px">Little debt</div>
+      </div>
+      <div class="ground"></div>
+      <p class="under">New firm. Its shares go to Marriott shareholders as a dividend.</p>
+     </div>
+     <div>
+      <div class="bld">
+       <div class="roof b">Host Marriott</div>
+       <div class="fl b" style="height:84px"><span>Owns hotels, land, airport and tollroad concessions</span></div>
+       <div class="slab" style="height:56px">Most of the debt</div>
+      </div>
+      <div class="ground"></div>
+      <p class="under">The old company, renamed. The bondholders stay here.</p>
+     </div>
+     <p class="link"><i>⇄</i>MI manages Host's hotels under long-term contracts and gives Host a standby credit line.</p>
+    </div>
+   </div>
+  </div>
+ </div>
+</div>
+
+<nav class="toc" aria-label="Sections"><div class="scroll">
+ <a href="#split">The split</a><a href="#lessons">Lessons</a><a href="#exam">On the exam</a><a href="#ledger">Value ledger</a><a href="#case">The case, simply</a><a href="#who">Who gets what</a><a href="#questions">The ten questions</a><a href="#terms">Terms</a>
+</div></nav>
+
+<main class="band">
+<div class="wrap read">
+
+<section id="lessons" style="border:0;margin:0;padding:0">
+ <h2>Eleven lessons</h2>
+ <p class="note">Highlight the lessons about:</p>
+ <div class="chips" id="chips">
+  <button type="button" id="f-ov" data-k="ov" aria-pressed="false">Debt overhang</button>
+  <button type="button" id="f-wt" data-k="wt" aria-pressed="false">Shareholders vs bondholders</button>
+  <button type="button" id="f-val" data-k="val" aria-pressed="false">Value created or destroyed</button>
+  <button type="button" id="f-law" data-k="law" aria-pressed="false">Covenants and the law</button>
+ </div>
+
+ <article class="lesson" data-t="ov">
+  <div class="num">1</div>
+  <div>
+   <h3>Debt overhang can freeze a healthy business</h3>
+   <p class="say">Marriott's trouble was not a bad business. Old debt had a senior claim on every dollar the firm earned, so anyone funding a new project would partly be paying off the old bondholders. Good projects stopped getting financed.</p>
+   <p class="ex"><b>In Marriott.</b> The management business wins contracts by helping hotel owners with money: loans, guarantees, small equity stakes. With about $3 bn of debt, property values falling and the rating cut, Marriott could not fund that support at a sensible price, so growth stopped.</p>
+   <p class="ln"><b>Course link.</b> Module 4: new investors get only R − B/p − D in success, so they break even only if p<sub>H</sub>(R − B/p − D) ≥ I. When p<sub>H</sub>D &gt; −A<sub>min</sub> the project dies, even though it has positive NPV. The old debt works as a tax on new cash flows.</p>
+   <p class="ln"><b>Survival?</b> No. The fee business generated cash and interest was being paid. The restructuring was needed for growth, not to avoid default.</p>
+   <div class="tags"><span class="t" data-k="ov">Debt overhang</span><span class="t q">Q1</span><span class="t q">Q2</span><span class="t q">Exam 2023</span></div>
+  </div>
+ </article>
+
+ <article class="lesson" data-t="ov">
+  <div class="num">2</div>
+  <div>
+   <h3>Overhang is a renegotiation problem, and public bonds almost can't be renegotiated</h3>
+   <p class="say">The textbook fix is for old creditors to cut their claim so new money can come in. They gain from it, because the new project's surplus goes partly to them. But each creditor would rather the others gave way.</p>
+   <ul>
+    <li><b>Holdouts.</b> With thousands of bondholders, each one hopes to keep full value while the rest take the cut.</li>
+    <li><b>The law.</b> The US Trust Indenture Act needs every holder's consent to change principal, coupon or maturity. Only exchange offers and bankruptcy get around it.</li>
+   </ul>
+   <p class="ex"><b>In Marriott.</b> Most of the debt was widely held public bonds. A deal with all of them was not realistic, so Bollenbach went around them instead of through them.</p>
+   <p class="ln"><b>Course link.</b> Module 4: to avoid overhang up front, use less debt, bank debt rather than bonds, few lenders, long-horizon investors, or project finance.</p>
+   <div class="tags"><span class="t" data-k="ov">Debt overhang</span><span class="t q">Q1</span></div>
+  </div>
+ </article>
+
+ <article class="lesson" data-t="ov">
+  <div class="num">3</div>
+  <div>
+   <h3>The way around: put the growth business in a firm the old debt can't reach</h3>
+   <p class="say">Overhang only bites because the new project's cash can't be kept apart from the old assets' cash. Put the project in a separate firm with no old debt and it can be financed on its own merits. A spin-off does exactly that.</p>
+   <p class="ex"><b>In Marriott.</b> Marriott Corporation pays out shares of a new company, Marriott International, to its own shareholders as a special dividend, then renames itself Host Marriott. No cash changes hands; shareholders own both firms. The old bonds stay with Host.</p>
+   <p class="ln"><b>Name it (Q3).</b> A <b>spin-off</b>. In Damodaran's terms: a <em>split-off</em> lets shareholders swap parent shares for subsidiary shares; a <em>split-up</em> dissolves the parent into several firms; an <em>equity carve-out</em> sells subsidiary shares to the public for cash. Marriott's parent lives on as Host, so it is a spin-off, although it splits the whole company.</p>
+   <div class="tags"><span class="t" data-k="ov">Debt overhang</span><span class="t q">Q3</span></div>
+  </div>
+ </article>
+
+ <article class="lesson" data-t="ov val">
+  <div class="num">4</div>
+  <div>
+   <h3>The split puts debt where theory says it belongs: on assets in place, not on growth options</h3>
+   <p class="say">Trade-off theory: growth firms should borrow little, because their value is lost in distress and their growth options make poor collateral. Firms with tangible assets in place can carry debt. The old Marriott mixed the two; the split sorts them.</p>
+   <ul>
+    <li><b>MI</b> is the growth firm: value in contracts, brand and people. Little debt, so no overhang on its new projects.</li>
+    <li><b>Host</b> is assets in place: buildings and land that can be pledged. It takes the debt.</li>
+   </ul>
+   <p class="ex"><b>The catch.</b> Collateral is worth least exactly when it is needed. Hotels lose value in the same downturn that pushes Host towards default, and the natural buyers, other hotel owners, are hit at the same moment. That is what happened to Marriott in 1990–91.</p>
+   <p class="ln"><b>Course link.</b> Module 1 trade-off theory; Module 3 and lecture 2 on collateral and pledgeable income: tangible assets raise how much can be pledged to investors.</p>
+   <div class="tags"><span class="t" data-k="ov">Debt overhang</span><span class="t" data-k="val">Value</span><span class="t q">Exam 2023</span><span class="t q">Exam 2025</span></div>
+  </div>
+ </article>
+
+ <article class="lesson" data-t="val">
+  <div class="num">5</div>
+  <div>
+   <h3>Cutting the pie into two slices makes no extra pie</h3>
+   <p class="say">Management argued that two clean companies would each be understood and valued for what they are: MI as a high-return fee business that needs little capital, Host as a property company run for cash until the market recovers.</p>
+   <p class="ex"><b>Verdict: only partly.</b> "The market will pay more for the pieces" is weak on its own. Under Modigliani-Miller, investors can already hold any mix of the two businesses they like; splitting cash flows does not create value. The split creates value only where it changes something real: investment that now happens (lesson 3), better information for investors and lenders, sharper focus and incentives (lesson 6).</p>
+   <div class="tags"><span class="t" data-k="val">Value</span><span class="t q">Q4</span></div>
+  </div>
+ </article>
+
+ <article class="lesson" data-t="val">
+  <div class="num">6</div>
+  <div>
+   <h3>The real gains come from investment, information and incentives</h3>
+   <ul>
+    <li><b>Investment unlocked.</b> MI's fee income is now pledgeable to new investors without old bondholders ahead of them. This is the big one.</li>
+    <li><b>Information.</b> Fee income and property values are reported apart, so each is priced on its own risk. Less asymmetric information means cheaper outside money.</li>
+    <li><b>Incentives.</b> Managers' shares and options track the business they actually run.</li>
+    <li><b>Debt as discipline at Host.</b> With little free cash, Host's managers must sell hotels and pay down debt rather than keep building (Jensen, Module 7).</li>
+    <li><b>Clientele.</b> Growth investors can buy MI, property investors Host.</li>
+   </ul>
+   <div class="tags"><span class="t" data-k="val">Value</span><span class="t q">Q5</span></div>
+  </div>
+ </article>
+
+ <article class="lesson" data-t="wt">
+  <div class="num">7</div>
+  <div>
+   <h3>What the shareholders gain, the bondholders lose</h3>
+   <p class="say">The bondholders lent against the whole company, including its steady fee income. After the split they have a claim on Host only: the riskier, harder-to-sell half, now carrying almost all the debt. Same face value, less and riskier backing, so the bonds are worth less. Shareholders keep both halves, so they gain the bondholders' loss plus any real value created.</p>
+   <p class="ex"><b>In Marriott.</b> On the announcement the stock rose and the bonds fell sharply. Parrino (1997) studies it as the standard case of a spin-off moving wealth from bondholders to shareholders.</p>
+   <p class="ln"><b>Course link.</b> Equity is a call option on the firm: lower asset value behind the debt and higher volatility both help equity at the debt's expense. Module 4's overborrowing model: the old claim is nominally unchanged, so creditors are not formally diluted, but they are in fact.</p>
+   <div class="tags"><span class="t" data-k="wt">Shareholders vs bondholders</span><span class="t q">Q6</span></div>
+  </div>
+ </article>
+
+ <article class="lesson" data-t="val wt">
+  <div class="num">8</div>
+  <div>
+   <h3>The same split can destroy value: the overhang moves to Host</h3>
+   <ul>
+    <li><b>Distress costs.</b> Host is highly levered in a cyclical property market, so the expected cost of financial distress rises.</li>
+    <li><b>Overhang at Host.</b> Host now can't fund upkeep or new hotels. The problem is moved, not solved.</li>
+    <li><b>Risk-shifting.</b> Host's equity sits close to the money, so its owners gain from gambles (asset substitution, Module 5).</li>
+    <li><b>Owner against manager.</b> MI manages hotels that Host owns. Fees, upkeep and contract renewals become a negotiation between two firms with opposite interests.</li>
+    <li><b>Reputation.</b> Bond investors remember. MI, and anyone else, pays more for debt afterwards and has to give covenants.</li>
+    <li><b>Lawsuits, fees and management time.</b></li>
+   </ul>
+   <p class="ln">If total value stays flat or falls, the stock gain is a pure transfer from the bondholders.</p>
+   <div class="tags"><span class="t" data-k="val">Value</span><span class="t" data-k="wt">Shareholders vs bondholders</span><span class="t q">Q7</span></div>
+  </div>
+ </article>
+
+ <article class="lesson" data-t="law wt">
+  <div class="num">9</div>
+  <div>
+   <h3>Bondholders are protected by their contract, not by goodwill</h3>
+   <p class="say"><b>Event risk covenants</b> protect bondholders when a corporate event (takeover, LBO, recapitalisation, big restructuring) cuts the bonds' rating. Usually a put at par, the "poison put", or a coupon step-up. They spread after the 1988 RJR Nabisco LBO crushed its bonds.</p>
+   <p class="ex"><b>In Marriott.</b> The bonds had no such clause, so the split broke no promise. While a firm is solvent, directors owe their duty to shareholders; creditors get what they contracted for. What made it look worse: Marriott had sold new bonds in spring 1992, a few months before the announcement, and those buyers said they had been misled.</p>
+   <p class="ln"><b>Lesson.</b> Protection has a price. Bonds without it should pay a higher yield, and buyers who skip it carry the risk.</p>
+   <div class="tags"><span class="t" data-k="law">Covenants and law</span><span class="t q">Q8</span></div>
+  </div>
+ </article>
+
+ <article class="lesson" data-t="law">
+  <div class="num">10</div>
+  <div>
+   <h3>Fraudulent conveyance sets the legal limit</h3>
+   <p class="say">Creditors can have a transfer reversed if the firm received less than reasonably equivalent value and was left insolvent, with unreasonably small capital, or unable to pay its debts as they fall due. A transfer made to hinder creditors counts too. A spin-off hands assets to shareholders for nothing, so everything hangs on Host's health after the split.</p>
+   <p class="ex"><b>Risk for Marriott: moderate, and rising with time.</b> At the split, Host's hotels and land were worth more than its debt and its cash flow covered interest; the standby credit line from MI looks designed to pass this test. If property prices kept falling and Host failed within a few years, a court would judge with hindsight, and the spring 1992 bond sale would weigh on the question of intent.</p>
+   <div class="tags"><span class="t" data-k="law">Covenants and law</span><span class="t q">Q9</span></div>
+  </div>
+ </article>
+
+ <article class="lesson" data-t="law val">
+  <div class="num">11</div>
+  <div>
+   <h3>Go ahead, but pay the bondholders to settle</h3>
+   <p class="say">The overhang is real and the spin-off frees MI to grow, so proceed. But buy peace with the bondholders: an exchange offer with a better coupon or some support from MI. That cuts the lawsuits, the fraudulent conveyance risk and the damage to Marriott's name in the bond market.</p>
+   <p class="ex"><b>What happened.</b> Close to this. In 1993 Marriott settled by letting bondholders swap into new Host Marriott bonds with a higher coupon, and the split went through in October 1993.</p>
+   <p class="ln">A case has no single right answer. Pick a side, make the point first, then argue it.</p>
+   <div class="tags"><span class="t" data-k="law">Covenants and law</span><span class="t" data-k="val">Value</span><span class="t q">Q10</span></div>
+  </div>
+ </article>
+</section>
+
+<section id="exam">
+ <h2>On the exam: where these ideas have come up</h2>
+ <p>Past papers from 2023 to 2025. Marriott was asked by name once; the ideas behind it come up every year. The answers below follow the official suggested answers, with the Marriott example you can use to make the point.</p>
+ <div class="callout"><b>Exam 2023, Q3 (15%): Explain why the growth of Marriott Corporation had come to a standstill and how the restructuring helped Marriott grow again.</b> The official answer only says "see lecture notes". A full answer:
+  <ul>
+   <li><b>Standstill.</b> Develop, sell, manage needed buyers for new hotels. After the 1986 tax reform, overbuilding and the 1990–91 recession, nobody bought; Marriott held the hotels on debt. The fee business still had good projects, but the old debt had first claim on their cash, so new investors would not fund them: debt overhang (lessons 1 and 4).</li>
+   <li><b>No renegotiation.</b> The debt was dispersed public bonds: holdouts and the unanimity rule ruled out a write-down (lesson 2).</li>
+   <li><b>How the split helped.</b> The spin-off put the fee business in a new firm with little debt. Its cash flows could now be pledged to new investors, so it could again fund the support that wins management contracts. The old debt stayed with the hotels in Host (lesson 3). The cost was borne by the bondholders (lesson 7).</li>
+  </ul>
+ </div>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>Exam</th><th>Question</th><th>Answer, and the Marriott angle</th><th>Lesson</th></tr></thead>
+  <tbody id="ex"></tbody>
+ </table></div>
+ <p class="note">The covenant question was asked in 2024 and again in 2025 with different official answers. State your assumption and argue both sides: covenants prevent overborrowing ex ante but can block a workout ex post.</p>
+</section>
+
+<section id="ledger">
+ <h2>The value ledger: real gains against real costs, the transfer kept apart</h2>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th></th><th>Effect</th><th>Who argues it</th><th>Weight</th></tr></thead>
+  <tbody id="led"></tbody>
+ </table></div>
+ <p class="callout">The transfer from bondholders shows up in the stock price but adds nothing to total value. Ask whether the real gains beat the real costs; that is the case for or against the split.</p>
+</section>
+
+<section id="case">
+ <h2>The case, simply: a hotel builder stuck with its own hotels</h2>
+ <p>Marriott grew in the 1980s by a three-step machine: <b>develop</b> a hotel, <b>sell</b> it to investors (often limited partnerships that enjoyed tax breaks), and <b>manage</b> it for them under a long contract for fees. Marriott kept the steady fee income, recycled the sale money into the next hotel, and often backed the buyers with loans or guarantees.</p>
+ <p>The machine needed buyers. Tax reform took away the partnership tax breaks, hotels were overbuilt, and the 1990–91 recession and credit crunch pushed property values down. Marriott could not sell the hotels it had built to sell, so it held them, financed with debt. Building stopped, the rating fell, and the fee business, the good part, could not grow because every new dollar stood behind the old debt.</p>
+ <ol class="tl">
+  <li><b>1927</b><span>J. Willard Marriott opens a root beer stand in Washington, D.C. It grows into the Hot Shoppes restaurants, then airline catering.</span></li>
+  <li><b>1957</b><span>First hotel, in Arlington, Virginia.</span></li>
+  <li><b>1970s–80s</b><span>Develop, sell, manage. Rapid growth of hotels managed under contract.</span></li>
+  <li><b>1986</b><span>The US Tax Reform Act removes the tax breaks that made hotel partnerships attractive to buyers.</span></li>
+  <li><b>1989–91</b><span>Overbuilt hotel market, recession and credit crunch. Hotels can't be sold; debt piles up; construction stops; the rating is cut.</span></li>
+  <li><b>1992</b><span>Stephen Bollenbach joins as CFO. Marriott sells new bonds in the spring.</span></li>
+  <li class="hot"><b>Oct 1992</b><span>Project Chariot is announced: split into Marriott International and Host Marriott. The stock rises, the bonds fall sharply, and bondholders sue.</span></li>
+  <li><b>1993</b><span>Settlement: bondholders may swap into new Host bonds with a higher coupon. The split is completed in October.</span></li>
+ </ol>
+</section>
+
+<section id="who">
+ <h2>Who gets what</h2>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th></th><th>Marriott International</th><th>Host Marriott</th></tr></thead>
+  <tbody>
+   <tr><td><b>Business</b></td><td>Manages and franchises hotels; food and facilities services; senior living services</td><td>Owns the hotels and land; airport and tollroad concessions</td></tr>
+   <tr><td><b>Capital needed</b></td><td>Little: earns fees on others' buildings</td><td>A lot: owns the buildings</td></tr>
+   <tr><td><b>Debt</b></td><td>Little</td><td>Most of the old debt, including the public bonds</td></tr>
+   <tr><td><b>Risk</b></td><td>Steady fees, room to grow</td><td>Cyclical property values, high leverage</td></tr>
+   <tr><td><b>Owners</b></td><td>Marriott shareholders, via the share dividend</td><td>The same shareholders, who keep their old shares</td></tr>
+   <tr><td><b>Ties</b></td><td>Manages Host's hotels for fees; gives Host a standby credit line</td><td>Pays MI management fees</td></tr>
+  </tbody>
+ </table></div>
+</section>
+
+<section id="questions">
+ <h2>The ten questions, one line each</h2>
+ <div class="scroll"><table class="qa stack">
+  <thead><tr><th>Q</th><th>Answer</th><th>Lesson</th></tr></thead>
+  <tbody id="qs"></tbody>
+ </table></div>
+</section>
+
+<section id="terms">
+ <h2>Terms</h2>
+ <div class="scroll"><table class="gl stack">
+  <thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+  <tbody>
+   <tr><td>Debt overhang</td><td>Old senior debt takes so much of a new project's cash that no one will fund it, even at positive NPV.</td></tr>
+   <tr><td>Holdout problem</td><td>Each creditor refuses a write-down, hoping the others take it, so no deal happens.</td></tr>
+   <tr><td>Exchange offer</td><td>Bondholders are offered new securities for their old bonds; the usual way to restructure public debt outside bankruptcy.</td></tr>
+   <tr><td>Spin-off</td><td>A firm gives shares of a new subsidiary to its own shareholders as a dividend; the parent carries on.</td></tr>
+   <tr><td>Wealth transfer</td><td>A change that moves value from one claimholder to another without changing total firm value.</td></tr>
+   <tr><td>Event risk covenant</td><td>A bond clause, often a put at par, triggered by a takeover, recapitalisation or restructuring that cuts the rating.</td></tr>
+   <tr><td>Fraudulent conveyance</td><td>A transfer creditors can reverse because the firm got too little for it and was left insolvent or undercapitalised, or because it was meant to hinder them.</td></tr>
+  </tbody>
+ </table></div>
+</section>
+
+<footer><p>Study notes for HBS case 9-394-085, Marriott Corporation (A), with Parrino (1997), Damodaran (Beyond dividends) and the Module 4 slides. Figures are rounded; cite the case itself for exact numbers.</p></footer>
+</div>
+</main>
+
+<script>
+{
+const L=[
+ ['plus','Growth business freed from the old debt','Bollenbach, and the course',3],
+ ['plus','Better information: fees and property priced apart','Management',2],
+ ['plus','Focus and incentives tied to each business','Management',2],
+ ['plus','Debt discipline at Host','Jensen',1],
+ ['minus','Higher distress risk and overhang at Host','Bondholders',3],
+ ['minus','Owner against manager on the same hotels','Critics',2],
+ ['minus','Reputation in the bond market, higher future cost of debt','Bondholders',2],
+ ['minus','Lawsuits, advisers, management time','Critics',1],
+ ['tr','Value moved from bondholders to shareholders','Parrino (1997)',3]
+];
+const X=[
+ ['2023 Q1a','Trade-off theory predicts growth firms should have higher leverage?','False: distress costs are far higher for growth firms than for firms whose value is assets in place. Marriott: MI, the growth half, gets little debt; Host, the buildings, gets the debt.','4'],
+ ['2023 Q1d','MM implies firms\' technology choices are irrelevant for value?','False: value comes from the cash flows (technology); it is financing that does not create value. Marriott: splitting the claims adds nothing unless the cash flows change.','5'],
+ ['2023 Q4d','Why are capex restrictions common in bank loans but rare in public bonds?','Collective action problems make renegotiation and monitoring hard with dispersed bondholders. Marriott: the same reason its bonds could not be renegotiated.','2'],
+ ['2024 Q1a','Collective action problems increase bankruptcy costs?','True: dispersed creditors disagree, which makes it harder to restructure and keep going-concern value.','2'],
+ ['2024 Q1b','Loan covenants can help protect against debt overhang?','True/uncertain: ex ante they limit extra debt and so excessive leverage; ex post they can complicate a restructuring.','2, 9'],
+ ['2025 Q1a','Covenants in loan contracts protect against debt overhang?','False: covenants are aimed at overborrowing and dilution, limiting what the borrower may do. Marriott: an event risk covenant would have stopped the dilution of the bonds, not the overhang.','9'],
+ ['2024 Q1e','Where shareholder–debtholder conflicts can arise, firms should avoid debt?','False: debt has benefits even with self-interested managers. Marriott: debt at Host disciplines; the problem was debt on the growth business.','6'],
+ ['2024 Q2c','Free cash flow theory: does higher profitability raise leverage?','Yes, to soak up free cash, holding investment opportunities fixed. With growth options, more debt raises the risk of debt overhang. Marriott in one line.','1, 6'],
+ ['2025 Q1b','Shareholders prefer risky projects with high upside?','Uncertain: true when the downside is small and falls on creditors. Marriott: Host\'s highly levered equity has exactly this incentive.','8'],
+ ['2025 Q3b–c','Why is collateral value uncertain, and why is it low in default?','Values move with the market; assets are specific; default comes in downturns when the natural buyers are in trouble too. Marriott: unsellable hotels in 1990–91.','4'],
+ ['2024 Q4','Sealed Air\'s levered recapitalisation','The mirror image of Marriott. Sealed Air was a cash cow with few good projects, so it added debt to force efficiency (Jensen). Marriott\'s fee business had growth, so debt had to come off it. Debt helps where cash exceeds good projects and hurts where projects exceed cash.','4, 6']
+];
+document.getElementById('ex').innerHTML=X.map(([e,q,a,l])=>`<tr><td>${e}</td><td>${q}</td><td>${a}</td><td>${l}</td></tr>`).join('');
+const sg={plus:'+',minus:'−',tr:'⇄'};
+document.getElementById('led').innerHTML=L.map(([k,e,w,n])=>`<tr><td class="sg ${k==='plus'?'plus':k==='minus'?'minus':''}" aria-label="${k==='plus'?'creates value':k==='minus'?'destroys value':'transfer'}">${sg[k]}</td><td>${e}</td><td>${w}</td><td><div class="meter" style="--c:${k==='plus'?'var(--green)':k==='minus'?'var(--brick)':'var(--mute)'}">${[1,2,3].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</div></td></tr>`).join('');
+
+const Q=[
+ ['Q1','Debt overhang: the fee business could not finance growth while the old debt had first claim on its cash, and the public bonds could not be renegotiated.','1, 2'],
+ ['Q2','Weak but not failing: interest was being paid, but growth had stopped. Needed for growth, not survival.','1'],
+ ['Q3','A spin-off.','3'],
+ ['Q4','Two clean, correctly valued firms. Only partly right: splitting cash flows adds nothing unless investment, information or incentives change.','5'],
+ ['Q5','Unlocked investment at MI, better information, focused incentives, debt discipline at Host.','6'],
+ ['Q6','Shareholders gain, bondholders lose: same claim, weaker and riskier backing.','7'],
+ ['Q7','Distress costs and overhang at Host, risk-shifting, owner–manager conflict, reputation, legal costs.','8'],
+ ['Q8','Bond clauses, often a put at par, triggered by events like LBOs or restructurings that cut the rating. Marriott\'s bonds had none.','9'],
+ ['Q9','Moderate: low while Host is solvent at the split, higher if Host fails soon after.','10'],
+ ['Q10','Proceed, but settle with the bondholders through an exchange offer.','11']
+];
+document.getElementById('qs').innerHTML=Q.map(([q,a,l])=>`<tr><td>${q}</td><td>${a}</td><td>${l}</td></tr>`).join('');
+
+const chips=document.getElementById('chips');
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const on=b.getAttribute('aria-pressed')!=='true';for(const x of chips.querySelectorAll('button'))x.setAttribute('aria-pressed','false');if(on){b.setAttribute('aria-pressed','true');document.body.dataset.f=b.dataset.k}else delete document.body.dataset.f});
+}
+</script>
+</body>
+</html>

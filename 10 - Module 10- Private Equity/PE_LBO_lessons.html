@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Private Equity and LBOs</title>
+<meta name="claude:search" content="Study notes on private equity and leveraged buyouts for a corporate finance course. Nineteen numbered lessons cover how an LBO works, why its debt disciplines managers, how a PE fund is set up and paid, the agency problem between the GP and LPs, and whether PE creates value. Includes a fund structure diagram, a GP payoff chart, past exam questions with answers and a map linking the topic to earlier modules.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a study document, calm and exact, lessons before story
+   IDEA a fund's limited partnership agreement drawn as a money map: who puts money in, who decides, who gets paid when
+   PICTURE the fund in the middle, LPs on one side and the GP on the other, portfolio firms bought with debt below, exits at the foot
+   COLOUR white ground, deep plum for the fund and the header, gold for fees and carry, brick for losses and risk, blue for debt
+   TYPE Source Serif 4 headings + Inter text, the same pair as the Marriott and Nordea notes
+   LAYOUT title and figures across a plum band, the money map full width, then lessons in one reading column with numbers in a gutter */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#110c11);--ink:light-dark(#1b1219,#ece3ea);--mute:light-dark(#5f5360,#ab9eaa);--rule:light-dark(#e7dee5,#2d2330);--plum:light-dark(#5a2350,#d792c8);--plumf:light-dark(#f7eff5,#1c131d);--gold:light-dark(#8d620e,#e3b450);--red:light-dark(#ad3a2b,#ef8371);--blue:light-dark(#2d5f8c,#82b2e2);--card:light-dark(#ffffff,#171017);--hd:light-dark(#4f1f47,#2a1428)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;letter-spacing:-.015em;line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,4.6vw,50px)}
+h2{font-size:clamp(22px,2.6vw,28px);margin:0 0 14px}
+h3{font-size:20px;margin:0 0 8px}
+a{color:var(--plum)}
+p{margin:0 0 10px}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.read{max-width:860px}
+header.band{background:var(--hd);color:#fff;padding-bottom:28px}
+header .lede{font-size:18px;max-width:66ch;margin:14px 0 0;color:#f3e6f0}
+header .src{font-size:14px;color:#dcc6d8;margin:10px 0 0;max-width:72ch}
+header a{color:#fff}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5em,1fr));gap:1px;background:rgba(255,255,255,.25);margin-top:26px;border:1px solid rgba(255,255,255,.25)}
+.figs div{background:var(--hd);padding:12px 14px}
+.figs b{display:block;font:600 clamp(19px,2.1vw,23px)/1.15 "Source Serif 4",Georgia,serif;white-space:nowrap}
+.figs span{font-size:13px;color:#e0cbdc}
+.diag{background:var(--plumf)}
+.map{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr) minmax(0,1.15fr) minmax(0,.9fr) minmax(0,1fr);gap:10px;align-items:stretch;margin-top:10px}
+.box{background:var(--card);border:1.5px solid var(--c);border-radius:10px;padding:14px 14px 12px;display:flex;flex-direction:column;gap:6px}
+.box h3{font-size:18px;color:var(--c);margin:0}
+.box p{font-size:14px;margin:0;color:var(--ink)}
+.box ul{margin:0;padding-left:1.1em;font-size:14px}
+.box li{margin:2px 0}
+.fund{--c:var(--plum);background:color-mix(in srgb,var(--plum) 9%,var(--card));border-width:2.5px}
+.lp{--c:var(--blue)}.gp{--c:var(--gold)}.pf{--c:var(--plum)}.debt{--c:var(--blue)}
+.flow{display:flex;flex-direction:column;justify-content:center;gap:12px;font-size:13.5px;line-height:1.35}
+.flow div{display:grid;grid-template-columns:1.4em minmax(0,1fr);gap:4px;align-items:start}
+.flow i{font-style:normal;font-weight:700;font-size:16px;line-height:1.1}
+.flow .in i{color:var(--blue)}.flow .out i{color:var(--gold)}
+.down{display:flex;justify-content:center;align-items:center;gap:10px;margin:10px 0;color:var(--plum);font-weight:600;font-size:14px}
+.down svg{width:20px;height:28px}
+.low{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:10px}
+.firms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:4px}
+.firm{border-radius:6px;overflow:hidden;font-size:12.5px;font-weight:600;color:#fff;display:flex;flex-direction:column;min-height:120px}
+.firm .eq{background:var(--plum);flex:0 0 30%;padding:4px 6px;color:var(--bg)}
+.firm .db{background:var(--blue);flex:1;padding:4px 6px;color:var(--bg)}
+.firm small{display:block;font-weight:500}
+.exits{margin-top:14px}
+.exits h3{font-size:17px;margin:0 0 6px;color:var(--plum)}
+.xr{display:grid;grid-template-columns:11em minmax(0,1fr) 3em;gap:8px;align-items:center;font-size:14px;padding:3px 0}
+.xr .bar{height:12px;border-radius:2px;background:var(--plum)}
+.xr .bar.bad{background:var(--red)}
+.xr b{text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:860px){.map{grid-template-columns:minmax(0,1fr)}.flow{flex-direction:row;flex-wrap:wrap;gap:6px 18px;padding:0 4px}.flow div{flex:1 1 14em}.low{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.xr{grid-template-columns:8.5em minmax(0,1fr) 2.6em;font-size:13px}}
+nav.toc{background:var(--bg);border-bottom:1px solid var(--rule);z-index:5}
+nav.toc .scroll{display:flex;gap:4px;padding:8px max(5vw,16px);overflow-x:auto;scrollbar-width:thin}
+nav.toc a{flex:none;font-size:14px;text-decoration:none;color:var(--ink);padding:9px 11px;border-radius:6px}
+nav.toc a:hover{background:var(--plumf);color:var(--plum)}
+@media(min-width:900px){nav.toc{position:sticky;top:0}}
+.note{font-size:14px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 4px}
+.chips button{font:500 14px/1 Inter,sans-serif;min-height:40px;padding:0 14px;border-radius:20px;border:1.5px solid var(--c);background:transparent;color:var(--c);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--c);color:var(--bg)}
+.chips button:focus-visible,nav.toc a:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+[data-k=lbo]{--c:var(--blue)}[data-k=fund]{--c:var(--gold)}[data-k=ag]{--c:var(--red)}[data-k=val]{--c:var(--plum)}
+section{border-top:1px solid var(--rule);padding-top:30px;margin-top:34px}
+.grp{font:600 15px/1.3 Inter,sans-serif;color:var(--plum);margin:30px 0 0;padding-bottom:6px;border-bottom:2px solid var(--plum)}
+.lesson{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:0 14px;padding:22px 0;border-bottom:1px dashed var(--rule);transition:opacity .2s}
+.lesson>.num{font:700 34px/1 "Source Serif 4",Georgia,serif;color:var(--plum);font-variant-numeric:tabular-nums}
+.lesson .say{font-size:17px}
+.lesson ul{margin:4px 0 10px;padding-left:1.2em}
+.lesson li{margin:3px 0}
+.lesson .ex{border-left:3px solid var(--gold);background:var(--plumf);padding:10px 14px;margin:10px 0;font-size:15px}
+.lesson .ln{font-size:15px;color:var(--mute)}
+.lesson .ln b{color:var(--ink)}
+.fm{font:600 18px/1.4 "Source Serif 4",Georgia,serif;text-align:center;padding:10px;border:1px solid var(--rule);border-radius:8px;background:var(--card);margin:10px 0}
+.tags{margin:10px 0 0}
+.t{display:inline-block;font-size:12.5px;font-weight:600;padding:1px 8px;border-radius:10px;margin:0 6px 4px 0;color:var(--c);border:1px solid var(--c);white-space:nowrap}
+.q{--c:var(--mute)}
+body[data-f] .lesson{opacity:.28}
+body[data-f=lbo] .lesson[data-t~=lbo],body[data-f=fund] .lesson[data-t~=fund],body[data-f=ag] .lesson[data-t~=ag],body[data-f=val] .lesson[data-t~=val]{opacity:1}
+@media(max-width:600px){.lesson{grid-template-columns:2.2em minmax(0,1fr);gap:0 10px}.lesson>.num{font-size:26px}}
+.fig{position:relative;min-height:300px;margin:12px 0 4px;border:1px solid var(--rule);border-radius:8px;background:var(--card)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font-family:Inter,system-ui,sans-serif;font-size:13px;paint-order:stroke;stroke:var(--card);stroke-width:4px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:14px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.hi td{background:var(--plumf);font-weight:600}
+.callout{background:var(--plumf);border-left:3px solid var(--plum);padding:12px 16px;margin:14px 0;font-size:15px}
+.callout ul{margin:8px 0 0;padding-left:1.2em}
+.callout li{margin:4px 0}
+#ex td:first-child{white-space:nowrap;font-weight:600}
+#ex td:last-child{white-space:nowrap}
+.gl td:first-child{font-weight:600;width:10em}
+footer{color:var(--mute);font-size:14px}
+@media(max-width:600px){table{font-size:14px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start;width:auto}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mute);font-size:13px;font-weight:600}.stack td:empty{display:none}#ex td:last-child{white-space:normal}}
+@media(prefers-reduced-motion:reduce){.lesson{transition:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band"><div class="wrap">
+ <h1>Private equity and LBOs: the lessons</h1>
+ <p class="lede">An LBO buys a whole company with a little equity and a lot of debt, and the debt is repaid from the company's own cash. Private equity funds took over that model after 2000. The course asks two questions about it. Why would investors hand money to a fund manager they can't control? And does the model make firms more valuable, or just move money around?</p>
+ <p class="src">Module 10 (private equity) with the parts of Module 8 (LBOs) and Module 7 (Jensen, Sealed Air) it rests on. The topic was 35% of the 2025 exam and 20% of 2024, and Sealed Air was another 25% in 2024. Sources: lecture slides, Kaplan & Strömberg (2009), Gompers, Kaplan & Mukharlyamov (2016), Harris, Jenkinson & Kaplan (2016), Phalippou (2020), Eckbo & Thorburn (2013), Warga & Welch (1993), Bienz, Thorburn & Walz (2019).</p>
+ <div class="figs">
+  <div><b>2%</b><span>Yearly fee on committed capital</span></div>
+  <div><b>20% over 8%</b><span>Carried interest above the hurdle</span></div>
+  <div><b>2–2.5%</b><span>Of the fund's equity put in by the GP</span></div>
+  <div><b>10 + 3 years</b><span>Closed-end fund life, with extension</span></div>
+  <div><b>50–85%</b><span>Leverage after an LBO, from about 20%</span></div>
+  <div><b>1.18</b><span>Average buyout fund PME, net of fees</span></div>
+ </div>
+</div></header>
+
+<div class="band diag" id="map"><div class="wrap">
+ <h2>The fund in one picture: LPs bring the money, the GP makes the calls, the portfolio firms carry the debt</h2>
+ <div class="map">
+  <div class="box lp">
+   <h3>Limited partners</h3>
+   <p>Pension funds, insurers, endowments, wealthy individuals.</p>
+   <ul><li>Commit about 97.5% of the money</li><li>Pay the fees</li><li>Can't withdraw, can't sell easily, can't fire the GP</li></ul>
+  </div>
+  <div class="flow">
+   <div class="in"><i>→</i><span>Committed capital, called as deals are found</span></div>
+   <div class="out"><i>←</i><span>Cash from exits, minus the carry</span></div>
+  </div>
+  <div class="box fund">
+   <h3>The fund</h3>
+   <p>A limited partnership with a fixed life.</p>
+   <ul><li>Closed-end: 10 years, up to 3 more</li><li>Up to 5 years to invest</li><li>No reinvestment: cash from exits goes back to the partners</li><li>Profit counted on the whole fund, losses netted</li></ul>
+  </div>
+  <div class="flow">
+   <div class="out"><i>→</i><span>2% fee, 20% carry above the hurdle, half of the deal and monitoring fees</span></div>
+   <div class="in"><i>←</i><span>2–2.5% of the equity, and every investment decision</span></div>
+  </div>
+  <div class="box gp">
+   <h3>General partner</h3>
+   <p>The PE firm: KKR, Blackstone, Carlyle, CD&amp;R.</p>
+   <ul><li>Picks, buys, runs and sells the firms</li><li>Sits on their boards</li><li>Pay looks like a call option on the fund</li></ul>
+  </div>
+ </div>
+ <div class="down"><svg viewBox="0 0 20 28" aria-hidden="true"><path d="M10 0v24M3 17l7 8 7-8" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>The fund buys firms, each with a thin layer of equity on a thick layer of debt</div>
+ <div class="low">
+  <div class="box pf">
+   <h3>Portfolio firms</h3>
+   <p>Mature firms with large, steady cash flows. Held 5–10 years. The debt sits on the firm itself, not on the fund.</p>
+   <div class="firms">
+    <div class="firm"><div class="eq">Equity from the fund</div><div class="db">Bank term loan<small>Senior, secured</small></div></div>
+    <div class="firm"><div class="eq">Equity from the fund</div><div class="db">Levered loan<small>Syndicated, often in CLOs</small></div></div>
+    <div class="firm"><div class="eq">Equity from the fund</div><div class="db">Junk bonds or private debt<small>Few covenants</small></div></div>
+   </div>
+  </div>
+  <div class="box debt">
+   <h3>Who supplies the debt</h3>
+   <ul><li><b>Banks</b>: senior term loans, often syndicated</li><li><b>Levered loan buyers</b>: CLOs, mutual funds, ETFs</li><li><b>High-yield bond investors</b>: unsecured, bullet repayment</li><li><b>Private debt funds</b>: PE firms' own credit arms, set up like a PE fund but lending</li></ul>
+  </div>
+ </div>
+ <div class="exits">
+  <h3>How buyouts end, 1970–2007</h3>
+  <div id="exits"></div>
+  <p class="note">Kaplan &amp; Strömberg (2009), share of exits by type.</p>
+ </div>
+</div></div>
+
+<nav class="toc" aria-label="Sections"><div class="scroll">
+ <a href="#map">The fund</a><a href="#lessons">Lessons</a><a href="#exam">On the exam</a><a href="#links">How it connects</a><a href="#terms">Terms</a>
+</div></nav>
+
+<main class="band">
+<div class="wrap read">
+
+<section id="lessons" style="border:0;margin:0;padding:0">
+ <h2>Nineteen lessons</h2>
+ <p class="note">Highlight the lessons about:</p>
+ <div class="chips" id="chips">
+  <button type="button" id="f-lbo" data-k="lbo" aria-pressed="false">LBOs and leverage</button>
+  <button type="button" id="f-fund" data-k="fund" aria-pressed="false">Fund setup and pay</button>
+  <button type="button" id="f-ag" data-k="ag" aria-pressed="false">GP–LP agency</button>
+  <button type="button" id="f-val" data-k="val" aria-pressed="false">Value and returns</button>
+ </div>
+
+ <p class="grp">A. Where private equity came from: the LBO</p>
+
+ <article class="lesson" data-t="lbo">
+  <div class="num">1</div>
+  <div>
+   <h3>An LBO is concentrated ownership plus extreme leverage, and the debt is repaid by the target itself</h3>
+   <p class="say">An investor group, sometimes together with the incumbent managers, buys all the public shares and takes the company private. Most of the price is borrowed, and that debt is secured on the target's assets and its future cash flow. The buyer puts in little equity of its own.</p>
+   <ul>
+    <li><b>Leverage</b> goes from about 20% to 50–85% (Kaplan 1990).</li>
+    <li><b>Debt</b>: senior bank loans, often syndicated, plus junk bonds (unsecured, few covenants, paid back in one bullet).</li>
+    <li><b>Targets</b>: mature industries with large, steady cash flows, because the debt has to be served from day one.</li>
+    <li><b>The sponsor</b>: a small specialist partnership such as KKR or Clayton, Dubilier &amp; Rice. It's involved in strategy but stays at arm's length from daily operations, holds for 5–10 years, then sells or re-lists. If management leads the deal, it's an MBO.</li>
+   </ul>
+   <p class="ex"><b>In practice.</b> Hertz, 2005: CD&amp;R, Carlyle and Merrill Lynch paid $15.2bn to Ford. They put in $2.3bn of equity, used $1.8bn of Hertz's own cash and raised $11.1bn of debt: junk bonds, a term loan and asset-backed debt secured on the rental fleet.</p>
+   <p class="ln"><b>Course link.</b> This is the opposite of credit rationing. The firm can borrow so much because its cash flow is steady and its assets are tangible, so pledgeable income p<sub>H</sub>(R − B/Δp) is large. Lecture 2 and Module 3: tangible assets and steady cash raise borrowing capacity.</p>
+   <div class="tags"><span class="t" data-k="lbo">LBOs and leverage</span><span class="t q">Exam 2025 Q1c</span></div>
+  </div>
+ </article>
+
+ <article class="lesson" data-t="lbo">
+  <div class="num">2</div>
+  <div>
+   <h3>The debt is the point: it makes managers stop wasting cash</h3>
+   <p class="say">The virtues the lecture lists are all about managers. The high leverage is a tool to make them run the firm for its owners.</p>
+   <ul>
+    <li><b>Debt disgorges free cash flow</b> (Jensen 1986). Cash left after all positive-NPV projects would otherwise go on empire-building. Fixed debt payments take it out of management's hands.</li>
+    <li><b>The cost of capital becomes visible</b> (Holmstrom &amp; Kaplan 2001). Equity feels free to a manager; an interest bill every quarter doesn't.</li>
+    <li><b>Stronger pay incentives.</b> Management's equity stake rose from 1.4% to 6.4% in 1980s buyouts (Kaplan 1989).</li>
+    <li><b>Active monitoring</b> by a large owner who sits on the board.</li>
+    <li><b>Tax benefits</b> from the interest tax shield.</li>
+   </ul>
+   <div class="fm">Jensen: the manager invests everything he has, I = Y − D₁, so the right debt is D₁* = Y − I*</div>
+   <p class="ex"><b>In practice.</b> RJR Nabisco, 1989, the biggest LBO of its time. The CEO was known for "biggest deals, biggest mouth, biggest perks". KKR won the bidding, sold off divisions such as Del Monte Foods and re-listed the company in 1991.</p>
+   <p class="ln"><b>Course link.</b> Module 7. Debt is good for cash cows with few growth options, and bad for growth firms, where it brings back debt overhang (Module 4, Marriott). The same debt that disciplines Sealed Air would have frozen Marriott International.</p>
+   <div class="tags"><span class="t" data-k="lbo">LBOs and leverage</span><span class="t q">Exam 2025 Q1c</span><span class="t q">Exam 2024 Q1e</span><span class="t q">Exam 2024 Q2c</span></div>
+  </div>
+ </article>
+
+ <article class="lesson" data-t="lbo val">
+  <div class="num">3</div>
+  <div>
+   <h3>Who pays: the old bondholders lose, but much less than the shareholders gain</h3>
+   <p class="say">The stock jumps when an LBO is announced. Part of that could simply be taken from the existing bondholders: their bonds are suddenly backed by a firm with three times the debt, a higher chance of default and higher costs if it happens. Courts don't fully uphold priority covenants either.</p>
+   <ul>
+    <li><b>Warga &amp; Welch (1993)</b>, 43 bonds from 16 LBOs in 1985–89. Leverage rose more than threefold, and ratings fell from 8 to 15.2 on average, about seven notches towards junk.</li>
+    <li>Risk-adjusted equity return <b>+36%</b>, bond return <b>−6%</b>. Bond losses were only <b>6.5%</b> of the equity gain, and they weren't larger where the equity gains were larger.</li>
+    <li>Conclusion: existing bondholders are worse off, but the shareholders' gains are far bigger than what's taken from the bondholders. Most of the gain is real.</li>
+   </ul>
+   <p class="ex"><b>In practice.</b> RJR Nabisco's bondholders lost about $494m (−11%) while the shareholders gained about $7.8bn (+70%). The response was the <b>change-in-control covenant</b>, or poison put: bondholders may sell back at par if more than 50% of the equity is sold or the bonds are downgraded. Billett, Jiang &amp; Lie (2010): around an LBO, bonds without the covenant returned −6.8%, bonds with it +2.3%.</p>
+   <p class="ln"><b>Course link.</b> The same transfer as Marriott: the claim stays the same on paper, but there is less and riskier backing behind it. Equity is a call on the firm, so more leverage and more risk help it at the debt's expense (Module 5). Marriott's bonds had no poison put either.</p>
+   <div class="tags"><span class="t" data-k="lbo">LBOs and leverage</span><span class="t" data-k="val">Value and returns</span></div>
+  </div>
+ </article>
+
+ <article class="lesson" data-t="lbo">
+  <div class="num">4</div>
+  <div>
+   <h3>Sealed Air: an LBO the firm did to itself</h3>
+   <p class="say">Sealed Air, the bubble-wrap maker, had high cash flows protected by patents that would expire in the 1990s, few good projects and sloppy factories. In 1989 it borrowed to pay a $40 special dividend, about 90% of its market value of equity. That gave it LBO-level debt without a buyer.</p>
+   <div class="scroll"><table>
+    <thead><tr><th>Sealed Air</th><th class="n">Before (1988)</th><th class="n">After (1989)</th></tr></thead>
+    <tbody>
+     <tr><td>Debt / total assets</td><td class="n">13.0%</td><td class="n">135.8%</td></tr>
+     <tr><td>Debt / firm value</td><td class="n">8.2%</td><td class="n">65.1%</td></tr>
+     <tr><td>Interest coverage</td><td class="n">14.7×</td><td class="n">2.1×</td></tr>
+     <tr class="hi"><td>Accounting net worth</td><td class="n">$162.5m</td><td class="n">−$160.5m</td></tr>
+    </tbody>
+   </table></div>
+   <ul>
+    <li><b>Negative net worth is book value.</b> Equity's market value stayed positive, because the market expected the cash flows to cover the debt. The answer key requires you to say this.</li>
+    <li><b>Discipline.</b> The debt load revived the stalled World Class Manufacturing programme. By 1993 operating profit was up 70%, inventory down 12%, working capital down 60%, and firm value had doubled. After five years the stock had beaten its competitors by 400%.</li>
+    <li><b>Takeover defence.</b> An inefficient cash cow is exactly what a raider buys. By using up its own debt capacity, Sealed Air left a hostile bidder nothing to borrow against.</li>
+   </ul>
+   <p class="ln"><b>Course link.</b> Jensen's model in a real firm: Y high, I* low, so D₁* = Y − I* is large. It's the mirror image of Marriott, where debt had to come <i>off</i> the growth business.</p>
+   <div class="tags"><span class="t" data-k="lbo">LBOs and leverage</span><span class="t q">Exam 2024 Q4</span></div>
+  </div>
+ </article>
+
+ <article class="lesson" data-t="lbo">
+  <div class="num">5</div>
+  <div>
+   <h3>From hostile raiders to PE funds: public firms copied the LBO, so the LBO moved on</h3>
+   <ul>
+    <li><b>1980s.</b> A takeover wave, mostly paid for with debt, often hostile, with many targets going private. Behind it: excess capacity, disappointing conglomerates (the diversification discount) and institutional owners less loyal to managers. Economists mostly judged that the gains beat the costs: LBOs created slightly positive value despite many defaults (Kaplan &amp; Stein 1993), mostly for target shareholders.</li>
+    <li><b>The wave ended.</b> Managers fought back with state anti-takeover laws, poison pills and limits on how much leverage insurers, banks and S&amp;Ls could hold.</li>
+    <li><b>1990s.</b> An even bigger merger wave, but with few hostile deals. Public companies had adopted the LBO's good features: more equity pay for CEOs, attention to the cost of capital (EVA), boards willing to fire CEOs, and shareholder activism made easier by the 1992 SEC proxy rules. Hostile takeovers were no longer needed.</li>
+    <li><b>After 2000.</b> PE funds took over the LBO model. They bought private firms and divisions in the 1990s, and public-to-private deals came back in the mid-2000s, much larger: HCA was bought for $33bn in 2006. PE activity is highly cyclical.</li>
+   </ul>
+   <p class="ln"><b>Course link.</b> 2024 Q4c asks you to place Sealed Air in this history. It did to itself what 1980s raiders were doing to cash cows, at the height of the push for shareholder value.</p>
+   <div class="tags"><span class="t" data-k="lbo">LBOs and leverage</span><span class="t q">Exam 2024 Q4c</span><span class="t q">Exam 2025 Q1c</span></div>
+  </div>
+ </article>
+
+ <p class="grp">B. How a PE fund is built</p>
+
+ <article class="lesson" data-t="fund">
+  <div class="num">6</div>
+  <div>
+   <h3>Private equity is finance that comes with control</h3>
+   <p class="say">In public equity, finance and control are separate: you buy a share and someone else runs the firm. In private equity, the same people provide the money and run the firm.</p>
+   <div class="scroll"><table class="stack">
+    <thead><tr><th></th><th>Private equity (buyouts, VC)</th><th>Public equity</th></tr></thead>
+    <tbody>
+     <tr><td>Liquidity</td><td>Illiquid</td><td>Liquid</td></tr>
+     <tr><td>Ownership</td><td>Concentrated</td><td>Dispersed</td></tr>
+     <tr><td>Valuation</td><td>Hard</td><td>Fairly easy</td></tr>
+     <tr><td>Intermediaries</td><td>Often small</td><td>Large</td></tr>
+     <tr><td>Control</td><td>Mentoring and control come with the money (VCs usually without a majority)</td><td>Finance separate from control</td></tr>
+    </tbody>
+   </table></div>
+   <p class="ln"><b>Buyouts against VC.</b> Buyouts are later-stage finance, including secondary buyouts. Venture capital is early-stage finance plus mentoring. This course is about buyouts.</p>
+   <div class="tags"><span class="t" data-k="fund">Fund setup and pay</span><span class="t q">Exam 2023 Q1e</span></div>
+  </div>
+ </article>
+
+ <article class="lesson" data-t="fund">
+  <div class="num">7</div>
+  <div>
+   <h3>The fund is a closed-end limited partnership with a fixed life</h3>
+   <ul>
+    <li><b>LPs commit capital</b> up front but don't pay it all at once. The GP <b>calls</b> it as it finds firms to buy.</li>
+    <li><b>Closed-end.</b> Investors cannot withdraw. The fund lives about 10 years, with up to 3 years of extension. The GP has up to 5 years to invest.</li>
+    <li><b>The GP manages under the covenants of the fund agreement</b>, the limited partnership agreement. It puts in 2–2.5% of the equity itself.</li>
+    <li><b>Cash comes back</b> to the LPs as firms are exited, minus the GP's carried interest.</li>
+   </ul>
+   <p class="ln"><b>Why it matters.</b> Illiquidity is built in. Your money is locked up for a decade and the GP decides when to call it and when to pay it back. That is why 2023 Q1e ("investments in PE funds are illiquid") is TRUE, and why LPs ask for a return premium (lesson 17).</p>
+   <div class="tags"><span class="t" data-k="fund">Fund setup and pay</span><span class="t q">Exam 2023 Q1e</span></div>
+  </div>
+ </article>
+
+ <article class="lesson" data-t="fund ag">
+  <div class="num">8</div>
+  <div>
+   <h3>The GP's carry is a call option on the fund</h3>
+   <p class="say">The GP is paid in three ways, and they don't carry the same risk.</p>
+   <ul>
+    <li><b>Management fee</b>, about 2% a year of committed capital (1–3%), falling as investments are sold. It's paid whatever happens: no upside, no downside. Portfolio firms may also pay deal and monitoring fees, typically split 50-50 between GP and LPs.</li>
+    <li><b>Carried interest</b>, about 20% of the fund's profit above a hurdle, often an 8% IRR. Profit is counted on the whole fund, with losses netted against gains. If the fund loses money, the GP shares in none of the loss beyond its own stake. <b>Upside only: a call option.</b></li>
+    <li><b>Return on its own 2–2.5% stake</b>, which carries both upside and downside risk, but it's small.</li>
+   </ul>
+   <div class="fig" id="payfig" role="img" aria-label="GP payoff against the fund's value at exit: flat fee, small equity slope, then a kink at the hurdle where carry starts"><svg id="pay"></svg></div>
+   <p class="ln"><b>Exam answer (2025 Q4a).</b> The fee is unrelated to risk. The carry has the shape of a call option because the GP doesn't share in the fund's losses. The GP's equity has both upside and downside but is small. Overall, the GP's pay is clearly weighted to the upside.</p>
+   <div class="tags"><span class="t" data-k="fund">Fund setup and pay</span><span class="t" data-k="ag">GP–LP agency</span><span class="t q">Exam 2025 Q4a</span></div>
+  </div>
+ </article>
+
+ <p class="grp">C. The agency problem between GP and LPs</p>
+
+ <article class="lesson" data-t="ag">
+  <div class="num">9</div>
+  <div>
+   <h3>LPs have fewer rights than a public shareholder, so this is a serious principal-agent problem</h3>
+   <p class="say">The LPs are the principals and the GP is the agent, with full control over which firms the fund buys. A shareholder in a listed firm has three protections the LP lacks:</p>
+   <ul>
+    <li><b>Information.</b> A listed firm's information is public. A portfolio firm's is private and covered by confidentiality agreements.</li>
+    <li><b>Exit.</b> A shareholder can sell the stock. An LP is locked in for ten years.</li>
+    <li><b>Replacing management.</b> A board or a hostile bidder can replace a listed firm's managers. The LPs can't easily replace the GP.</li>
+   </ul>
+   <p class="ln"><b>So why do LPs invest at all?</b> Because the fund's setup is designed to handle exactly this problem (lesson 11).</p>
+   <div class="tags"><span class="t" data-k="ag">GP–LP agency</span><span class="t q">Exam 2024 Q3</span></div>
+  </div>
+ </article>
+
+ <article class="lesson" data-t="ag">
+  <div class="num">10</div>
+  <div>
+   <h3>Picking risky firms is moral hazard: the carry pays the GP for variance</h3>
+   <p class="say">The GP chooses the firms and the LPs can't see or control that choice well. Because the carry is a call option, the GP gains from risk: if a gamble pays off, the fund clears the hurdle and the GP takes 20% of everything above it. If it fails, the LPs bear the loss and the GP still collects the fee. So the GP may pick firms with <b>higher risk and lower expected return</b> than the LPs would choose.</p>
+   <ul>
+    <li><b>Two sources of risk.</b> Leverage on the portfolio firms, and the business risk of the firms themselves. This question is about the second.</li>
+    <li><b>The hurdle makes it worse near the line.</b> A fund just below the hurdle earns the GP no carry unless something big pays off.</li>
+   </ul>
+   <p class="ln"><b>Course link: the Tirole model.</b> Translate it directly. The GP is the entrepreneur, the LPs are the investors, and "picking the risky firm" is the bad action with a private benefit B (more carry when the gamble wins). As in the model, the investors anticipate this, so they demand a structure that makes good behaviour worth the GP's while, and the GP bears the cost through less money raised or tighter terms. The cost of moral hazard falls back on the entrepreneur.</p>
+   <p class="ln"><b>Course link: asset substitution (Module 5).</b> It's the same convexity as levered equity choosing a risky project at the creditors' expense. Here the LPs play the creditors' role and the carry plays the role of equity.</p>
+   <div class="tags"><span class="t" data-k="ag">GP–LP agency</span><span class="t q">Exam 2025 Q4b</span><span class="t q">Exam 2025 Q1b</span><span class="t q">Exam 2025 Q2</span></div>
+  </div>
+ </article>
+
+ <article class="lesson" data-t="ag fund">
+  <div class="num">11</div>
+  <div>
+   <h3>The fund setup is built to contain the agency problem</h3>
+   <ul>
+    <li><b>High-powered incentives.</b> The GP puts in its own equity, so it shares the downside, and the carry ties its pay to the LPs' profit.</li>
+    <li><b>Finite life, so reputation matters.</b> The fund must wind up and return the money. To raise the next fund the GP needs a track record, so poor behaviour is punished at the next fundraise.</li>
+    <li><b>No reinvestment.</b> Cash from exits goes back to the LPs. The GP can't sit on it or roll it into new pet projects, which is Jensen's free-cash-flow cure applied to the fund itself.</li>
+    <li><b>No cross-subsidy between portfolio firms.</b> Each firm stands on its own and can't be propped up with another's cash, unlike in a conglomerate.</li>
+    <li><b>The hurdle and whole-fund accounting.</b> No carry until the LPs have their return, and gains are netted against losses.</li>
+    <li><b>The partnership agreement</b> sets covenants on what the GP may do.</li>
+   </ul>
+   <p class="ln"><b>Course link.</b> The GP's own stake does what the entrepreneur's own wealth A does in credit rationing. It lowers how much the outsiders must trust and gives the insider something to lose, so the incentive constraint holds. No reinvestment and finite life are Jensen (Module 7). Fixed covenants are the Nordea logic: limit the agent's room to act.</p>
+   <div class="tags"><span class="t" data-k="ag">GP–LP agency</span><span class="t" data-k="fund">Fund setup and pay</span><span class="t q">Exam 2024 Q3</span><span class="t q">Exam 2025 Q4c</span></div>
+  </div>
+ </article>
+
+ <article class="lesson" data-t="ag">
+  <div class="num">12</div>
+  <div>
+   <h3>The evidence: GP managers with more of their own wealth in the fund pick safer firms</h3>
+   <p class="say">Bienz, Thorburn &amp; Walz (2019) find that individual PE managers often have to invest a large share of their private wealth in their own fund: on average 93% of taxable wealth, median 48%. They regress the asset beta of 62 portfolio firms from 20 funds on that ownership.</p>
+   <div class="scroll"><table>
+    <thead><tr><th>Asset beta on</th><th class="n">Coefficient</th><th class="n">Std. error</th><th class="n">t</th><th>Reading</th></tr></thead>
+    <tbody id="reg"></tbody>
+   </table></div>
+   <p class="note">Industry and year dummies included, N = 62, R² = 0.376.</p>
+   <ul>
+    <li><b>Relative ownership −0.043, significant.</b> The more of their wealth managers have in the fund, the less risky the firms they pick. Their own equity gives them a share of the losses, which cuts back the call-option incentive.</li>
+    <li><b>GP age −0.025, significant.</b> Older GPs pick safer firms. That fits reputation: an established firm has more to lose and needs fewer lucky wins to raise its next fund.</li>
+    <li><b>Asset beta, not equity beta.</b> It measures the risk of the firm's business ("technology"), with the leverage from the buyout stripped out. So the result is about <i>which firms</i> they pick, not how much debt they use.</li>
+    <li><b>Caveats worth one line.</b> A small sample, correlation rather than causation, and possible selection: cautious managers may simply choose to invest more.</li>
+   </ul>
+   <div class="tags"><span class="t" data-k="ag">GP–LP agency</span><span class="t q">Exam 2025 Q4c</span></div>
+  </div>
+ </article>
+
+ <p class="grp">D. Does PE create value?</p>
+
+ <article class="lesson" data-t="val">
+  <div class="num">13</div>
+  <div>
+   <h3>Three levers: financial, governance and operational engineering</h3>
+   <p class="say">Gompers, Kaplan &amp; Mukharlyamov (2016) surveyed 79 PE firms in 2012 on what they do with the firms they buy.</p>
+   <ul>
+    <li><b>Financial engineering.</b> High leverage, for efficiency and the tax shield. Strong equity incentives: top management gets about 18% of the equity (8% to the CEO), against about 3.5% in public companies. 70% keep the existing management team, because it has private information about the firm.</li>
+    <li><b>Governance engineering.</b> The PE firm controls the board and works actively with the CEO. It is involved in most of its firms' deals (87.5% in the survey). It monitors closely: 50% end up replacing the management team.</li>
+    <li><b>Operational engineering.</b> PE firms hire people with industry and operating expertise and often specialise in one industry (Kaplan &amp; Strömberg 2009).</li>
+   </ul>
+   <p class="ln"><b>Course link.</b> Governance engineering is monitoring (Module 3). It pays for PE because the stake is large and concentrated, unlike for dispersed shareholders. See 2025 Q1e.</p>
+   <div class="tags"><span class="t" data-k="val">Value and returns</span><span class="t q">Exam 2025 Q1e</span></div>
+  </div>
+ </article>
+
+ <article class="lesson" data-t="val">
+  <div class="num">14</div>
+  <div>
+   <h3>Portfolio firms do get better, and the gain is too large to be just tax</h3>
+   <ul>
+    <li><b>US public-to-private buyouts in the 1980s</b> (Kaplan &amp; Strömberg 2009): operating income/sales up 10–20%, cash flow/sales up about 40%, capex/sales down. Firm value rose a lot. After the 1980s the US evidence is thinner and the improvements look smaller, partly because portfolio firms' data is private.</li>
+    <li><b>Europe after the 1980s</b>: similar results. MBOs improve performance most.</li>
+    <li><b>Norway</b> (Bienz 2016, three master's theses): 250 buyout firms bought 1990–2012, each compared with matched control firms. Performance improves considerably. In one study EBITDA/assets is 44% higher than controls a year after the buyout, and the current ratio is down sharply, which means tighter cash management. <b>Leverage doesn't rise much</b>, so taxes aren't the driver. The pattern fits PE <b>easing financial constraints</b>.</li>
+   </ul>
+   <p class="ln"><b>Takeaway (slide 26).</b> PE financing grows the pie, especially earnings and cash flow, through better cash flow management, and the gain is too large to be explained by the tax shield alone.</p>
+   <p class="ln"><b>Course link.</b> "Easing financial constraints" is credit rationing in reverse. A firm with good projects but too little pledgeable income gets a monitor with deep pockets who brings its own reputation and expertise.</p>
+   <div class="tags"><span class="t" data-k="val">Value and returns</span></div>
+  </div>
+ </article>
+
+ <article class="lesson" data-t="val">
+  <div class="num">15</div>
+  <div>
+   <h3>PE is one more kind of financial intermediary, and it survives because it adds value</h3>
+   <ul>
+    <li>Intermediaries arise endogenously. If they don't create value they disappear in the long run, unless regulation or protectionism shields them.</li>
+    <li>PE is a third source of outside finance, beside banks and stock markets. It targets firms too small to raise public money, for which bank finance can also be costly.</li>
+    <li>Its growth pushed exchanges to set up lighter-regulated markets for young firms, such as Nasdaq First North Growth Market.</li>
+   </ul>
+   <p class="ln"><b>Course link.</b> Module 3: monitoring by a large investor raises how much an entrepreneur can borrow. PE combines that monitoring with the capital itself. It's also the answer to 2025 Q1e: monitoring is costly, but it pays for PE investors and banks, which hold large stakes.</p>
+   <div class="tags"><span class="t" data-k="val">Value and returns</span><span class="t q">Exam 2025 Q1e</span></div>
+  </div>
+ </article>
+
+ <p class="grp">E. Who gets the pie</p>
+
+ <article class="lesson" data-t="val">
+  <div class="num">16</div>
+  <div>
+   <h3>Target shareholders get a large premium up front; the rest is split between LPs, GP and managers</h3>
+   <ul>
+    <li><b>Target shareholders</b>: premiums averaged <b>37%</b> (median 32%) across 1,058 LBOs from 1973–2006 (Eckbo &amp; Thorburn 2013). Competition between PE firms for targets pushes the price up.</li>
+    <li><b>Debtholders</b>: existing bondholders may lose (lesson 3).</li>
+    <li><b>The fund's equity</b>, through a higher fund value, split between the <b>LPs</b>, the <b>GP</b> (fees and carry) and the <b>portfolio firms' managers</b> (their equity stakes).</li>
+   </ul>
+   <p class="ln"><b>Why this matters for LPs.</b> If the sellers take much of the value at purchase and the GP takes fees and carry on top, little may be left for the LPs, even when the firm itself improves.</p>
+   <div class="tags"><span class="t" data-k="val">Value and returns</span></div>
+  </div>
+ </article>
+
+ <article class="lesson" data-t="val">
+  <div class="num">17</div>
+  <div>
+   <h3>Do LPs beat the stock market? Measure with PME, not IRR</h3>
+   <p class="say">It isn't obvious that LPs should earn more than the market: the acquisition premium is large and the fees are substantial. The carry is paid on the fund's <i>absolute</i> performance, but the LPs care how it did <i>relative</i> to the market.</p>
+   <div class="fm">PME = FV(distributions + NAV) ÷ FV(contributions), both compounded at the public market's total return</div>
+   <p>The timing of the fund's cash flows is matched with the same investments in the stock market. A PME of 1.20 means that at the end of the fund's life the LPs have 20% more wealth than if they had put the same money in the index at the same dates.</p>
+   <ul>
+    <li><b>Kaplan &amp; Schoar (2005)</b>: funds slightly underperform the S&amp;P 500 after fees, but beat it before fees. Their data turned out to be biased.</li>
+    <li><b>Harris, Jenkinson &amp; Kaplan (2016)</b>: cash flows from about 300 LPs (Burgiss), net of fees and carry, covering 781 US buyout funds and 1,085 VC funds. Buyout funds beat the S&amp;P 500 in every decade.</li>
+   </ul>
+   <div class="scroll"><table>
+    <thead><tr><th>US buyout funds</th><th class="n">Funds</th><th class="n">IRR avg</th><th class="n">Multiple avg</th><th class="n">PME avg</th><th class="n">PME median</th><th class="n">VC PME avg</th></tr></thead>
+    <tbody id="pme"></tbody>
+   </table></div>
+   <ul>
+    <li><b>How to read the premium.</b> It can be seen as fair pay for illiquidity and for <b>commitment risk</b>: the GP decides when to call capital and when to pay it back, so LPs must keep cash ready.</li>
+    <li><b>VC is different.</b> The average PME is pulled up by the 1990s, and the median is below 1.</li>
+   </ul>
+   <div class="tags"><span class="t" data-k="val">Value and returns</span></div>
+  </div>
+ </article>
+
+ <article class="lesson" data-t="val ag">
+  <div class="num">18</div>
+  <div>
+   <h3>Phalippou: since 2006, LPs got roughly the market's return while GPs got rich</h3>
+   <ul>
+    <li><b>The returns.</b> Since at least 2006, PE funds returned about the same as public equity indices. Large public pension funds earned a net multiple of 1.51–1.54. The big four PE firms (Apollo, Blackstone, Carlyle, KKR) delivered 1.54–1.67, and three large datasets show 1.55, 1.57 and 1.63 across all PE funds. That is about 11% a year, the same as the relevant public indices, which PME calculations confirm.</li>
+    <li><b>The pay.</b> These funds still collected an estimated <b>$230bn in carry</b>, most of it going to a small number of people. PE multibillionaires went from 3 in 2005 to 22 in 2020.</li>
+    <li><b>Since then</b> (FT 2024): "Private equity is doing badly, however you measure it." Investors care about DPI, cash actually paid back, because exits have slowed. Over one year to end-2023 the S&amp;P 500 was far ahead of PE. Over 10–15 years the two were about level. FT 2026, "Private equity grows up": at scale PE is a differentiated asset class, not a better form of capitalism.</li>
+   </ul>
+   <p class="ln"><b>How to use it.</b> Value creation in the firms (lesson 14) and returns to LPs are separate questions. The pie can grow while the GP's fees and the sellers' premium take most of the growth. It's the agency problem of lessons 9–11 showing up in the numbers.</p>
+   <div class="tags"><span class="t" data-k="val">Value and returns</span><span class="t" data-k="ag">GP–LP agency</span></div>
+  </div>
+ </article>
+
+ <p class="grp">F. The debt markets that fund buyouts</p>
+
+ <article class="lesson" data-t="lbo">
+  <div class="num">19</div>
+  <div>
+   <h3>A levered loan is a loan to a firm that is already highly levered, not a loan that has been resold</h3>
+   <ul>
+    <li><b>Levered loans</b> are syndicated term loans to non-investment-grade firms whose debt is already more than 4× EBITDA. They carry higher risk and higher interest and are used for LBOs and share buybacks. They're collateralised and rank above high-yield bonds. Many are <b>securitised</b> into CLOs and bought by mutual funds and ETFs. That resale is probably why the exam's wrong definition sounds plausible.</li>
+    <li><b>Weaker protection.</b> By 2019, highly levered loans (debt above 5× EBITDA) were over half of new US corporate debt, and 80% of new issues were covenant-light (Moody's, FT).</li>
+    <li><b>Private debt</b>: loans from non-banks to firms that can't get bank debt and are too small to issue bonds. Regulation makes risky loans costly for banks, so the lending moves into shadow banking. The lenders were first the big PE firms' credit arms (KKR, Blackstone), set up like a PE fund but lending instead of buying equity, and now smaller PE firms too.</li>
+    <li><b>High-yield bonds</b> came back after 2010. The Norwegian market is large (utilities, offshore, shipping) and has a lot of contractual freedom.</li>
+   </ul>
+   <p class="ln"><b>Course link.</b> Covenant-light debt removes the protection Nordea built into its loan. A bank lender with few borrowers can monitor and renegotiate. Dispersed CLO holders can't, which is the collective action problem from Marriott and Module 4.</p>
+   <div class="tags"><span class="t" data-k="lbo">LBOs and leverage</span><span class="t q">Exam 2025 Q1d</span></div>
+  </div>
+ </article>
+</section>
+
+<section id="exam">
+ <h2>On the exam: every past question on this topic</h2>
+ <p>Past papers from 2023 to 2025. The answers follow the official suggested answers where there is one, written out in full where the key only says "see lecture notes".</p>
+ <div class="callout"><b>Exam 2025, Q4 (35%): Private equity.</b>
+  <ul>
+   <li><b>(a) The GP's payoff.</b> A fixed fee of about 2% of committed capital, plus carried interest of about 20% of profits above a hurdle of about 8%. The fee is unrelated to risk. The carry is a call option, because the GP doesn't share in the fund's losses. The GP's own equity has both up- and downside but is small. Overall the GP's pay is weighted to the upside (lesson 8).</li>
+   <li><b>(b) Picking high-risk firms as moral hazard.</b> The GP is the agent and controls which firms the fund buys. With limited downside and unlimited upside above the hurdle, it gains from risk, even at a lower expected return. It's the outside financing model from lecture 2 with the GP as the entrepreneur. The risk comes from leverage and from the portfolio firms' own business risk (lesson 10).</li>
+   <li><b>(c) The regression.</b> When managers have more of their wealth in the fund, they pick firms with lower asset betas. Their equity gives them a share of the losses. Older GPs also pick safer firms, which fits reputation. Asset beta measures business risk, not acquisition leverage. Fund size, sales and tangibility are not significant (lesson 12).</li>
+  </ul>
+ </div>
+ <div class="callout"><b>Exam 2024, Q3 (20%): Describe the principal-agent problem between GP and LPs and how the fund setup mitigates it.</b> The official key says only "see lecture notes". A full answer:
+  <ul>
+   <li><b>The problem.</b> The LPs supply about 97.5% of the money but have no control. The GP picks, runs and sells the firms. LPs have fewer rights than public shareholders: no public information, no exit for about ten years, and no easy way to replace the GP. The GP's convex pay (fee plus carry) rewards risk and fee-generating activity rather than LP returns (lessons 9–10).</li>
+   <li><b>The mitigation.</b> The GP's own equity gives it a stake in losses. The carry, with a hurdle and whole-fund netting, ties its pay to LP profit. The finite life and no reinvestment force cash back to the LPs and make reputation for the next fund matter. There is no cross-subsidy between portfolio firms, and the partnership agreement's covenants limit what the GP may do (lesson 11).</li>
+   <li><b>Link.</b> It's the lecture 2 logic: the insider's own money and a payoff that rewards good behaviour are what make outsiders willing to finance.</li>
+  </ul>
+ </div>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>Exam</th><th>Question</th><th>Answer</th><th>Lesson</th></tr></thead>
+  <tbody id="ex"></tbody>
+ </table></div>
+</section>
+
+<section id="links">
+ <h2>How it connects: private equity uses almost every idea in the course</h2>
+ <p>Each row is an idea from an earlier module and where it shows up in LBOs and PE. Your notes on <a href="https://claude.ai/artifact/5jHgSVYiWMn4pPz3cRHKPG">credit rationing</a>, <a href="https://claude.ai/artifact/Gv7yuvnNYMBJRLPsuXdrxt">Marriott</a> and the <a href="https://claude.ai/artifact/6u2Fq8CUgZHoTniGzWfjxf">Nordea loan</a> cover the originals.</p>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>Earlier idea</th><th>Where it shows up here</th><th>Lesson</th></tr></thead>
+  <tbody>
+   <tr><td><b>Pledgeable income</b> p<sub>H</sub>(R − B/Δp), lecture 2</td><td>LBO targets have steady cash and tangible assets, so they can pledge a lot and borrow 50–85%.</td><td>1</td></tr>
+   <tr><td><b>Own wealth A</b> and the incentive constraint</td><td>The GP's 2–2.5% stake, and the managers' 93% of wealth in Bienz, Thorburn &amp; Walz: skin in the game makes the agent behave.</td><td>11, 12</td></tr>
+   <tr><td><b>Moral hazard; the cost falls back on the entrepreneur</b></td><td>The GP picking risky firms; LPs anticipate it and demand a fund structure that constrains it.</td><td>10</td></tr>
+   <tr><td><b>Monitoring</b> raises borrowing capacity, Module 3</td><td>Governance engineering: board control, replacing management. It pays because PE's stake is large.</td><td>13, 15</td></tr>
+   <tr><td><b>Collateral and tangibility</b>, Module 3</td><td>Hertz's fleet debt; levered loans are collateralised; mature firms with hard assets are the targets.</td><td>1, 19</td></tr>
+   <tr><td><b>Debt overhang</b>, Module 4</td><td>Why LBO debt suits cash cows, not growth firms. Overhang is what too much debt does to good projects.</td><td>2</td></tr>
+   <tr><td><b>Asset substitution</b>, Module 5: equity as a call</td><td>The carry is a call on the fund, the same convexity. LBO leverage also makes the target's equity a call at the bondholders' expense.</td><td>3, 10</td></tr>
+   <tr><td><b>Marriott</b>: wealth moved from bondholders, poison puts</td><td>LBO bondholders lose about 6% (Warga &amp; Welch); change-in-control covenants are the fix.</td><td>3</td></tr>
+   <tr><td><b>Jensen's free cash flow</b>, Module 7</td><td>The core LBO argument; Sealed Air; no reinvestment in the fund itself.</td><td>2, 4, 11</td></tr>
+   <tr><td><b>Nordea</b>: covenants, debt as discipline</td><td>The LP agreement's covenants on the GP; covenant-light levered loans as the opposite of Nordea's contract.</td><td>11, 19</td></tr>
+   <tr><td><b>Trade-off theory</b>, Module 1</td><td>The tax shield is one LBO benefit, but the Norwegian evidence shows the gains are too large to be tax alone.</td><td>2, 14</td></tr>
+  </tbody>
+ </table></div>
+</section>
+
+<section id="terms">
+ <h2>Terms</h2>
+ <div class="scroll"><table class="gl stack">
+  <thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+  <tbody>
+   <tr><td>GP</td><td>General partner: the PE firm that runs the fund and decides everything.</td></tr>
+   <tr><td>LP</td><td>Limited partner: an investor in the fund, liable only for its commitment.</td></tr>
+   <tr><td>Committed capital</td><td>What the LPs promise up front. The fee is charged on it.</td></tr>
+   <tr><td>Capital call</td><td>The GP drawing part of the commitment when it buys a firm.</td></tr>
+   <tr><td>Carried interest</td><td>The GP's share of fund profit, about 20%, above the hurdle.</td></tr>
+   <tr><td>Hurdle rate</td><td>The return the LPs get before any carry, often an 8% IRR.</td></tr>
+   <tr><td>NAV</td><td>Net asset value: the estimated value of investments not yet sold.</td></tr>
+   <tr><td>Multiple (MoM)</td><td>(Distributions + NAV) ÷ contributions, undiscounted.</td></tr>
+   <tr><td>PME</td><td>Public market equivalent: the multiple with every cash flow compounded at the index return. Above 1 means it beat the market.</td></tr>
+   <tr><td>DPI</td><td>Distributions over paid-in capital: cash actually returned.</td></tr>
+   <tr><td>LBO / MBO</td><td>A buyout financed mostly with debt; an MBO is one led by the firm's own managers.</td></tr>
+   <tr><td>Secondary buyout</td><td>One PE fund selling a portfolio firm to another.</td></tr>
+   <tr><td>Levered recap</td><td>Borrowing to pay a large dividend or buy back shares, without a change of owner. Sealed Air.</td></tr>
+   <tr><td>Levered loan</td><td>A syndicated loan to a firm with debt above about 4× EBITDA.</td></tr>
+   <tr><td>CLO</td><td>A collateralised loan obligation: a pool of levered loans sold in slices to investors.</td></tr>
+   <tr><td>Covenant-light</td><td>A loan with few or no maintenance covenants.</td></tr>
+   <tr><td>Private debt</td><td>Loans from non-bank funds, often PE firms' credit arms.</td></tr>
+   <tr><td>Change-in-control covenant</td><td>A poison put: bondholders may sell back at par after a takeover or a downgrade.</td></tr>
+   <tr><td>Asset beta</td><td>The beta of a firm's business with the effect of leverage removed.</td></tr>
+  </tbody>
+ </table></div>
+</section>
+
+<footer style="margin-top:40px">Study notes for Topics in Corporate Finance, CBS. Built from the Module 7, 8 and 10 slides, the readings and the 2023–2025 exams with their suggested answers.</footer>
+</div>
+</main>
+
+<script>
+{
+const XS=[['Sold to a strategic buyer',38],['Secondary buyout',24],['IPO',14],['Other or unknown',11],['Bankruptcy',6],['Sold to an LBO-backed firm',5],['Sold to management',1]];
+document.getElementById('exits').innerHTML=XS.map(([n,v])=>`<div class="xr"><span>${n}</span><div class="bar${n==='Bankruptcy'?' bad':''}" style="width:${v/38*100}%"></div><b>${v}%</b></div>`).join('');
+
+const R=[['Relative ownership',-0.043,0.017,'Significant: more own wealth, safer firms'],['GP age',-0.025,0.009,'Significant: older GPs, safer firms'],['Fund size',-0.025,0.028,'Not significant'],['Sales',0.007,0.010,'Not significant'],['Tangibility',0.168,0.376,'Not significant'],['Constant',0.742,0.583,'']];
+const f3=x=>(x<0?'−':'')+Math.abs(x).toFixed(3);
+document.getElementById('reg').innerHTML=R.map(([n,b,s,r])=>`<tr${Math.abs(b/s)>1.96?' class="hi"':''}><td>${n}</td><td class="n">${f3(b)}</td><td class="n">${s.toFixed(3)}</td><td class="n">${(b<0?'−':'')+Math.abs(b/s).toFixed(1)}</td><td>${r}</td></tr>`).join('');
+
+const P=[['1980s',43,'19.1%','2.74','1.16','1.09','0.89'],['1990s',202,'15.8%','2.02','1.23','1.16','2.05'],['2000s',502,'13.6%','1.65','1.23','1.19','0.96'],['All funds',781,'12.4%','1.66','1.18','1.09','1.23']];
+document.getElementById('pme').innerHTML=P.map(r=>`<tr${r[0]==='All funds'?' class="hi"':''}><td>${r[0]}</td>${r.slice(1).map(c=>`<td class="n">${c}</td>`).join('')}</tr>`).join('');
+
+const X=[
+ ['2025 Q1b','Shareholders prefer risky projects that have high upside?','Uncertain: true if the downside is small and falls on others, not if risk also raises the owner\'s own downside. The GP\'s carry is the clean case of a small downside.','8, 10'],
+ ['2025 Q1c','LBOs make the firm\'s cost of capital visible for management?','True: LBOs arose because managers weren\'t focused on shareholder value. Debt payments make the cost of capital concrete (Holmstrom &amp; Kaplan).','2, 5'],
+ ['2025 Q1d','A levered loan is a loan that has been resold?','False: it is a loan to a firm that is already highly levered (debt above about 4× EBITDA). Resale through CLOs happens but isn\'t the definition.','19'],
+ ['2025 Q1e','Because monitoring is costly, it usually doesn\'t pay for investors to monitor?','False/uncertain: it may not pay for small dispersed shareholders, but it does for PE investors and banks with large stakes.','13, 15'],
+ ['2023 Q1e','Investments in private equity funds are illiquid?','True: LPs can\'t withdraw before the fund sells its portfolio firms. The fund is closed-end with a 10-year life.','6, 7'],
+ ['2024 Q1e','When shareholder–debtholder conflicts can arise, firms should avoid debt?','False: debt can be beneficial even with self-interested managers. LBOs and Sealed Air use debt precisely to discipline them.','2, 4'],
+ ['2024 Q2c','Firm A\'s profitability rises permanently: free cash flow theory on leverage?','Leverage rises to soak up the extra cash away from managers, holding investment opportunities fixed. With growth options, more debt raises the risk of debt overhang.','2'],
+ ['2024 Q4a','How can Sealed Air operate with negative net worth?','Table 1 shows book equity. Market equity is positive because expected earnings can service the debt. You must say it is book value.','4'],
+ ['2024 Q4b','How did the recap affect Sealed Air as a takeover target?','A cash cow with slack operations is a classic target. By using up its own debt capacity, Sealed Air raised the cost of finance for any hostile bidder.','4'],
+ ['2024 Q4c','The recap and the history of the market for corporate control','1980s LBOs used high leverage on targets to force discipline and a focus on cash. Sealed Air applied the LBO model to itself, part of the push for shareholder value.','4, 5'],
+ ['2025 Q2','"The cost of moral hazard falls back on the entrepreneur"','In PE: LPs foresee the GP\'s risk-taking and only invest with GP equity, hurdles and finite lives. The GP pays by putting in its own wealth and accepting tighter terms.','10, 11']
+];
+document.getElementById('ex').innerHTML=X.map(([e,q,a,l])=>`<tr><td>${e}</td><td>${q}</td><td>${a}</td><td>${l}</td></tr>`).join('');
+
+const s=document.getElementById('pay');
+const draw=()=>{
+ const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+ const nar=W<520,m={l:nar?14:20,r:nar?92:130,t:22,b:48};
+ const vmax=300,fee=15,hur=140,ymax=58;
+ const x=v=>m.l+(v/vmax)*(W-m.l-m.r),y=p=>H-m.b-(p/ymax)*(H-m.t-m.b);
+ const eq=v=>0.02*v,car=v=>v>hur?0.2*(v-hur):0;
+ const pts=[0,100,hur,vmax];
+ const path=fn=>pts.map((v,i)=>(i?'L':'M')+x(v).toFixed(1)+' '+y(fn(v)).toFixed(1)).join(' ');
+ const tot=v=>fee+eq(v)+car(v);
+ let o=`<line x1="${m.l}" y1="${y(0)}" x2="${W-m.r}" y2="${y(0)}" stroke="var(--mute)" stroke-width="1"/>`;
+ o+=`<line x1="${x(100)}" y1="${m.t}" x2="${x(100)}" y2="${y(0)}" stroke="var(--rule)" stroke-dasharray="3 4"/>`;
+ o+=`<line x1="${x(hur)}" y1="${m.t}" x2="${x(hur)}" y2="${y(0)}" stroke="var(--rule)" stroke-dasharray="3 4"/>`;
+ o+=`<text x="${x(100)}" y="${y(0)+18}" text-anchor="middle" fill="var(--mute)">${nar?'1×':'Money back'}</text>`;
+ o+=`<text x="${x(hur)+4}" y="${y(0)+18}" text-anchor="start" fill="var(--gold)" font-weight="600">Hurdle</text>`;
+ o+=`<text x="${(m.l+W-m.r)/2}" y="${H-4}" text-anchor="middle" fill="var(--mute)">Fund value at exit</text>`;
+ o+=`<path d="M${x(0)} ${y(fee)} L${x(vmax)} ${y(fee)}" fill="none" stroke="var(--blue)" stroke-width="2"/>`;
+ o+=`<path d="${path(v=>fee+eq(v))}" fill="none" stroke="var(--mute)" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+ o+=`<path d="${path(tot)}" fill="none" stroke="var(--gold)" stroke-width="3.5" stroke-linejoin="round"/>`;
+ o+=`<circle cx="${x(hur)}" cy="${y(tot(hur))}" r="4.5" fill="var(--gold)"/>`;
+ o+=`<text x="${W-m.r+6}" y="${y(tot(vmax))+4}" fill="var(--gold)" font-weight="700">GP total</text>`;
+ o+=`<text x="${W-m.r+6}" y="${y(fee+eq(vmax))+4}" fill="var(--mute)">${nar?'+ stake':'Fee + own stake'}</text>`;
+ o+=`<text x="${W-m.r+6}" y="${y(fee)+16}" fill="var(--blue)">Fee</text>`;
+ o+=`<text x="${x(hur)-8}" y="${y(tot(hur))-12}" text-anchor="end" fill="var(--ink)" font-weight="600">${nar?'Carry starts':'Carry starts: the call option'}</text>`;
+ if(!nar)o+=`<text x="${x(8)}" y="${y(fee)+24}" fill="var(--ink)">Losses fall on the LPs</text>`;
+ s.innerHTML=o;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+
+const chips=document.getElementById('chips');
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const on=b.getAttribute('aria-pressed')!=='true';for(const z of chips.querySelectorAll('button'))z.setAttribute('aria-pressed','false');if(on){b.setAttribute('aria-pressed','true');document.body.dataset.f=b.dataset.k}else delete document.body.dataset.f});
+}
+</script>
+</body>
+</html>

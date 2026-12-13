@@ -20,6 +20,7 @@ Copenhagen Business School, downloaded from Canvas on 2026-12-06.
 - Slides.pdf
 - 🔗 Literature (see links.md)
 - Eisner From Corporate Savior to Bad Example - Los Angeles Times.pdf
+- Tirole.2006.Ch3.Outside financing capacity.pdf
 
 ## Module 3: Enhancing Borrower Capacity
 
@@ -47,6 +48,7 @@ Copenhagen Business School, downloaded from Canvas on 2026-12-06.
 
 - Slides.pdf
 - Overview_of_course_2026.pdf
+- Jensen.1986.Agency costs of free cash flow.pdf
 - 🔗 Literature (see links.md)
 
 ## Module 8: LBOs and Developments in Corporate Debt Markets

@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nordea Loan Explained</title>
+<meta name="claude:search" content="A study guide to a 2004 ship term loan contract that teaches the lessons first: moral hazard, how collateral eases financing constraints, keeping collateral value, steering cash flow to the lender and partner default risk, each tied to the clauses and to past exam questions. A payoff chart, a deal diagram and a repayment chart lead into a plain-English rewrite of the whole agreement, clause by clause.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE study guide: lessons first, calm and exact
+   IDEA a ship-finance term sheet annotated by a lecturer, clause numbers kept as references
+   PICTURE the six homework answers up top, then the deal with its four risks drawn on it
+   COLOUR white ground, deep sea blue, hull red, teal and ochre, one colour per lesson
+   TYPE Source Serif 4 headings + Inter text
+   LAYOUT lessons as text beside the clauses that answer them; the contract rewrite as part two */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b141c);--ink:light-dark(#0f1d2a,#e4ecf2);--mute:light-dark(#4f6070,#9fb1c0);--rule:light-dark(#d9e2e9,#22323f);--sea:light-dark(#1b5a86,#6ea8d8);--seaf:light-dark(#eaf2f8,#11212e);--red:light-dark(#b8322a,#ef7b6f);--teal:light-dark(#0e7470,#4fc2bb);--ochre:light-dark(#9a6412,#e0a94a);--card:light-dark(#ffffff,#0f1b25);--hl:light-dark(#fff4d6,#2a2412)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;letter-spacing:-.015em;line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,4.6vw,50px)}
+h2{font-size:clamp(22px,2.6vw,30px);margin:0 0 14px}
+h3{font-size:19px;margin:22px 0 8px}
+a{color:var(--sea)}
+p{margin:0 0 12px}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.read{max-width:820px}
+header.band{background:var(--sea);color:#fff;padding-bottom:30px}
+header .lede{font-size:18px;max-width:64ch;margin:14px 0 0;color:#eef5fb}
+header .why{font-size:15.5px;max-width:70ch;margin:14px 0 0;color:#d5e5f2}
+header .why b{color:#fff}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5em,1fr));gap:1px;background:rgba(255,255,255,.25);margin-top:24px;border:1px solid rgba(255,255,255,.25)}
+.figs div{background:var(--sea);padding:11px 14px}
+.figs b{display:block;font:600 clamp(19px,2vw,23px)/1.15 "Source Serif 4",Georgia,serif;white-space:nowrap}
+.figs span{font-size:13px;color:#d5e5f2}
+nav.toc{background:var(--bg);border-bottom:1px solid var(--rule);z-index:5}
+nav.toc .scroll{display:flex;gap:4px;padding:8px max(5vw,16px);overflow-x:auto;scrollbar-width:thin}
+nav.toc a{flex:none;font-size:14px;text-decoration:none;color:var(--ink);padding:9px 11px;border-radius:6px}
+nav.toc a:hover{background:var(--seaf);color:var(--sea)}
+nav.toc a.p2{color:var(--sea);font-weight:600}
+@media(min-width:900px){nav.toc{position:sticky;top:0}}
+.ans{background:var(--seaf)}
+.qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19em),1fr));gap:14px;margin-top:18px}
+.q{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.q h3{margin:0;font-size:18px;display:flex;gap:10px;align-items:baseline}
+.q h3 span{flex:none;font:600 13px/1 Inter,sans-serif;color:var(--bg);background:var(--c);border-radius:12px;padding:5px 9px}
+.q p{margin:0;font-size:15px}
+.q .go{margin-top:auto;font-size:14px;font-weight:500}
+[data-k=mh]{--c:var(--red)}[data-k=col]{--c:var(--sea)}[data-k=cf]{--c:var(--teal)}[data-k=pr]{--c:var(--ochre)}
+.lede2{font-size:17px;max-width:70ch;color:var(--ink)}
+.fig{position:relative;min-height:480px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font-family:Inter,system-ui,sans-serif}
+.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16em),1fr));gap:10px 28px;margin:18px 0 0;padding:0;list-style:none;font-size:15px}
+.who b{color:var(--sea)}
+.lesson{border-top:1px solid var(--rule)}
+.lesson>.wrap>h2 .tag{display:inline-block;vertical-align:4px;margin-left:10px;font:600 13px/1 Inter,sans-serif;color:var(--c);border:1.5px solid var(--c);border-radius:12px;padding:4px 9px;letter-spacing:0}
+.lesson .sub{font-size:18px;color:var(--mute);max-width:64ch;margin:-4px 0 22px}
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.txt ul{padding-left:1.2em;margin:0 0 14px}.txt li{margin:6px 0}
+.key{border-left:3px solid var(--c);background:var(--seaf);padding:12px 16px;margin:16px 0;font-size:15.5px}
+.side h3{margin:0 0 10px;font-size:17px;color:var(--c)}
+.cls{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.cls li{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:0 12px;padding:10px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.cls li>a{font-weight:600;font-variant-numeric:tabular-nums;text-decoration:none;color:var(--c)}
+.cls li>a:hover{text-decoration:underline}
+.cls b{font-weight:600}
+a.r{font-variant-numeric:tabular-nums;white-space:nowrap}
+.cap{font-size:14px;color:var(--mute);margin:8px 0 0}
+.fm{font:600 19px/1.4 "Source Serif 4",Georgia,serif;text-align:center;padding:10px;border:1px solid var(--rule);border-radius:8px;background:var(--card);overflow-x:auto;white-space:nowrap}
+.pf{min-height:290px}
+.stackbar{display:flex;height:46px;border-radius:4px;overflow:hidden;margin:10px 0 6px;font-size:14px;font-weight:600}
+.stackbar div{display:flex;align-items:center;padding:0 10px;white-space:nowrap;overflow:hidden}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-1px;margin-right:6px;background:var(--c)}
+.rows{display:grid;gap:4px;margin-top:10px}
+.row{display:grid;grid-template-columns:2.6em minmax(0,1fr) 6.4em 6.4em;gap:10px;align-items:center;font-size:14px}
+.row .num,.rowh .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rowh{display:grid;grid-template-columns:2.6em minmax(0,1fr) 6.4em 6.4em;gap:10px;font-size:13px;color:var(--mute);font-weight:600}
+.track{position:relative;height:14px}
+.track .need{position:absolute;inset:0 auto 0 0;background:color-mix(in srgb,var(--sea) 22%,transparent);border-radius:2px}
+.track .owe{position:absolute;inset:0 auto 0 0;background:var(--sea);border-radius:2px}
+@media(max-width:520px){.row,.rowh{grid-template-columns:2.2em minmax(0,1fr) 5.6em}.row .n2,.rowh .n2{display:none}}
+.pipe{list-style:none;margin:6px 0 0;padding:0;counter-reset:p}
+.pipe li{position:relative;padding:10px 0 10px 40px;border-left:2px solid var(--teal);margin-left:13px;font-size:15px}
+.pipe li::before{counter-increment:p;content:counter(p);position:absolute;left:-14px;top:9px;width:26px;height:26px;border-radius:50%;background:var(--teal);color:var(--bg);font:600 13px/26px Inter,sans-serif;text-align:center}
+.pipe li:last-child{border-left-color:transparent}
+.cover{display:grid;gap:8px;margin-top:10px}
+.cover div{display:grid;grid-template-columns:9.5em minmax(0,1fr) 5.4em;gap:10px;align-items:center;font-size:14px}
+.cover i{display:block;height:18px;border-radius:2px;background:var(--c)}
+.cover .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:480px){.cover div{grid-template-columns:7em minmax(0,1fr) 4.8em}}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:14px}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.gl td:first-child{font-weight:600;width:11em}
+.anat td:first-child{font-weight:600;width:13em}
+.anat td:last-child{white-space:nowrap}
+.exam{background:var(--seaf)}
+.ex{display:grid;gap:14px;margin-top:6px}
+.ex article{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:16px 18px}
+.ex h3{margin:0 0 6px;font-size:18px}
+.ex .yr{font:600 13px/1 Inter,sans-serif;color:var(--c);margin-bottom:8px;display:block}
+.ex p{font-size:15px}
+.ex p:last-child{margin:0}
+.p2h{background:var(--sea);color:#fff}
+.p2h p{color:#e3eef7;max-width:70ch}
+.p2h a{color:#fff}
+.idx{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;margin-top:10px}
+.note{font-size:14px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 0}
+.chips button{font:500 14px/1 Inter,sans-serif;min-height:44px;padding:0 14px;border-radius:22px;border:1.5px solid var(--c);background:transparent;color:var(--c);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--c);color:var(--bg)}
+.chips button:focus-visible,nav.toc a:focus-visible,a:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+section{border-top:1px solid var(--rule);padding-top:30px;margin-top:34px}
+section .n{color:var(--red);margin-right:.35em}
+ol.cl{list-style:none;margin:0;padding:0}
+ol.cl>li{display:grid;grid-template-columns:3.6em minmax(0,1fr);gap:0 10px;padding:9px 0;border-bottom:1px dashed var(--rule);transition:opacity .2s,background .4s}
+ol.cl>li:target{background:var(--hl)}
+ol.cl>li>i{font-style:normal;font-variant-numeric:tabular-nums;color:var(--mute);font-size:14px;padding-top:2px}
+ol.cl ul,ol.cl ol{margin:6px 0 0;padding-left:1.2em}
+ol.cl ul li,ol.cl ol li{margin:3px 0}
+.t{display:inline-block;font-size:12.5px;font-weight:600;padding:1px 8px;border-radius:10px;margin-left:6px;color:var(--c);border:1px solid var(--c);white-space:nowrap;vertical-align:1px}
+body[data-f] ol.cl>li{opacity:.3}
+body[data-f=mh] ol.cl>li[data-t~=mh],body[data-f=col] ol.cl>li[data-t~=col],body[data-f=cf] ol.cl>li[data-t~=cf],body[data-f=pr] ol.cl>li[data-t~=pr]{opacity:1}
+.docs{columns:2 20em;column-gap:32px;font-size:15px;padding-left:1.4em}
+.docs li{break-inside:avoid;margin:0 0 6px}
+footer{color:var(--mute);font-size:14px}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.gl td:first-child,.anat td:first-child{width:auto}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{border:0;padding:2px 0}ol.cl>li{grid-template-columns:2.9em minmax(0,1fr)}.anat td:last-child{white-space:normal}}
+@media(max-width:700px){.fig{min-height:640px}}
+@media(prefers-reduced-motion:reduce){ol.cl>li{transition:none}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <h1>What the Nordea loan contract teaches</h1>
+  <p class="lede">A bank lends USD 3,000,000 to a partnership that owns one 22-year-old tanker. Once the money is paid out, the bank can't see how the ship is run, where the charter money goes, or whether the partners stay solvent. The contract does the watching for it. Almost every clause shuts one way the borrower could leave the bank with the loss.</p>
+  <p class="why"><b>Why you are reading this.</b> It is the case for Homework 2, and it is the course's theory written as a real contract: moral hazard and pledgeable income (Module 2), collateral and borrowing capacity (Module 3), the agency costs of debt (Modules 4 and 5) and debt as discipline (Module 7). Read the lessons. The contract itself is part two, there to look up the clause numbers you cite.</p>
+  <div class="figs">
+   <div><b>USD 3,000,000</b><span>Loan, drawn once</span></div>
+   <div><b>LIBOR + 1.75%</b><span>Floating rate</span></div>
+   <div><b>12 × USD 250,000</b><span>Quarterly, fully repaid in 3 years</span></div>
+   <div><b>USD 4,750,000</b><span>Ship price; loan is 63% of it</span></div>
+   <div><b>≥ 130%</b><span>Ship value over loan, at all times</span></div>
+   <div><b>≥ 100%</b><span>Partners' uncalled capital over loan</span></div>
+  </div>
+ </div>
+</header>
+
+<nav class="toc" aria-label="Sections"><div class="scroll">
+ <a href="#answers">Short answers</a><a href="#deal">The deal</a><a href="#mh">Moral hazard</a><a href="#col">Collateral</a><a href="#keep">Keeping its value</a><a href="#cash">Cash to the bank</a><a href="#partners">Partner risk</a><a href="#anatomy">Loan anatomy</a><a href="#exam">On the exam</a><a class="p2" href="#contract">The contract</a>
+</div></nav>
+
+<div class="band ans" id="answers">
+ <div class="wrap">
+  <h2>The six homework questions, answered in one line each</h2>
+  <p class="lede2">Each answer below is a lesson further down, with the theory and the exact clauses to cite.</p>
+  <div class="qs">
+   <div class="q" data-k="mh"><h3><span>Q1</span>How moral hazard hurts the bank</h3><p>Debt caps what the bank can get at full repayment but leaves it the losses. Once the loan is paid out, the partners gain from skimping on the ship, taking risk, paying themselves out or borrowing more, and the bank bears the cost.</p><a class="go" href="#mh">Lesson 1</a></div>
+   <div class="q" data-k="mh"><h3><span>Q2</span>Provisions against moral hazard</h3><p>Negative covenants (<a class="r" href="#c14-5">14.5</a>), reporting and compliance certificates (<a class="r" href="#c14-2">14.2</a>, <a class="r" href="#c17">17</a>), promises repeated every interest period (<a class="r" href="#c13-13">13.13</a>), and acceleration if any is broken (<a class="r" href="#c18-3">18.3</a>, <a class="r" href="#c18-12">18.12</a>).</p><a class="go" href="#mh">Lesson 1</a></div>
+   <div class="q" data-k="col"><h3><span>Q3</span>How collateral eases financing constraints</h3><p>A lender only lends against income it can count on getting. A ship it can seize and sell is worth something whatever the partners do, so it raises pledgeable income: the KS can borrow more, more cheaply.</p><a class="go" href="#col">Lesson 2</a></div>
+   <div class="q" data-k="col"><h3><span>Q4</span>Provisions that keep the collateral's value</h3><p>The 130% value floor with a top-up (<a class="r" href="#c15-2">15.2</a>), full insurance paid to the bank (<a class="r" href="#c16-1">16.1</a>), class, upkeep and inspections (<a class="r" href="#c14-6">14.6</a>), and full repayment if the ship is sold or lost (<a class="r" href="#c8-3">8.3</a>).</p><a class="go" href="#keep">Lesson 3</a></div>
+   <div class="q" data-k="cf"><h3><span>Q5</span>Provisions that steer cash to the loan</h3><p>Charter hire assigned to the bank and paid into pledged accounts at Nordea (<a class="r" href="#c10-1">10.1</a>, <a class="r" href="#c14-6">14.6</a>), no payouts to partners (<a class="r" href="#c14-5">14.5</a>), fixed quarterly instalments (<a class="r" href="#c7-1">7.1</a>), and an early end to the charter is a default (<a class="r" href="#c18-5">18.5</a>).</p><a class="go" href="#cash">Lesson 4</a></div>
+   <div class="q" data-k="pr"><h3><span>Q6</span>Provisions on partner default risk</h3><p>The partners' uncalled capital must equal the loan outstanding (<a class="r" href="#c14-4">14.4</a>), and their insolvency, cross-default or replacement is a default (<a class="r" href="#c18-4">18.4</a>, <a class="r" href="#c18-6">18.6</a>, <a class="r" href="#c18-7">18.7</a>). It matters because the KS owns nothing but the ship.</p><a class="go" href="#partners">Lesson 5</a></div>
+  </div>
+ </div>
+</div>
+
+<div class="band" id="deal">
+ <div class="wrap">
+  <h2>The deal: one ship, six parties, four places to lose money</h2>
+  <p class="lede2">A Finnish company sells its tanker to XXX KS and hires it straight back (a sale and leaseback). Nordea lends the KS most of the price. The coloured tags mark the risk each party brings to the bank.</p>
+  <div class="fig" id="fig"><svg id="sv" role="img" aria-label="Diagram of the parties: lenders and swap bank above the borrower, manager and charterer beside it, the general and limited partners below, each tagged with the risk it brings to the bank"></svg></div>
+  <ul class="who">
+   <li><b>Lenders and Agent.</b> Nordea Bank Norge (Oslo) lends with the banks in Schedule 1, and as Agent collects payments and holds the security for all of them.</li>
+   <li><b>Swap Bank.</b> Nordea Bank Finland. Any interest rate hedge shares the ship mortgage with the loan on equal terms.</li>
+   <li><b>Borrower.</b> XXX KS, a Norwegian limited partnership set up to own this one ship. The partners, not the KS, are taxed and take the depreciation. For the bank, it means the borrower owns one asset and nothing else.</li>
+   <li><b>Partners.</b> The general partner (10%, unlimited liability) is an AS owned 100% by the shipping company, Company AS. The limited partners (90%) have committed capital the KS can call.</li>
+   <li><b>Charterer.</b> The Finnish seller. It hires the ship back for at least 12 months at no less than USD 10,150 a day before commissions.</li>
+   <li><b>Manager.</b> Runs the ship technically. It can only be replaced by a company the Agent approves.</li>
+  </ul>
+ </div>
+</div>
+
+<div class="band lesson" id="mh" data-k="mh">
+ <div class="wrap">
+  <h2>Lesson 1. Moral hazard: once the money is paid, the borrower's incentives turn<span class="tag">Q1, Q2</span></h2>
+  <p class="sub">The bank gets all the downside and none of the upside. That one fact explains most of the contract.</p>
+  <div class="two">
+   <div class="txt">
+    <p>When the loan is due, the bank receives the smaller of what the KS is worth (V) and what it owes (D). The partners receive whatever is left above D. Below D every lost dollar is the bank's. Above D every extra dollar is the partners'.</p>
+    <div class="fig pf"><svg id="pf" role="img" aria-label="Payoff chart: the bank's payoff rises with the KS's value up to the loan and is flat after it; the partners get nothing below the loan and everything above it"></svg></div>
+    <p class="cap">The bank's payoff is concave; the partners' is a call option on the ship.</p>
+    <p>So after drawdown the partners want things a lender in control would refuse. The agency costs of debt from Modules 4 and 5 all appear in this deal:</p>
+    <ul>
+     <li><b>Risk shifting (asset substitution).</b> Put the tanker into riskier trades, or use the KS's cash for some other bet. The partners keep the upside; the bank pays if it fails.</li>
+     <li><b>Underinvestment.</b> Skip repairs on a ship built in 1982. Upkeep mostly protects the value that repays the bank, so near distress the partners won't pay for it.</li>
+     <li><b>Cash out.</b> Pay charter income to the partners before the instalment is due.</li>
+     <li><b>Claim dilution.</b> Borrow more against the same ship, or pledge it to someone else.</li>
+     <li><b>Hidden information.</b> Dress up the accounts or hide a default elsewhere, so the bank acts too late.</li>
+    </ul>
+    <p>In the course model (Lecture 2): shirking gives the borrower a private benefit B and drops success from p<sub>H</sub> to p<sub>L</sub>. The borrower only works if its own stake is big enough, Δ<sub>p</sub>R<sub>b</sub> ≥ B. So the most the lender can be promised is the pledgeable income:</p>
+    <p class="fm">R<sub>L</sub><sup>max</sup> ≡ R − B/Δ<sub>p</sub></p>
+    <p>Reporting, inspections and tripwires are monitoring (Lecture 3): they cut the private benefit from B to b at a cost m, which raises what can be pledged.</p>
+    <div class="key">A covenant on its own is just a promise. What gives it force is Article 18: any breach is an Event of Default, so the bank can call the loan while the ship is still worth more than the debt.</div>
+   </div>
+   <div class="side">
+    <h3>Where the contract answers it</h3>
+    <ul class="cls">
+     <li><a href="#c14-5">14.5</a><div><b>Negative covenants.</b> Without consent: no merger, no other investment, no other debt, no payouts to partners, no sale below the loan, no change of flag, class, manager or charter. Each line blocks one of the moves on the left.</div></li>
+     <li><a href="#c14-2">14.2</a><div><b>Reporting.</b> Audited annual and half-year accounts, cash flow reports, and the partners' own accounts.</div></li>
+     <li><a href="#c17">17</a><div><b>Compliance certificate.</b> Twice a year the KS certifies it meets the financial covenants and the 130% floor.</div></li>
+     <li><a href="#c13-13">13.13</a><div><b>Repeated representations.</b> The KS restates its promises on every interest date, and <a class="r" href="#c4-2">4.2</a> makes that a condition for each rollover. The check runs for the whole loan, not just at signing.</div></li>
+     <li><a href="#c18-2">18.2</a><div><b>Misrepresentation and breach</b> (<a class="r" href="#c18-3">18.3</a>) are Events of Default, with 15 business days to fix.</div></li>
+     <li><a href="#c18-12">18.12</a><div><b>Acceleration.</b> After any default the bank can cancel, call the whole loan and enforce the security.</div></li>
+     <li><a href="#c11-1">11.1</a><div><b>Default interest.</b> 3% extra on anything paid late.</div></li>
+     <li><a href="#c22-2">22.2</a><div><b>No transfer.</b> The KS cannot pass the loan to someone the bank did not choose.</div></li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</div>
+
+<div class="band lesson" id="col" data-k="col">
+ <div class="wrap">
+  <h2>Lesson 2. Collateral: why the bank lends at all<span class="tag">Q3</span></h2>
+  <p class="sub">The ship is value the bank can get whether or not the partners behave. That is what makes the loan possible.</p>
+  <div class="two">
+   <div class="txt">
+    <p>An outside investor only lends against <b>pledgeable income</b>: what the project returns after the borrower keeps a big enough stake to behave. If that stake must be large, what is left may not cover the loan, and a good project goes unfunded. That gap is the financing constraint.</p>
+    <p>Collateral narrows the gap. The bank can seize and sell the ship whatever the partners do, so its resale value counts as pledgeable even though the partners' effort does not. More is pledgeable, so the KS can borrow more, or put up less equity, or pay a lower rate.</p>
+    <p>In Lecture 3's redeployable-asset model, A is the residual value of the asset the loan buys (here, the ship), and γ<sub>H</sub>, γ<sub>L</sub> are the chances the borrower keeps it after success and failure. Optimal is γ<sub>L</sub> = 0, the bank takes the ship after failure, and pledgeable income rises to:</p>
+    <p class="fm">R<sub>L</sub><sup>max</sup> ≡ R + (γ<sub>H</sub> − γ<sub>L</sub>)A − B/Δ<sub>p</sub></p>
+    <p>If seizing the ship loses value, the bank gets only βA with β &lt; 1, and weaker borrowers must pledge more collateral. Note that A here is a residual from the project, not the partners' own wealth; the 2025 exam answer marks that confusion as wrong.</p>
+    <p>Collateral also lowers the bank's loss given default, makes strategic default costly (the partners lose the ship and their equity), and ranks the bank ahead of other creditors.</p>
+    <p><b>Why a ship works.</b> It is generic, it moves, it has a deep second-hand market and brokers price it every day. A redeployable asset is good collateral; an asset worth something only to this borrower is not. The limit is the fire sale: banks seize ships when shipping is weak and everyone is selling, which is why the contract keeps a cushion.</p>
+    <div class="key">Collateral works by making value pledgeable. It does not have to make the project better; it makes the bank's share of it independent of the partners' effort.</div>
+   </div>
+   <div class="side">
+    <h3>The purchase, split</h3>
+    <div class="stackbar"><div style="width:63.2%;background:var(--sea);color:var(--bg)">Loan 3.00M</div><div style="width:36.8%;background:var(--ochre);color:var(--bg)">Equity 1.75M</div></div>
+    <div class="legend"><span data-k="col"><i></i>Nordea, 63%</span><span data-k="pr"><i></i>Partners' equity, 37%</span></div>
+    <p class="cap">At drawdown the 130% rule requires a ship worth USD 3.9M, so its value can fall USD 0.85M below the price before a top-up is due.</p>
+    <h3 style="margin-top:22px">The security package</h3>
+    <ul class="cls">
+     <li><a href="#c10-1">10.1</a><div><b>First mortgage</b> on the ship, <b>assignment</b> of its earnings and insurance, and a <b>pledge</b> of its bank accounts.</div></li>
+     <li><a href="#c14-6">14.6</a><div><b>Negative pledge.</b> No one else may take security over the ship, its earnings or insurance.</div></li>
+     <li><a href="#c28-2">28.2</a><div><b>Arrest anywhere.</b> The bank may sue or arrest the ship in any court, in several countries at once.</div></li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</div>
+
+<div class="band lesson" id="keep" data-k="col">
+ <div class="wrap">
+  <h2>Lesson 3. Keeping the collateral worth something<span class="tag">Q4</span></h2>
+  <p class="sub">A ship can lose value five ways. The contract has a clause for each.</p>
+  <div class="two">
+   <div class="txt">
+    <div class="scroll"><table class="stack">
+     <thead><tr><th>Threat</th><th>Clause</th><th>What it does</th></tr></thead>
+     <tbody>
+      <tr><td>Market price falls</td><td><a class="r" href="#c15-1">15.1</a>, <a class="r" href="#c15-2">15.2</a></td><td>Two brokers value the ship each year. Below 130% of the loan, the KS adds security or repays within 30 days.</td></tr>
+      <tr><td>Neglect</td><td><a class="r" href="#c14-6">14.6</a></td><td>Keep it in class with Lloyd's Register, maintained and repaired; the bank inspects once a year.</td></tr>
+      <tr><td>Accident or seizure</td><td><a class="r" href="#c16-1">16.1</a>, <a class="r" href="#c18-9">18.9</a></td><td>Hull, war and P&amp;I cover, with the bank as loss payee; a lapse of over five business days is a default.</td></tr>
+      <tr><td>Sale or total loss</td><td><a class="r" href="#c8-3">8.3</a>, <a class="r" href="#c14-5">14.5</a></td><td>The whole loan is repaid from the proceeds; no sale unless the price covers the loan.</td></tr>
+      <tr><td>Other claimants</td><td><a class="r" href="#c14-6">14.6</a>, <a class="r" href="#c14-5">14.5</a></td><td>No other security or debt; maritime liens cleared within 30 days; environmental law obeyed so the ship isn't arrested.</td></tr>
+     </tbody>
+    </table></div>
+    <div class="key">The floor is a ratio on an amortising loan, so the value the ship must hold falls each quarter. The bank is most exposed in the first year, which is exactly when the 12-month charter is in place.</div>
+    <p>The table is the 2025 exam's two reasons collateral value is uncertain, answered in contract form: the market moves (the floor and valuations) and upkeep is in the borrower's hands (class, repair, inspection).</p>
+   </div>
+   <div class="side">
+    <h3>Owed each quarter, and the value the ship must hold</h3>
+    <div class="legend"><span data-k="col"><i></i>Owed before payment</span><span><i style="--c:color-mix(in srgb,var(--sea) 22%,transparent)"></i>130% floor</span></div>
+    <div class="rowh"><span>Qtr</span><span></span><span class="num">Owed</span><span class="num n2">Ship ≥</span></div>
+    <div class="rows" id="sched"></div>
+   </div>
+  </div>
+ </div>
+</div>
+
+<div class="band lesson" id="cash" data-k="cf">
+ <div class="wrap">
+  <h2>Lesson 4. Making the cash reach the bank<span class="tag">Q5</span></h2>
+  <p class="sub">The ship earns charter hire. The contract builds a closed pipe from the charterer to the bank, with no exit before the bank is paid.</p>
+  <div class="two">
+   <div class="txt">
+    <ol class="pipe">
+     <li><b>The charterer pays hire</b> of at least USD 10,150 a day, about USD 0.9M a quarter before commissions and running costs, against USD 0.25M of principal due. If the charter ends early and isn't replaced, that is a default (<a class="r" href="#c18-5">18.5</a>), and the KS can't amend or waive it (<a class="r" href="#c14-5">14.5</a>).</li>
+     <li><b>The hire is assigned to the bank</b> (<a class="r" href="#c10-1">10.1</a>), and the charterer is told so in writing at closing.</li>
+     <li><b>It lands in the Operating Accounts at Nordea</b>, which are pledged; all the KS's accounts must be with the Agent (<a class="r" href="#c14-6">14.6</a>). The bank can set off (<a class="r" href="#c21">21</a>) and debit directly (<a class="r" href="#c9-2">9.2</a>).</li>
+     <li><b>Payments are applied in a fixed order</b>: fees and costs, then interest, then principal, in full with no tax deducted (<a class="r" href="#c9-4">9.4</a>, <a class="r" href="#c9-1">9.1</a>).</li>
+     <li><b>Only what is left stays with the KS</b>, and it still can't go to the partners without consent (<a class="r" href="#c14-5">14.5</a>). At least USD 100,000 must stay as free cash (<a class="r" href="#c14-4">14.4</a>).</li>
+    </ol>
+   </div>
+   <div class="side">
+    <h3>Debt as discipline</h3>
+    <p>The loan repays USD 250,000 every quarter from the first quarter, with no balloon (<a class="r" href="#c7-1">7.1</a>). This is Jensen's free cash flow argument (Module 7) in a contract: fixed debt service takes cash out of the firm before the owners can spend it on something else.</p>
+    <p>It also front-loads repayment while the charter is certain. By the time the 12-month charter can end, a third of the loan is gone.</p>
+    <div class="key">The pledge says where the cash must go, and the ban on payouts says where it can't. Neither is enough alone.</div>
+   </div>
+  </div>
+ </div>
+</div>
+
+<div class="band lesson" id="partners" data-k="pr">
+ <div class="wrap">
+  <h2>Lesson 5. Partner risk: a guarantee hidden in the equity<span class="tag">Q6</span></h2>
+  <p class="sub">The partners' unpaid capital is the bank's second way out. It is only worth as much as the partners are.</p>
+  <div class="two">
+   <div class="txt">
+    <p>At signing the partners had committed at least NOK 35M to the KS, of which at least NOK 7M was paid in. The rest is <b>uncalled capital</b>: money the KS can demand from them when it needs it.</p>
+    <p>The contract requires uncalled capital of at least USD 3M, falling by USD 250,000 with each instalment (<a class="r" href="#c13-1">13.1</a>, <a class="r" href="#c14-4">14.4</a>). That is exactly the loan outstanding. In effect the partners stand behind the whole loan, on top of a ship worth 130% of it.</p>
+    <p>That backstop fails if a partner fails. So the bank cares about the partners because:</p>
+    <ul>
+     <li>a partner in distress can't answer a capital call, so the second source of repayment is gone just when it is needed;</li>
+     <li>the general partner's unlimited liability is only worth what the general partner owns, and it is a subsidiary AS of the shipping company, so it is limited in practice;</li>
+     <li>a distressed partner has every reason to push the KS to pay out cash or take risk;</li>
+     <li>a new partner could be weaker than the ones the bank checked.</li>
+    </ul>
+   </div>
+   <div class="side">
+    <h3>What stands behind the loan at drawdown</h3>
+    <div class="cover">
+     <div data-k="col"><span>Loan</span><i style="width:76.9%"></i><span class="num">3.00M</span></div>
+     <div data-k="col"><span>Ship, minimum</span><i style="width:100%;opacity:.55"></i><span class="num">3.90M</span></div>
+     <div data-k="pr"><span>Uncalled capital, minimum</span><i style="width:76.9%"></i><span class="num">3.00M</span></div>
+    </div>
+    <h3 style="margin-top:22px">Clauses to cite</h3>
+    <ul class="cls">
+     <li><a href="#c14-4">14.4</a><div><b>Uncalled capital covenant</b>, equal to the loan outstanding; <a class="r" href="#c14-5">14.5</a> bars reducing or repaying it.</div></li>
+     <li><a href="#c14-2">14.2</a><div><b>Partners' audited accounts</b> every year, so the bank can watch their health.</div></li>
+     <li><a href="#c18-4">18.4</a><div><b>Cross-default.</b> A default on other debt by the general partner or any limited partner over 10% is a default here.</div></li>
+     <li><a href="#c18-6">18.6</a><div><b>Partner insolvency</b> is a default, unless the partner is replaced with one the Agent accepts within five business days.</div></li>
+     <li><a href="#c18-7">18.7</a><div><b>Change of partners</b> without consent is a default.</div></li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</div>
+
+<div class="band lesson" id="anatomy">
+ <div class="wrap">
+  <h2>The lecture's checklist, found in this contract</h2>
+  <p class="sub">Module 9's slides list the parts of any loan agreement. Here is where each one sits.</p>
+  <div class="scroll"><table class="anat stack">
+   <thead><tr><th>Part</th><th>In this loan</th><th>Article</th></tr></thead>
+   <tbody>
+    <tr><td>Principal and maturity</td><td>USD 3M, 3 years from drawdown</td><td><a href="#a2">2</a>, <a href="#a7">7</a></td></tr>
+    <tr><td>Pricing</td><td>Floating, LIBOR + 1.75%; 0.75% arrangement fee; 0.875% commitment fee; 3% default interest</td><td><a href="#a6">6</a>, <a href="#a19">19</a>, <a href="#a11">11</a></td></tr>
+    <tr><td>Conditions precedent</td><td>All Schedule 4 documents in; no default at drawdown or at any rollover</td><td><a href="#a4">4</a></td></tr>
+    <tr><td>Warranties</td><td>Status, capital, accounts, no default, repeated every period; misrepresentation is a default</td><td><a href="#a13">13</a>, <a href="#c18-2">18.2</a></td></tr>
+    <tr><td>Affirmative covenants</td><td>Reports, minimum uncalled capital and free cash, upkeep, insurance, value floor</td><td><a href="#c14-2">14.2</a>–<a href="#c14-4">14.4</a>, <a href="#c14-6">14.6</a>, <a href="#a15">15</a>, <a href="#a16">16</a></td></tr>
+    <tr><td>Restrictive clauses</td><td>No payouts to partners, no other investments</td><td><a href="#c14-5">14.5</a></td></tr>
+    <tr><td>Negative covenants</td><td>No other debt, sale, merger or change of partners without consent; negative pledge</td><td><a href="#c14-5">14.5</a>, <a href="#c14-6">14.6</a></td></tr>
+    <tr><td>Default provisions</td><td>Eleven events, cross-default included; acceleration</td><td><a href="#a18">18</a></td></tr>
+    <tr><td>Take-down schedule</td><td>One drawing, by 1 September 2004</td><td><a href="#a3">3</a></td></tr>
+    <tr><td>Instalment schedule</td><td>12 × USD 250,000 a quarter</td><td><a href="#a7">7</a></td></tr>
+    <tr><td>Compensating balances</td><td>USD 100,000 free cash; all accounts with Nordea</td><td><a href="#c14-4">14.4</a>, <a href="#c14-6">14.6</a></td></tr>
+    <tr><td>Prepayment</td><td>Voluntary with no fee; mandatory on sale or loss</td><td><a href="#a8">8</a></td></tr>
+   </tbody>
+  </table></div>
+ </div>
+</div>
+
+<div class="band exam" id="exam">
+ <div class="wrap">
+  <h2>On the exam: what this case helps you answer</h2>
+  <p class="lede2">The 2023 to 2025 exams never ask about Nordea by name, and never about partner risk. They ask about the ideas in it every year: pledgeable income, collateral, covenants and monitoring. These are the questions the case makes concrete.</p>
+  <div class="ex">
+   <article data-k="col"><span class="yr">2025 Q3, 25%</span><h3>Collateral and asset tangibility</h3>
+    <p><b>Asked:</b> how tangibility affects capital structure in the outside financing model; two reasons the value of collateral is uncertain; why it is lowest exactly in default.</p>
+    <p><b>Model answer:</b> tangible assets keep value in the failure state, which widens the gap between the borrower's payoff in success and in failure and eases moral hazard. Collateral is a residual from the project, not the entrepreneur's initial wealth (the answer calls that reading incorrect). Its value is uncertain because resale prices move with the cycle and because upkeep is in the borrower's hands. It is lowest in default because assets fetch least in downturns, when borrowers default, and because distressed borrowers stop maintaining them.</p>
+    <p><b>Nordea shows it:</b> a 1982 tanker sold in a shipping slump is the answer's airline example. The yearly broker valuation and 130% floor answer the price risk; class, upkeep and inspections answer the upkeep risk (<a href="#keep">lesson 3</a>).</p></article>
+   <article data-k="mh"><span class="yr">2025 Q2, 15%</span><h3>"The cost of moral hazard falls back on the entrepreneur"</h3>
+    <p><b>Model answer:</b> lenders foresee the conflict and set the terms in advance. They lend no more than pledgeable income, so a positive-NPV project may not be funded; under asset substitution they pay less for the debt, so the face value must rise.</p>
+    <p><b>Nordea shows it:</b> the partners pay for the bank's fears up front, in 37% equity and in a contract that removes most of their freedom to act (<a href="#mh">lesson 1</a>).</p></article>
+   <article data-k="mh"><span class="yr">2023 Q4, 40%</span><h3>Design of loan contracts</h3>
+    <p><b>Model answer:</b> a covenant breach is a technical default, a form of interim monitoring that lets the bank renegotiate and add restrictions as conflicts arise. Capex limits stop distressed shareholders gambling for resurrection and stop overborrowing for private benefits. Bank loans are easier to renegotiate than bonds, where collective action problems get in the way.</p>
+    <p><b>Nordea shows it:</b> "invest in nothing but this ship" (<a class="r" href="#c14-5">14.5</a>) is a capex restriction at its tightest. The 130% floor and the Events of Default (<a href="#a18">18</a>) are tripwires that bring the bank to the table early, and one Agent acting for Majority Banks makes renegotiation simple.</p></article>
+   <article data-k="col"><span class="yr">2023 Q2, 20%, and 2024 Q1(d)</span><h3>Define pledgeable income</h3>
+    <p><b>Model answer:</b> the highest expected payment the entrepreneur can credibly promise outside investors without violating the incentive compatibility constraint: R<sub>L</sub><sup>max</sup> ≡ R − B/Δ<sub>p</sub>. 2024's statement called it the <i>lowest</i> amount: false.</p>
+    <p><b>Nordea shows it:</b> the bank lends 63% of the ship's price, not all of it, and adds collateral to lift what can be pledged (<a href="#col">lesson 2</a>).</p></article>
+  </div>
+  <h3 style="margin-top:30px">True or false items the case helps with</h3>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th>Exam</th><th>Statement</th><th>Answer</th><th>Nordea angle</th></tr></thead>
+   <tbody>
+    <tr><td>2025 1(a)</td><td>Covenants protect against debt overhang</td><td>False: covenants target overborrowing and dilution by limiting the borrower's actions</td><td>No other debt, negative pledge (<a class="r" href="#c14-5">14.5</a>, <a class="r" href="#c14-6">14.6</a>)</td></tr>
+    <tr><td>2024 1(b)</td><td>Covenants can help protect against debt overhang</td><td>True/uncertain: ex ante they stop excess leverage; ex post they can make restructuring harder</td><td>Same clauses. The two years' answers differ, so argue both sides</td></tr>
+    <tr><td>2025 1(b)</td><td>Shareholders prefer risky projects with high upside</td><td>Uncertain: only if the downside falls mostly on creditors</td><td>The payoff chart in <a href="#mh">lesson 1</a></td></tr>
+    <tr><td>2025 1(e)</td><td>Monitoring is costly, so it usually doesn't pay</td><td>False/uncertain: not for dispersed shareholders, but it does for banks</td><td>Reports, certificates, yearly inspection (<a class="r" href="#c14-2">14.2</a>, <a class="r" href="#c17">17</a>)</td></tr>
+    <tr><td>2023 1(c)</td><td>Costless monitoring makes moral hazard go away</td><td>False: as long as actions are unobservable, moral hazard remains</td><td>The bank still can't see the crew's effort, so it also takes collateral</td></tr>
+    <tr><td>2024 1(a)</td><td>Collective action problems raise bankruptcy costs</td><td>True: dispersed creditors find it harder to restructure</td><td>One bank group, one Agent, a 66% majority rule (<a class="r" href="#c26-3">26.3</a>)</td></tr>
+    <tr><td>2024 2(c)</td><td>Free cash flow and leverage</td><td>Leverage soaks up excess cash, unless growth options make debt overhang a risk</td><td>Fixed instalments and the ban on payouts (<a href="#cash">lesson 4</a>)</td></tr>
+   </tbody>
+  </table></div>
+ </div>
+</div>
+
+
+<div class="band p2h" id="contract">
+ <div class="wrap">
+  <h2>Part two: the contract itself, in plain English</h2>
+  <p>The Term Loan Facility Agreement of 30 July 2004, rewritten clause by clause. The numbers on the left match the original scan, so every clause the lessons cite can be checked here. Names blacked out in the scan stay as XXX KS and Company AS.</p>
+  <div class="idx"><a href="#a1">1 Definitions</a><a href="#a2">2–4 Drawing</a><a href="#a5">5–6 Interest</a><a href="#a7">7–8 Repaying</a><a href="#a9">9 Payments</a><a href="#a10">10–11 Security</a><a href="#a12">12 Costs</a><a href="#a13">13 Promises</a><a href="#a14">14 Covenants</a><a href="#a15">15–17 Value, insurance</a><a href="#a18">18 Default</a><a href="#a19">19–25 Fees, admin</a><a href="#a26">26–28 Banks, law</a><a href="#docs">Closing documents</a></div>
+ </div>
+</div>
+
+<main class="band">
+<div class="wrap read">
+ <p class="note">Highlight the clauses about:</p>
+ <div class="chips" id="chips">
+  <button type="button" id="f-mh" data-k="mh" aria-pressed="false">Moral hazard</button>
+  <button type="button" id="f-col" data-k="col" aria-pressed="false">Protecting the collateral</button>
+  <button type="button" id="f-cf" data-k="cf" aria-pressed="false">Cash flow to the bank</button>
+  <button type="button" id="f-pr" data-k="pr" aria-pressed="false">Partner default risk</button>
+ </div>
+
+<section id="a1">
+ <h2><span class="n">1</span>Definitions: what the capitalised words mean</h2>
+ <p>Whenever one of these words starts with a capital letter in the contract, it means exactly this. Singular includes plural and the other way round.</p>
+ <div class="scroll"><table class="gl stack">
+  <thead><tr><th>Term</th><th>Plain meaning</th></tr></thead>
+  <tbody>
+  <tr><td>Agreement</td><td>This loan contract, including any later amendments.</td></tr>
+  <tr><td>Availability Period</td><td>From signing (30 July 2004) to 1 September 2004. The loan must be drawn in this window.</td></tr>
+  <tr><td>Business Day</td><td>A day when banks are open in New York, London, Helsinki and Oslo.</td></tr>
+  <tr><td>Charter</td><td>The time charter of 30 June 2004 between Company AS and the Charterer: at least 12 months at no less than USD 10,150 a day before commissions. Addendum No. 1 (20 July 2004) makes the Borrower the owner under it.</td></tr>
+  <tr><td>Charterer</td><td>The Finnish company that sells the ship and hires it back.</td></tr>
+  <tr><td>Classification Society</td><td>Lloyd's Register of Shipping, which certifies that the ship is seaworthy (keeps it "in class").</td></tr>
+  <tr><td>Commitment</td><td>How much each lender has agreed to lend: its amount in Schedule 1, or the share it later buys under Article 22, less anything cancelled. All commitments together (Total Commitments) are USD 3,000,000.</td></tr>
+  <tr><td>Compliance Certificate</td><td>A form (Schedule 5) the Borrower fills in to show it meets the covenants. See Article 17.</td></tr>
+  <tr><td>Drawdown Date / Notice</td><td>The day the money is paid out, and the Borrower's written request for it (Schedule 2, or another form the Agent asks for).</td></tr>
+  <tr><td>Encumbrance</td><td>Any kind of security someone else could hold over an asset: mortgage, pledge, lien, charge, security assignment, right of set-off, or anything with the same effect.</td></tr>
+  <tr><td>Environmental terms</td><td><em>Environmentally Sensitive Material</em> is oil, oil products, chemicals, gas or anything else polluting, toxic or hazardous. An <em>Environmental Incident</em> is a spill from the ship, a spill from another ship after a collision or navigation incident involving ours, or any other spill for which the ship could be arrested or the Borrower or Manager blamed. An <em>Environmental Claim</em> is any claim by an authority or anyone else about such an incident or about environmental law, where "claim" covers damages, fines, orders to act or stop, and arrest of assets. <em>Environmental Law</em> is any law on pollution, the environment or carrying such material.</td></tr>
+  <tr><td>Event of Default</td><td>Any of the events in Article 18 that let the banks call in the loan.</td></tr>
+  <tr><td>Facility</td><td>The USD 3,000,000 term loan described in this contract.</td></tr>
+  <tr><td>Final Maturity Date</td><td>Three years after the Drawdown Date. Everything must be repaid by then.</td></tr>
+  <tr><td>General Partner</td><td>Company AS, a Norwegian company and the general partner of the Borrower.</td></tr>
+  <tr><td>Interest Determination Date</td><td>Two Business Days before each interest period starts. LIBOR is fixed on this day.</td></tr>
+  <tr><td>Interest Payment Date</td><td>The last day of each interest period, plus the extra three-monthly dates under 6.4.</td></tr>
+  <tr><td>Interest Period</td><td>Each stretch of time for which one interest rate is fixed (Article 5).</td></tr>
+  <tr><td>LIBOR</td><td>The USD interbank rate on the Reuters LIBOR01 page at about 11:00 London time on the determination date. If there is none, the average (rounded up to the nearest 1/16%) of rates quoted by leading London banks at about 12:00 for a deposit of the same length.</td></tr>
+  <tr><td>Limited Partners</td><td>The Borrower's limited partners, listed in Schedule 6.</td></tr>
+  <tr><td>Loan / Loan Term</td><td>USD 3,000,000, or whatever is still owed; and the time from signing to the Final Maturity Date.</td></tr>
+  <tr><td>Majority Banks</td><td>Lenders holding more than 66% of the loan outstanding (or of the commitments, if nothing has been drawn).</td></tr>
+  <tr><td>Manager / Management Agreements</td><td>The company that runs the ship technically or commercially (or any replacement the Agent approves), and its contracts with the Borrower.</td></tr>
+  <tr><td>Margin</td><td>1.75% a year, the banks' spread over LIBOR.</td></tr>
+  <tr><td>Market Value</td><td>What the ship would sell for without a charter attached: the average of two independent shipbrokers' valuations, ordered by the lenders (see 15.1).</td></tr>
+  <tr><td>Material Adverse Effect</td><td>Something that, in the Majority Banks' reasonable opinion, seriously hurts (i) the Borrower's finances, assets or operations, (ii) its ability to meet this contract, or (iii) the validity or enforceability of the contract or the security.</td></tr>
+  <tr><td>MOA</td><td>The memorandum of agreement of 30 June 2004: the Charterer sells the ship to Company AS for USD 4,750,000. Addendum No. 1 (20 July 2004) makes the Borrower the buyer.</td></tr>
+  <tr><td>Mortgage</td><td>A first priority mortgage on the ship for USD 3,500,000 plus interest and costs, given to the Agent for the lenders and the Swap Bank and registered in the Norwegian International Ship Register. It also secures any interest rate hedge with the Swap Bank on equal terms.</td></tr>
+  <tr><td>Norwegian GAAP</td><td>Norwegian accounting rules: the Accounting Act of 17 July 1998 no. 56 and the standards of Norsk Regnskapsstiftelse.</td></tr>
+  <tr><td>Operating Accounts</td><td>The Borrower's USD and NOK accounts at Nordea Bank Norge, Oslo.</td></tr>
+  <tr><td>Prepayment</td><td>Paying back early, under Article 8.</td></tr>
+  <tr><td>Renewal Notice</td><td>The Borrower's choice of the next interest period (Schedule 3).</td></tr>
+  <tr><td>Repayment Date / Instalment</td><td>The quarterly dates in Article 7 and the USD 250,000 due on each. A date that is not a Business Day moves to the next one, unless that falls in the next month; then it moves back to the previous one.</td></tr>
+  <tr><td>Security Documents</td><td>The security listed in Article 10.</td></tr>
+  <tr><td>Swap Bank</td><td>Nordea Bank Finland plc, Aleksanterinkatu 36 B, Helsinki.</td></tr>
+  <tr><td>Total Loss</td><td>(i) The ship is actually lost, or treated as lost by agreement with insurers (constructive or compromised total loss); (ii) a government, or anyone claiming to be one, expropriates, confiscates or requisitions it, paid or not (but not a hire requisition of up to one year at market rate); or (iii) a tribunal condemns it.</td></tr>
+  <tr><td>Total Loss Date</td><td>Actual loss: the day it happened, or the day the ship was last heard of. Constructive or agreed loss: the earlier of the notice of abandonment to insurers and the settlement with them. Anything else: the day the Agent thinks it most likely happened.</td></tr>
+  <tr><td>Transaction Documents</td><td>This contract, the Security Documents, the MOA, the Charter and any document made under them.</td></tr>
+  <tr><td>Vessel</td><td>The 1982-built product/chemical tanker, registered in the Borrower's name in the Norwegian International Ship Register.</td></tr>
+  </tbody>
+ </table></div>
+</section>
+
+<section id="a2">
+ <h2><span class="n">2</span>Facility and purpose: up to USD 3,000,000 to help buy the ship</h2>
+ <ol class="cl">
+  <li data-t="mh"><i>2</i><div>The lenders agree to lend the Borrower up to USD 3,000,000, on the terms of this contract, to part-finance the purchase of the Vessel under the MOA. The money is for this one use.<span class="t" data-k="mh">Moral hazard</span></div></li>
+ </ol>
+</section>
+
+<section id="a3">
+ <h2><span class="n">3</span>Availability: one lump sum, drawn by 1 September 2004</h2>
+ <ol class="cl">
+  <li><i>3.1</i><div>The whole loan is paid out at once, and only when every condition in Article 4 is met.</div></li>
+  <li><i>3.2</i><div>Each lender pays its share to the Borrower through the Agent.</div></li>
+  <li><i>3.3</i><div>Each lender answers only for its own share. If one bank fails to pay, the others do not have to cover it, and the Borrower and the other lenders still owe everything they owe.</div></li>
+  <li><i>3.4</i><div>Once paid out, the loan counts as one joint loan from the lenders that funded it, and the Borrower owes repayment to them jointly.</div></li>
+  <li><i>3.5</i><div>Anything not drawn by the end of the Availability Period (1 September 2004) is cancelled automatically.</div></li>
+ </ol>
+</section>
+
+<section id="a4">
+ <h2><span class="n">4</span>Conditions precedent: no money until the paperwork is in and nothing is wrong</h2>
+ <ol class="cl">
+  <li data-t="col"><i>4.1</i><div>No lender has to lend until the Agent confirms it has received every document in Schedule 4 (the closing documents listed at the end of this page), in a form it is happy with.<span class="t" data-k="col">Collateral</span></div></li>
+  <li data-t="mh"><i>4.2</i><div>On the Drawdown Date, and again on every Interest Determination Date for the life of the loan:
+   <ol type="i"><li>all the Borrower's promises in Article 13 must still be true, as if made again that day, and</li><li>no Event of Default, and nothing that would become one with notice or time, may exist.</li></ol><span class="t" data-k="mh">Moral hazard</span></div></li>
+ </ol>
+</section>
+
+<section id="a5">
+ <h2><span class="n">5</span>Interest periods: the borrower picks 1, 3 or 6 months</h2>
+ <ol class="cl">
+  <li><i>5.1</i><div>For each period the Borrower chooses 1, 3 or 6 months (or another length if the lenders agree and can fund it). It tells the Agent in the Drawdown Notice for the first period and in a Renewal Notice after that, at least two Business Days before the Interest Determination Date. At most three one-month periods are allowed per calendar year.</div></li>
+  <li><i>5.2</i><div>If the Borrower does not choose, the period is three months.</div></li>
+  <li><i>5.3</i><div>Whatever is chosen:
+   <ol type="i"><li>the first period starts on the Drawdown Date, and each period starts when the last one ends;</li>
+   <li>a period that would end on a non-Business Day runs to the next Business Day, unless that is in the next month, in which case it ends on the Business Day before;</li>
+   <li>a period that starts on the last Business Day of a month, where the end month has no matching date, ends on the last Business Day of the end month;</li>
+   <li>for the part of the loan being repaid, the period is set to end exactly on its Repayment Date; if the Borrower does not arrange this, the Agent picks the period;</li>
+   <li>no period runs past the Final Maturity Date.</li></ol></div></li>
+ </ol>
+</section>
+
+<section id="a6">
+ <h2><span class="n">6</span>Interest: LIBOR plus 1.75%</h2>
+ <ol class="cl">
+  <li data-t="cf"><i>6.1</i><div>At the end of each interest period the Borrower pays the interest built up in it.<span class="t" data-k="cf">Cash flow</span></div></li>
+  <li><i>6.2</i><div>The rate is LIBOR plus the 1.75% Margin.</div></li>
+  <li><i>6.3</i><div>Interest is counted on actual days over a 360-day year, unless the interbank market uses another rule.</div></li>
+  <li data-t="cf"><i>6.4</i><div>If a period longer than three months is agreed, interest is still paid every three months and at the end of the period.<span class="t" data-k="cf">Cash flow</span></div></li>
+ </ol>
+</section>
+
+<section id="a7">
+ <h2><span class="n">7</span>Repayment: twelve quarterly payments of USD 250,000</h2>
+ <ol class="cl">
+  <li data-t="cf"><i>7.1</i><div>The loan is paid back in 12 equal quarterly instalments of USD 250,000, the first one three months after the Drawdown Date. The loan fully amortises; there is no balloon at the end.<span class="t" data-k="cf">Cash flow</span></div></li>
+  <li><i>7.2</i><div>On the Final Maturity Date the Borrower also pays anything else still owed.</div></li>
+ </ol>
+ <p class="note">The schedule, with the 130% value floor, is drawn in <a href="#keep">lesson 3</a>.</p>
+</section>
+
+<section id="a8">
+ <h2><span class="n">8</span>Prepayment: allowed without penalty, required if the ship is gone</h2>
+ <ol class="cl">
+  <li><i>8.1</i><div>The Borrower may only pay back early in the ways this Article allows.</div></li>
+  <li><i>8.2</i><div><b>Voluntary.</b> With at least five banking days' written notice, which cannot be withdrawn, the Borrower may repay all or part of the loan on any Interest Payment Date, with no penalty or fee. A partial prepayment must be at least USD 100,000.</div></li>
+  <li data-t="col"><i>8.3</i><div><b>Mandatory.</b> If the ship is sold, becomes a Total Loss, or is requisitioned for title before the loan ends, the whole loan plus interest must be repaid (unless the Majority Banks agree otherwise):
+   <ol type="i"><li>on a sale: no later than the day the sale closes;</li><li>on a Total Loss: when the Agent receives the insurance money, or 120 days after the Total Loss Date, whichever comes first;</li><li>on a requisition: within 90 days.</li></ol><span class="t" data-k="col">Collateral</span></div></li>
+  <li><i>8.4</i><div>For every prepayment:
+   <ol type="a"><li>the notice cannot be withdrawn and must give the date and amount; the Agent passes it on to the lenders;</li>
+   <li>interest and costs on the amount repaid are paid with it, and if it is not on an Interest Payment Date the Borrower also pays the banks' break-funding costs;</li>
+   <li>repaid money cannot be borrowed again, and it reduces the instalments from the last one backwards. The quarterly USD 250,000 stays the same; the loan just ends sooner.</li></ol></div></li>
+ </ol>
+</section>
+
+<section id="a9">
+ <h2><span class="n">9</span>Payments: in full, in dollars, fees first</h2>
+ <ol class="cl">
+  <li data-t="cf"><i>9.1</i><div>Everything is paid in full, with no set-off, counterclaim or deduction for tax. If the law forces a tax deduction, the Borrower must:
+   <ol type="i"><li>tell the Agent straight away;</li><li>pay the tax to the authority on time, before any penalty;</li><li>increase ("gross up") the payment so the lenders still receive the full amount after tax;</li><li>cover the lenders for any tax liability;</li><li>send the Agent proof that the tax was paid, if asked.</li></ol><span class="t" data-k="cf">Cash flow</span></div></li>
+  <li><i>9.2</i><div>Payments are made in USD, in immediately available funds, by 10:00 New York time on the due date, to the account the Agent names. The Borrower may let the Agent debit its accounts directly.</div></li>
+  <li><i>9.3</i><div>The Agent passes each payment on to the right party the same day, in the same currency, to the account that party has given with five Business Days' notice. The Agent does not have to pay out before it has the money. If it pays out early and the money never arrives, whoever received it must refund it with interest at the Agent's funding cost.</div></li>
+  <li data-t="cf"><i>9.4</i><div>Money received is used in this order:
+   <ol type="i"><li>the lenders' fees, costs and expenses, and any other amounts not listed below;</li><li>interest due, shared by each lender's share of the loan;</li><li>principal due, shared the same way;</li><li>anything left goes back to the Borrower.</li></ol><span class="t" data-k="cf">Cash flow</span></div></li>
+  <li><i>9.5</i><div>The Agent keeps an account of the loan, what the Borrower owes each lender, and what has been received. The Borrower can see it on request.</div></li>
+ </ol>
+</section>
+
+<section id="a10">
+ <h2><span class="n">10</span>Security: the ship, its income, its insurance and its accounts</h2>
+ <ol class="cl">
+  <li data-t="col cf"><i>10.1</i><div>Everything owed is secured by, in a form the lenders accept:
+   <ol type="i"><li>the <b>Mortgage</b> on the ship, which also secures any hedge with the Swap Bank on equal terms;</li>
+   <li>an <b>assignment</b> to the Agent, first priority, of all the ship's earnings (including the charter hire) and all insurance payouts;</li>
+   <li>a first priority <b>pledge</b> to the Agent of the Borrower's bank accounts, including the Operating Accounts.</li></ol><span class="t" data-k="col">Collateral</span><span class="t" data-k="cf">Cash flow</span></div></li>
+  <li data-t="col"><i>10.2</i><div>While the loan runs, the Borrower signs any extra documents and does whatever the lenders reasonably need to make this security effective and keep it so. If a Security Document conflicts with this contract, this contract wins.<span class="t" data-k="col">Collateral</span></div></li>
+ </ol>
+</section>
+
+<section id="a11">
+ <h2><span class="n">11</span>Default interest: 3% extra on anything paid late</h2>
+ <ol class="cl">
+  <li data-t="mh"><i>11.1</i><div>If any amount is paid late, the Borrower pays interest on it from the due date until paid at 3% + the Margin + LIBOR (for a period the Agent picks), recalculated for as long as it stays unpaid. No notice is needed.<span class="t" data-k="mh">Moral hazard</span></div></li>
+  <li><i>11.2</i><div>The Borrower also covers the lenders' reasonable losses if it fails to draw after sending a Drawdown Notice, fails to prepay after giving notice, fails to pay any amount on time, or if any Event of Default happens.</div></li>
+  <li><i>11.3</i><div>The debt is in USD and stays in USD whatever a court orders. If a payment in another currency converts to less than the USD owed, the Borrower makes up the shortfall (a separate claim). If it converts to more, the lenders return the excess after conversion costs.</div></li>
+ </ol>
+</section>
+
+<section id="a12">
+ <h2><span class="n">12</span>Increased costs and market disruption: the borrower carries the funding risk</h2>
+ <ol class="cl">
+  <li><i>12.1</i><div>If a new law, regulation or official ruling (i) taxes the lenders on payments under this loan (other than ordinary tax on their overall net income), changes how those payments are taxed, or adds reserve or deposit requirements, or (ii) a lender follows a new official request after signing, and as a result lending costs that bank more or earns it less, then:
+   <ul><li>the Borrower must compensate that lender on the Agent's written demand, on an after-tax basis. The Agent's certificate of the amount is final unless obviously wrong;</li>
+   <li>the Borrower may also repay that lender's whole share early on ten days' written notice, still paying the compensation.</li></ul></div></li>
+  <li><i>12.2</i><div>If a change in law makes it illegal for a lender to keep lending, that lender can end its part by written notice. The Borrower then repays that lender's share, with interest, on the next Interest Payment Date (or sooner if the law requires). Before that, both sides negotiate in good faith for 30 days; if they agree on an alternative, no prepayment is needed.</div></li>
+  <li><i>12.3</i><div>Before an interest period starts, the Agent may decide (and its decision binds the Borrower unless obviously wrong) that (i) there is no fair way to set LIBOR, or (ii) the lenders cannot get USD deposits of that length in the interbank market. It tells the Borrower as soon as it can, and 12.4 or 12.5 applies.</div></li>
+  <li><i>12.4</i><div><b>No LIBOR.</b> The lenders find other funding. Within 20 days the Agent proposes a <em>Substitute Rate</em>: the lenders' actual funding cost plus the Margin, plus the cost of any different interest periods, taking the Borrower's reasonable wishes into account. The Borrower has five Business Days to reply by fax or mail. Accepting, or saying nothing, puts the Substitute Rate into force. Rejecting means the Borrower must repay that part of the loan at once, with interest at the Substitute Rate. The Agent and Borrower check from time to time whether LIBOR can be used again.</div></li>
+  <li><i>12.5</i><div><b>No dollar deposits.</b> Same process, but the Agent proposes a <em>Substitute Basis</em> for keeping the loan going, which may include switching to another currency. Same five-day accept or repay rule, and the same periodic review of whether normal funding is back.</div></li>
+  <li data-t="col"><i>12.6</i><div>If a Substitute Rate or Basis starts, or LIBOR returns, the Borrower signs, at its own cost, any change to the Security Documents the Agent asks for to keep them valid.<span class="t" data-k="col">Collateral</span></div></li>
+ </ol>
+</section>
+
+<section id="a13">
+ <h2><span class="n">13</span>Representations: what the borrower swears is true</h2>
+ <p>The Borrower tells the Agent and every lender that the following is true.</p>
+ <ol class="cl">
+  <li data-t="pr"><i>13.1</i><div><b>Status and capital.</b> (a) The Borrower is a properly registered Norwegian limited partnership and the General Partner a properly registered Norwegian private limited company, and both may own their assets and run their business. (b) At signing the Borrower has:
+   <ul><li>committed partnership capital of at least NOK 35,000,000;</li><li>paid-in capital of at least NOK 7,000,000;</li><li>committed but uncalled capital of at least the equivalent of USD 3,000,000;</li><li>free cash of at least USD 100,000.</li></ul>
+   The uncalled capital requirement drops by the amount of each instalment once that instalment is paid.<span class="t" data-k="pr">Partner risk</span></div></li>
+  <li><i>13.2</i><div><b>Authority.</b> It has the power to sign the Transaction Documents and carry them out.</div></li>
+  <li><i>13.3</i><div><b>No conflict.</b> Signing and carrying out the documents does not break any law, court or government order, its own constitution, or any other contract it is bound by, and creates no other security over its assets or income.</div></li>
+  <li><i>13.4</i><div><b>Valid and enforceable.</b> The documents are legal, valid and binding on it.</div></li>
+  <li data-t="mh"><i>13.5</i><div><b>No default.</b> (a) No Event of Default exists, and making the loan will not cause one. (b) Unless the lenders have been told and accepted it, it has not missed any material payment under any other agreement, and nothing has happened that would let another creditor demand early repayment.<span class="t" data-k="mh">Moral hazard</span></div></li>
+  <li><i>13.6</i><div><b>No lawsuits.</b> No court, arbitration or government case is pending or, as far as it knows, threatened against it or its assets that would likely have a Material Adverse Effect.</div></li>
+  <li><i>13.7</i><div><b>Equal ranking.</b> Apart from what bankruptcy law gives priority, its obligations here rank at least equal (pari passu) with all its other unsecured, unsubordinated debt.</div></li>
+  <li><i>13.8</i><div><b>Consents.</b> Every permission and consent needed is in place, or will be before the Drawdown Notice is sent.</div></li>
+  <li><i>13.9</i><div><b>No filing or stamp tax.</b> Apart from registering the ship Mortgage, nothing has to be filed or registered and no stamp or registration tax has to be paid for the documents to be valid.</div></li>
+  <li><i>13.10</i><div><b>No withholding tax.</b> Norwegian law does not require it to deduct tax from payments under the loan.</div></li>
+  <li><i>13.11</i><div><b>No money laundering.</b> It borrows for its own account, and the loan breaks no anti-money-laundering rule (EU Directive 91/308/EEC).</div></li>
+  <li data-t="mh"><i>13.12</i><div><b>Financial information.</b> (a) Its latest accounts follow Norwegian GAAP consistently and fairly show its financial position, and nothing has got materially worse since. (b) All information given to the banks is complete and correct in every material way, and nothing has been held back that could have changed the banks' decision to lend.<span class="t" data-k="mh">Moral hazard</span></div></li>
+  <li data-t="mh"><i>13.13</i><div><b>Repeated.</b> These statements are made at signing and repeated on the date of the Drawdown Notice, on the Drawdown Date and on the first day of every interest period, based on the facts at that time, unless the Borrower has told the Agent in writing and the Majority Banks have waived the point.<span class="t" data-k="mh">Moral hazard</span></div></li>
+ </ol>
+</section>
+
+<section id="a14">
+ <h2><span class="n">14</span>Undertakings: what the borrower must and must not do</h2>
+ <ol class="cl">
+  <li><i>14.1</i><div>These rules apply from signing until everything is repaid and no commitment remains.</div></li>
+  <li data-t="mh pr"><i>14.2</i><div><b>Financial reports.</b> (a) The Borrower sends the Agent, for the lenders:
+   <ol type="i"><li>audited annual accounts (balance sheet and profit and loss) of the Borrower, the General Partner and every Limited Partner, within 180 days of year end;</li>
+   <li>the Borrower's unaudited half-year accounts, within 90 days of the half-year end;</li>
+   <li>half-yearly cash flow reports for the Borrower;</li>
+   <li>any other yearly or half-yearly financial information about the Borrower, General Partner or Limited Partners that the Agent reasonably asks for.</li></ol>
+   (b) The Borrower's accounts follow Norwegian GAAP consistently, show its position and results fairly, and include every significant liability, contingent ones too.<span class="t" data-k="mh">Moral hazard</span><span class="t" data-k="pr">Partner risk</span></div></li>
+  <li data-t="mh"><i>14.3</i><div><b>Other information.</b> The Borrower promptly sends, with copies for every lender:
+   <ol type="i"><li>anything it sends to the Limited Partners;</li>
+   <li>any information about its operations or the ship's employment, earnings, technical condition or maintenance that the Agent (or a lender through the Agent) reasonably asks for;</li>
+   <li>details of any lawsuit, arbitration or official proceeding against it, the ship, the insurances or the earnings that could have a Material Adverse Effect, and updates if it gets worse.</li></ol><span class="t" data-k="mh">Moral hazard</span></div></li>
+  <li data-t="pr cf"><i>14.4</i><div><b>Financial covenants.</b> For the whole loan, the Borrower must:
+   <ol type="i"><li>keep committed but uncalled partnership capital of at least the equivalent of USD 3,000,000, reducing by each instalment once paid. This is money the partners must put in if called;</li>
+   <li>always hold at least USD 100,000 of free cash.</li></ol><span class="t" data-k="pr">Partner risk</span><span class="t" data-k="cf">Cash flow</span></div></li>
+  <li data-t="mh"><i>14.5</i><div><b>Things it may not do</b> without the lenders' prior written consent:
+   <ol type="i"><li>merge, demerge, reorganise or dissolve;</li>
+   <li>change any Limited Partner or the General Partner (the lenders may not refuse unreasonably);</li>
+   <li>reduce or repay committed partnership capital;</li>
+   <li>pay out cash or assets to the General Partner or Limited Partners;</li>
+   <li>invest in anything other than this ship;</li>
+   <li>take on any other debt, actual or contingent, except this loan and ordinary trade debt from running and chartering the ship;</li>
+   <li>sell the ship, unless the price covers all principal, interest and costs on the loan;</li>
+   <li>change the ship's registry, flag, class or management;</li>
+   <li>without the Agent's consent: replace the Charterer or the Manager; end, amend or add to the Charter; waive or fail to enforce the Charter; or sign any further agreement on managing or operating the ship.</li></ol><span class="t" data-k="mh">Moral hazard</span><span class="t" data-k="pr">Partner risk</span><span class="t" data-k="col">Collateral</span></div></li>
+  <li data-t="col cf"><i>14.6</i><div><b>Things it must do:</b>
+   <ol type="i"><li>keep the ship, its insurances and earnings free of all other security, except maritime liens (paid off in the ordinary course within 30 days, unless the Agent agrees otherwise) and the banks' own security;</li>
+   <li>at its own cost, do everything needed to make the security valid and keep its priority: register it, pay stamp taxes, give notices;</li>
+   <li>keep the ship in class with Lloyd's Register (or another society the lenders approve in advance), with no overdue class conditions;</li>
+   <li>hold every licence and approval needed to run the ship and meet this contract, and tell the Agent at once of any breach of the law that applies to it or the ship;</li>
+   <li>comply, and use best efforts to make the Manager comply, with the safety at sea convention SOLAS 1974, including STCW 95, the ISM Code and the ISPS Code;</li>
+   <li>comply, and use best efforts to make the Manager comply, with all environmental laws and approvals, including proof of financial responsibility, and all other laws on owning and running the ship;</li>
+   <li>maintain the ship in good working order, as the insurers and the law require;</li>
+   <li>repair any damage promptly and replace worn, damaged or lost parts, so the ship keeps its value;</li>
+   <li>have all the ship's earnings (charter hire) and other payments paid into the Operating Accounts;</li>
+   <li>hold all its bank accounts with the Agent;</li>
+   <li>tell the Agent within three days of finding out about: damage likely to cost more than USD 250,000 to repair; a Total Loss; any breach of environmental law by the Borrower or the Manager; or any capture, seizure, arrest, confiscation or detention of the ship, or any lien claimed on the ship, its earnings, insurances or the Borrower's accounts;</li>
+   <li>let the Agent's inspectors survey the ship once a year at the Borrower's cost, after written notice, without disrupting operations and in cooperation with the Charterer, and send the Agent yearly inspection reports;</li>
+   <li>keep this loan ranking at least equal with its other unsecured, unsubordinated creditors.</li></ol><span class="t" data-k="col">Collateral</span><span class="t" data-k="cf">Cash flow</span></div></li>
+  <li data-t="mh"><i>14.7</i><div><b>Report defaults.</b> As soon as it knows, the Borrower tells the Agent in writing of any Event of Default (and what it is doing about it), or anything that could become one.<span class="t" data-k="mh">Moral hazard</span></div></li>
+ </ol>
+</section>
+
+<section id="a15">
+ <h2><span class="n">15</span>Minimum value: the ship must be worth 130% of the loan</h2>
+ <ol class="cl">
+  <li data-t="col"><i>15.1</i><div>Once a year, if the Agent asks, the ship is valued in USD by two independent, recognised shipbrokers the Agent appoints. They value it without inspecting it, as a sale between a willing buyer and a willing seller, with no charter attached. The Borrower pays their fees.<span class="t" data-k="col">Collateral</span></div></li>
+  <li data-t="col"><i>15.2</i><div>If the ship's Market Value falls below 130% of the loan outstanding, the Agent tells the Borrower the shortfall (its figure binds unless obviously wrong). Within 30 days the Borrower must either give extra security the lenders accept or repay enough of the loan to close the gap.<span class="t" data-k="col">Collateral</span></div></li>
+ </ol>
+</section>
+
+<section id="a16">
+ <h2><span class="n">16</span>Insurance: fully insured, with the bank as loss payee</h2>
+ <ol class="cl">
+  <li data-t="col"><i>16.1</i><div>The Borrower must:
+   <ol type="i"><li>keep the ship insured on an agreed-value basis, on terms the Agent approves in writing, against:
+    <ul><li><b>hull and machinery</b>: at least 80% of Market Value;</li>
+    <li><b>hull interest and freight interest</b>: at least the higher of Market Value and 120% of the loan;</li>
+    <li><b>war risks</b>, including terrorism and war liability: at least the higher of Market Value and 120% of the loan;</li>
+    <li><b>protection and indemnity</b> (third-party liability) in full, with a club in the International Group of P&amp;I Associations, at the club's highest limit for oil pollution and other claims;</li></ul></li>
+   <li>place these through sound brokers and insurers the Agent accepts ("Approved Brokers");</li>
+   <li>repay the Agent's cost of buying mortgagee's interest insurance on the ship;</li>
+   <li>have the policies held by the Approved Brokers, who send copies to the Agent;</li>
+   <li>register the Agent (for the lenders and the Swap Bank) as first priority mortgagee, assignee or loss payee on every policy, and get the brokers and clubs to give the Agent letters confirming cover. This never makes the Agent or lenders liable for premiums.</li></ol><span class="t" data-k="col">Collateral</span></div></li>
+  <li data-t="col"><i>16.2</i><div>The Borrower must also:
+   <ol type="i"><li>renew all insurance before it expires, with the brokers confirming each renewal to the Agent in writing at least three days before expiry;</li>
+   <li>pay premiums and calls on time and show receipts when asked; if the Agent pays them instead, the Borrower repays the Agent in full;</li>
+   <li>not use the ship outside the policy terms without the insurers' consent (and any extra premium), and use reasonable efforts to make sure it carries no contraband.</li></ol><span class="t" data-k="col">Collateral</span></div></li>
+ </ol>
+</section>
+
+<section id="a17">
+ <h2><span class="n">17</span>Compliance certificate: proof the covenants are met</h2>
+ <ol class="cl">
+  <li data-t="mh"><i>17</i><div>From the second repayment instalment, and then each time the annual and half-year accounts are due (14.2(a)(i) and (ii)), the Borrower sends the Agent a Compliance Certificate showing it meets the financial covenants (14.4) and the 130% value floor (15.2). Once a year, starting from the fourth instalment, the certificate also confirms compliance with every covenant in 14.2 to 14.6.<span class="t" data-k="mh">Moral hazard</span></div></li>
+ </ol>
+</section>
+
+<section id="a18">
+ <h2><span class="n">18</span>Events of default: eleven ways the banks can call the loan</h2>
+ <p>Each of these is an Event of Default. Where a grace period is given, it runs from the Agent's notice to the Borrower.</p>
+ <ol class="cl">
+  <li data-t="cf"><i>18.1</i><div><b>Non-payment.</b> Any amount not paid on its due date. The only grace is five Business Days for a technical error in the bank transfer.<span class="t" data-k="cf">Cash flow</span></div></li>
+  <li data-t="mh"><i>18.2</i><div><b>Misrepresentation.</b> Any statement or promise by the Borrower, in this contract, the security or any certificate, turns out materially wrong in the Majority Banks' reasonable view and, if fixable, is not fixed within 15 Business Days.<span class="t" data-k="mh">Moral hazard</span></div></li>
+  <li data-t="mh"><i>18.3</i><div><b>Other breach.</b> Any other material term is broken and still broken 15 Business Days later.<span class="t" data-k="mh">Moral hazard</span></div></li>
+  <li data-t="pr"><i>18.4</i><div><b>Cross-default.</b> A default under any other debt agreement of the Borrower, the General Partner or any Limited Partner holding more than 10%, likely to have a Material Adverse Effect and not fixed within 15 Business Days. Paying off that debt, or bringing in a new Limited Partner the Agent accepts, counts as a fix.<span class="t" data-k="pr">Partner risk</span></div></li>
+  <li data-t="cf"><i>18.5</i><div><b>Charter default or termination.</b> A default under the Charter, or the Charter ending early, not fixed within 15 Business Days. A replacement charter the Agent accepts counts as a fix.<span class="t" data-k="cf">Cash flow</span></div></li>
+  <li data-t="pr"><i>18.6</i><div><b>Insolvency.</b> The Borrower, the General Partner or any Limited Partner holding more than 10% goes bankrupt, is liquidated or dissolved, admits in writing it cannot pay its debts, has a receiver or administrator appointed, or enters debt restructuring proceedings, in a way likely to have a Material Adverse Effect. For a partner, replacing it with one the Agent accepts within five Business Days counts as a fix.<span class="t" data-k="pr">Partner risk</span></div></li>
+  <li data-t="pr"><i>18.7</i><div><b>Change of ownership.</b> The General Partner or any Limited Partner changes without the lenders' prior written consent.<span class="t" data-k="pr">Partner risk</span></div></li>
+  <li data-t="col"><i>18.8</i><div><b>Sale, Total Loss or requisition.</b> One of the events in 8.3 happens and the mandatory prepayment is not made within five Business Days.<span class="t" data-k="col">Collateral</span></div></li>
+  <li data-t="col"><i>18.9</i><div><b>Insurance.</b> Any insurance is cancelled for unpaid premiums, or the ship is otherwise not insured as Article 16 requires, for more than five Business Days.<span class="t" data-k="col">Collateral</span></div></li>
+  <li data-t="col"><i>18.10</i><div><b>Unlawful or impossible.</b> It becomes impossible or illegal for the Borrower to meet the contract, or for the Agent to use its rights under the security; the security is put at risk; or any Security Document is rejected or stops being valid, binding and enforceable with its intended priority.<span class="t" data-k="col">Collateral</span></div></li>
+  <li data-t="pr mh"><i>18.11</i><div><b>Material adverse change.</b> Anything happens to the Borrower, the General Partner or any Limited Partner holding more than 10% that is likely to have a Material Adverse Effect.<span class="t" data-k="pr">Partner risk</span><span class="t" data-k="mh">Moral hazard</span></div></li>
+  <li data-t="col"><i>18.12</i><div><b>What the banks can then do.</b> At any time after an Event of Default the Agent may, and must if the Majority Banks say so, by notice to the Borrower:
+   <ol type="i"><li>cancel all commitments;</li><li>declare the whole loan, interest and everything else owed due immediately;</li><li>start enforcing the security.</li></ol><span class="t" data-k="col">Collateral</span></div></li>
+ </ol>
+</section>
+
+<section id="a19">
+ <h2><span class="n">19</span>Expenses and fees: the borrower pays the banks' costs</h2>
+ <ol class="cl">
+  <li><i>19.1</i><div>On demand, the Borrower repays the Agent's reasonable out-of-pocket costs, including legal fees plus VAT, for preparing, negotiating, signing and syndicating the loan, setting up the security, any waiver or amendment, and enforcing or protecting the banks' rights. It pays these whether or not the loan is ever drawn.</div></li>
+  <li><i>19.2</i><div><b>Arrangement fee:</b> 0.75% flat of the total commitment (USD 22,500), non-refundable, paid at drawdown or on cancellation.</div></li>
+  <li><i>19.3</i><div><b>Commitment fee:</b> half the Margin (0.875% a year) on the undrawn amount from 14 July 2004 until the loan is drawn or cancelled, paid quarterly in arrears up to the Drawdown Date.</div></li>
+ </ol>
+</section>
+
+<section id="a20">
+ <h2><span class="n">20–25</span>Standard terms</h2>
+ <ol class="cl">
+  <li><i>20.1</i><div><b>No waiver.</b> The banks' rights add to their rights under the law and can be used as often as they like. They can only be waived or changed in writing. Delay or failure to use a right does not give it up.</div></li>
+  <li><i>20.2</i><div><b>Partial invalidity.</b> If one clause turns out illegal or unenforceable somewhere, the rest of the contract, and that clause elsewhere, still stand.</div></li>
+  <li data-t="cf"><i>21</i><div><b>Set-off.</b> The lenders may use any money in the Borrower's accounts with them, or anything else they owe the Borrower, to pay what the Borrower owes. They tell the Borrower in writing before or when they do it.<span class="t" data-k="cf">Cash flow</span></div></li>
+  <li><i>22.1</i><div><b>Assignment.</b> The contract binds and benefits the parties' successors and permitted transferees.</div></li>
+  <li data-t="mh"><i>22.2</i><div>The Borrower may not transfer any of its rights or duties without the lenders' written consent.<span class="t" data-k="mh">Moral hazard</span></div></li>
+  <li><i>22.3</i><div>A lender may sell all or part of its share to another reputable financial institution. If the buyer is not part of an existing lender's group, the Borrower must consent (and may not refuse unreasonably), and must sign the needed paperwork at no cost to itself. The transfer takes effect when the new lender confirms to the Agent and Borrower that it accepts this contract; the old lender is then released to that extent. The old lender gives no guarantee that the documents are valid, that the money can be collected, or that any statement is accurate. The new lender confirms it has made, and will keep making, its own credit check of the Borrower, General Partner, Limited Partners and Charterer.</div></li>
+  <li><i>22.4</i><div>A lender may share appropriate information about the Borrower and its partners, in confidence, with a potential buyer of its share or anyone else it contracts with about this loan.</div></li>
+  <li><i>23</i><div><b>Language.</b> Any document not in English must come with a certified English translation, unless the Agent agrees otherwise.</div></li>
+  <li><i>24</i><div><b>Notices.</b> All notices are in writing, by fax or mail. The Agent: Nordea Bank Norge ASA, Middelthunsgate 17, PO Box 1166 Sentrum, N-0107 Oslo, fax +47 22 48 66 68. The Borrower's address is blacked out in the scan. A letter counts as delivered three Business Days after posting by first-class prepaid mail; a fax on sending during office hours, otherwise at the start of the next Business Day.</div></li>
+  <li data-t="col"><i>25</i><div><b>Further assurance.</b> When the Agent asks in writing, the Borrower signs any further document the Agent thinks necessary to secure the rights of the lenders and the Swap Bank, including under any hedge.<span class="t" data-k="col">Collateral</span></div></li>
+ </ol>
+</section>
+
+<section id="a26">
+ <h2><span class="n">26</span>The agent and the lenders: how the banks work together</h2>
+ <p>This Article mostly governs the banks among themselves.</p>
+ <ol class="cl">
+  <li><i>26.1</i><div><b>Appointment.</b> (a) Each lender appoints Nordea Bank Norge as its agent, with the powers this contract gives it. (b)–(c) It is also the security agent: it holds the Security Documents in trust for the lenders in their Schedule 1 shares and releases them only when the lenders confirm in writing that everything is repaid. (d)–(e) It collects all payments, including enforcement proceeds, holds them in a trust account it opens in advance (and reports to the lenders), and pays them out by share. (f) Its duties are only those written here and are purely mechanical and administrative.</div></li>
+  <li><i>26.2</i><div>The Agent acts for the lenders as agent and principal only.</div></li>
+  <li><i>26.3</i><div><b>Majority Banks decide.</b> On anything the contract does not cover, the Agent is protected if it follows the Majority Banks, whose instructions bind every lender. Without instructions it acts in the lenders' best interest. It may not sue in a lender's name without that lender's consent.</div></li>
+  <li><i>26.4</i><div>The Agent and its staff are not responsible to anyone for whether the documents are valid, whether the money can be collected, or whether any statement is accurate.</div></li>
+  <li><i>26.5</i><div><b>Defaults.</b> The Agent does not have to watch for defaults and is not assumed to know of one. If a lender tells it about one, it informs all lenders. Before acting it may ask the lenders for security, such as payment in advance, against its costs.</div></li>
+  <li><i>26.6</i><div><b>Liability.</b> The Agent is liable to the lenders only for gross negligence or wilful misconduct. Neither the Borrower nor the lenders may sue the Agent's officers, staff or agents personally.</div></li>
+  <li><i>26.7</i><div><b>Reliance.</b> The Agent may rely on documents it reasonably believes genuine, on statements people could be expected to know about, and on advisers it hires.</div></li>
+  <li data-t="pr"><i>26.8</i><div><b>Own credit check.</b> Each lender confirms it has made, and will keep making, its own assessment of the Borrower, General Partner, each Limited Partner and the Charterer, and has not relied only on the Agent.<span class="t" data-k="pr">Partner risk</span></div></li>
+  <li><i>26.9</i><div>As a lender, the Agent has the same rights as any other lender. It may do other business with the Borrower and its related companies and act for them in other financings.</div></li>
+  <li><i>26.10</i><div><b>Indemnity.</b> Each lender covers its share of any loss the Agent suffers in the role (unless caused by the Agent's gross negligence or wilful misconduct), by share of the loan, or of commitments if nothing is drawn. The Borrower repays the lenders for this. The lenders also cover, pro rata, costs the Borrower fails to repay.</div></li>
+  <li><i>26.11</i><div><b>Information.</b> The Agent copies the Borrower's notices and documents to all lenders, unless minor. It need not pass on information it learned outside this deal.</div></li>
+  <li><i>26.12</i><div><b>Compliance.</b> The Agent may refuse to do anything it thinks breaks a law, may do whatever the law requires, and need not disclose information if doing so would breach a law or a duty of confidentiality.</div></li>
+  <li><i>26.13</i><div><b>Market disruption.</b> When the Agent sends a notice under 12.3–12.6, each lender has three Business Days to tell the Agent what Substitute Rate or Basis it would accept. If a lender stays silent, the Agent decides for it.</div></li>
+  <li><i>26.14</i><div>The Agent treats each lender as entitled to payment until five Business Days after hearing otherwise, keeps a list of lenders and their addresses, and supplies it on request.</div></li>
+  <li><i>26.15</i><div><b>Replacing the Agent.</b> (a) The Agent may resign on 60 days' notice, or (b) all lenders together may remove it on 60 days' notice to it and the Borrower. Neither takes effect until a successor is in place. (c) The lenders unanimously appoint a reputable ship-finance bank; if they have not within 30 days, the outgoing Agent picks one. (d) The outgoing Agent hands over records and helps, at its own cost. (e) It keeps the contract's protection for what it did while Agent and has no further duties.</div></li>
+  <li data-t="col"><i>26.16</i><div><b>Swap Bank.</b> The Agent also acts as security agent for the Swap Bank and holds the Mortgage for it as security for any hedge.<span class="t" data-k="col">Collateral</span></div></li>
+ </ol>
+</section>
+
+<section id="a27">
+ <h2><span class="n">27–28</span>Conflicts and governing law</h2>
+ <ol class="cl">
+  <li><i>27</i><div>If this contract and a Security Document disagree, this contract wins.</div></li>
+  <li><i>28.1</i><div>Norwegian law governs the contract. Disputes go to the Oslo District Court.</div></li>
+  <li data-t="col"><i>28.2</i><div>The Agent and lenders may still sue the Borrower, or arrest the ship, in any other competent court, in several countries at once if they wish.<span class="t" data-k="col">Collateral</span></div></li>
+ </ol>
+ <p class="note">Signed in three originals on 30 July 2004. The schedules (1 Banks and commitments, 2 Drawdown notice, 3 Renewal notice, 4 Documentary conditions precedent, 5 Compliance certificate, 6 List of limited partners) are not included in the scanned copy.</p>
+</section>
+
+<section id="docs">
+ <h2>The closing documents: 24 papers delivered with the loan</h2>
+ <p>The cover page of the scan lists every document handed over at closing. Only the first, the loan agreement, is rewritten above.</p>
+ <ol class="docs">
+  <li>Loan Agreement</li>
+  <li>Drawdown Notice</li>
+  <li>Certificate of registration (firmaattest) for XXX KS</li>
+  <li>Limited partnership agreement (kommandittselskapsavtale) for XXX KS</li>
+  <li>Minutes of the founding meeting of XXX KS</li>
+  <li>Minutes of a board meeting of XXX KS</li>
+  <li>Power of attorney for XXX KS</li>
+  <li>Opening balance sheet of XXX KS</li>
+  <li>Latest audited accounts of the one limited partner owning more than 10% of XXX KS (an AS)</li>
+  <li>Memorandum of Agreement (ship purchase) with Addenda 1 and 2</li>
+  <li>Protocol of delivery and acceptance for buying the Vessel</li>
+  <li>Time Charterparty with Addendum 1</li>
+  <li>Protocol of delivery and acceptance under the Time Charterparty</li>
+  <li>Closing protocol</li>
+  <li>The Management Agreement</li>
+  <li>Proof of paid-in equity of at least NOK 7,000,000, uncalled committed capital of at least the equivalent of USD 3,000,000, and free cash of at least USD 100,000</li>
+  <li>The Mortgage</li>
+  <li>Certificate of ownership and encumbrances from the Norwegian International Ship Register (NIS)</li>
+  <li>The Assignment Agreement (earnings and insurances)</li>
+  <li>Notice of assignment to the time charterer, with its acknowledgement</li>
+  <li>Proof of insurance as the agreement requires, with notices of assignment to and acknowledgements from the insurers: P&amp;I with Skuld; 70% H&amp;M and 100% hull and freight interest with a redacted insurer and Tryg; 30% H&amp;M with Hanover Marine through London Special Risks; war risk with Den Norske Krigsforsikring for Skib</li>
+  <li>The factoring agreement</li>
+  <li>Transcript (pantattest) from the Norwegian Registry of Movables (Løsøreregisteret) showing the factoring agreement is registered</li>
+  <li>Confirmation of the Vessel's class certificate</li>
+ </ol>
+</section>
+<footer><p>A study rewrite for reading alongside the original agreement. The original wording governs.</p></footer>
+</div>
+</main>
+
+<script>
+{
+for(const li of document.querySelectorAll('ol.cl>li')){const i=li.querySelector(':scope>i');if(i)li.id='c'+i.textContent.trim().replace(/\./g,'-')}
+if(location.hash){const t=document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView()}
+
+const fmt=n=>n.toLocaleString('en-US');
+const rows=[];
+for(let q=1;q<=12;q++){const o=3000000-250000*(q-1),n=o*1.3;rows.push(`<div class="row"><span>Q${q}</span><div class="track"><div class="need" style="width:${n/39000}%"></div><div class="owe" style="width:${o/39000}%"></div></div><span class="num">${fmt(o)}</span><span class="num n2">${fmt(n)}</span></div>`)}
+document.getElementById('sched').innerHTML=rows.join('');
+
+const chips=document.getElementById('chips');
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const on=b.getAttribute('aria-pressed')!=='true';for(const x of chips.querySelectorAll('button'))x.setAttribute('aria-pressed','false');if(on){b.setAttribute('aria-pressed','true');document.body.dataset.f=b.dataset.k}else delete document.body.dataset.f});
+
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const s=document.getElementById('sv');
+const N={L:['Lenders','Nordea, as agent'],S:['Swap Bank','Nordea Finland'],B:['Borrower: XXX KS','owns the tanker'],C:['Charterer','Finnish seller'],M:['Manager','technical manager'],G:['General partner','Company AS, 10%'],P:['Limited partners','90% of the KS']};
+const T={B:[['Moral hazard','red'],['Collateral','sea']],C:[['Cash flow','teal']],G:[['Partner risk','ochre']],P:[['Partner risk','ochre']]};
+const wide={L:[.5,.1],S:[.85,.1],M:[.15,.47],B:[.5,.47],C:[.85,.47],G:[.3,.88],P:[.7,.88]};
+const narrow={L:[.27,.065],S:[.73,.065],B:[.5,.32],M:[.25,.6],C:[.75,.6],G:[.25,.9],P:[.75,.9]};
+const E=[['L','B',['USD 3M loan','security back']],['S','B',['interest','hedge']],['M','B',['runs','the ship']],['C','B',['hires the ship,','pays hire']],['G','B',['equity']],['P','B',['committed','capital']]];
+const pill=(cx,y,list)=>{const ws=list.map(([t])=>t.length*6.9+18),tot=ws.reduce((a,b)=>a+b,0)+8*(ws.length-1);let x=cx-tot/2,o='';list.forEach(([t,c],i)=>{o+=`<rect x="${x}" y="${y}" width="${ws[i]}" height="22" rx="11" fill="var(--card)" stroke="var(--${c})" stroke-width="1.4"/><text x="${x+ws[i]/2}" y="${y+15.5}" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--${c})">${esc(t)}</text>`;x+=ws[i]+8});return o};
+const draw=()=>{
+ const W=s.clientWidth,H=s.clientHeight;if(!W)return;
+ const sm=W<640,pos=sm?narrow:wide,nw=Math.min(sm?W*.44:W*.21,210);
+ const P=k=>[pos[k][0]*W,pos[k][1]*H];
+ const box=k=>{const[x,y]=P(k),w=k==='B'&&sm?Math.min(W*.62,260):nw,h=k==='B'?124:T[k]?78:56;return{x:x-w/2,y:y-h/2,w,h}};
+ const clip=(k,tx,ty)=>{const b=box(k),cx=b.x+b.w/2,cy=b.y+b.h/2,dx=tx-cx,dy=ty-cy;const f=Math.min(Math.abs((b.w/2+4)/(dx||1e-9)),Math.abs((b.h/2+4)/(dy||1e-9)));return[cx+dx*f,cy+dy*f]};
+ let o='<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--sea)"/></marker></defs>';
+ for(const[a,b,lab]of E){
+  const[ax,ay]=P(a),[bx,by]=P(b);
+  if(sm&&(a==='G'||a==='P')){const bb=box('B'),ga=box(a),sx=a==='G'?ga.x+ga.w:ga.x;o+=`<path d="M${sx} ${ga.y+ga.h/2}H${W/2}V${bb.y+bb.h+4}" fill="none" stroke="var(--sea)" stroke-width="1.6" marker-end="url(#ar)"/>`;continue}
+  const[x1,y1]=clip(a,bx,by),[x2,y2]=clip(b,ax,ay);
+  o+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--sea)" stroke-width="1.6" marker-end="url(#ar)"${a==='L'||a==='C'?' marker-start="url(#ar)"':''}/>`;
+  if(!sm){const mx=(x1+x2)/2,my=(y1+y2)/2,vert=Math.abs(x2-x1)<4,hor=Math.abs(y2-y1)<4;const lx=vert?mx+10:mx,ly=hor?my-10-(lab.length-1)*16:my-(lab.length-1)*8+4,anc=vert?'start':'middle';o+=`<text x="${lx}" y="${ly}" text-anchor="${anc}" font-size="13" fill="var(--mute)" style="paint-order:stroke;stroke:var(--bg);stroke-width:5px">${lab.map((t,i)=>`<tspan x="${lx}" dy="${i?16:0}">${esc(t)}</tspan>`).join('')}</text>`}
+ }
+ for(const k in N){
+  const b=box(k),main=k==='B',[t,sub]=N[k],cx=b.x+b.w/2;
+  o+=`<rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="8" fill="${main?'var(--sea)':'var(--card)'}" stroke="var(--sea)" stroke-width="${main?0:1.4}"/>`;
+  o+=`<text x="${cx}" y="${b.y+22}" text-anchor="middle" font-size="${sm?13:14}" font-weight="600" fill="${main?'#fff':'var(--ink)'}">${esc(t)}</text><text x="${cx}" y="${b.y+40}" text-anchor="middle" font-size="13" fill="${main?'#d9e8f4':'var(--mute)'}">${esc(sub)}</text>`;
+  if(T[k])o+=pill(cx,b.y+50,T[k]);
+  if(main){const sx=cx-46,sy=b.y+b.h-12;o+=`<path d="M${sx} ${sy-10}H${sx+92}L${sx+84} ${sy}H${sx+6}Z" fill="var(--red)"/><path d="M${sx} ${sy-10}H${sx+92}L${sx+90} ${sy-16}H${sx+2}Z" fill="#0d2a40"/><rect x="${sx+70}" y="${sy-28}" width="14" height="12" fill="#fff"/><rect x="${sx+74}" y="${sy-34}" width="5" height="6" fill="#fff"/><path d="M${sx+14} ${sy-16}H${sx+64}" stroke="#fff" stroke-width="1.4"/>`}
+ }
+ s.innerHTML=o;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+
+const pf=document.getElementById('pf');
+const drawPf=()=>{
+ const W=pf.clientWidth,H=pf.clientHeight;if(!W)return;
+ const m={l:20,r:14,t:18,b:46},X=v=>m.l+v/1.8*(W-m.l-m.r),Y=p=>H-m.b-p/1.15*(H-m.t-m.b);
+ const st='style="paint-order:stroke;stroke:var(--bg);stroke-width:4px"';
+ let o=`<line x1="${X(0)}" y1="${Y(0)}" x2="${X(1.8)}" y2="${Y(0)}" stroke="var(--mute)"/><line x1="${X(0)}" y1="${Y(0)}" x2="${X(0)}" y2="${Y(1.15)}" stroke="var(--mute)"/>`;
+ o+=`<line x1="${X(1)}" y1="${Y(0)}" x2="${X(1)}" y2="${Y(1)}" stroke="var(--mute)" stroke-dasharray="4 4"/>`;
+ o+=`<polyline points="${X(0)},${Y(0)} ${X(1)},${Y(1)} ${X(1.8)},${Y(1)}" fill="none" stroke="var(--sea)" stroke-width="3.5" stroke-linejoin="round"/>`;
+ o+=`<polyline points="${X(0)},${Y(0)+1.5} ${X(1)},${Y(0)+1.5} ${X(1.8)},${Y(.8)}" fill="none" stroke="var(--red)" stroke-width="3.5" stroke-linejoin="round"/>`;
+ o+=`<text x="${X(1.4)}" y="${Y(1)-10}" text-anchor="middle" font-size="14" font-weight="600" fill="var(--sea)" ${st}>Bank</text>`;
+ o+=`<text x="${X(1.8)}" y="${Y(.8)-12}" text-anchor="end" font-size="14" font-weight="600" fill="var(--red)" ${st}>Partners</text>`;
+ o+=`<text x="${X(1)}" y="${Y(0)+18}" text-anchor="middle" font-size="13" fill="var(--mute)">D</text>`;
+ o+=`<text x="${X(1.8)}" y="${H-6}" text-anchor="end" font-size="13" fill="var(--mute)">Value of the KS when the loan is due (V)</text>`;
+ o+=`<text x="${X(0)+8}" y="${Y(1.15)+12}" font-size="13" fill="var(--mute)">Payoff</text>`;
+ pf.innerHTML=o;
+};
+const ro2=new ResizeObserver(drawPf);ro2.observe(pf);
+}
+</script>
+</body>
+</html>
